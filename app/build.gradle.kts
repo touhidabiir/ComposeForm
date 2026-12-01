@@ -20,6 +20,10 @@ android {
         // For BuildConfig.VERSION_CODE (the X-Version header) and the flavor's BASE_URL, both read
         // in di/AppNetworkModule.kt.
         buildConfig = true
+        // For the per-flavor resValue("string", "app_name", ...) below. Off by default since
+        // AGP 9, which then fails the build: "Product Flavor 'mock' contains custom resource
+        // values, but the feature is disabled."
+        resValues = true
     }
 
     // One flavor per backend environment, plus mock, which has no backend: it answers requests
