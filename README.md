@@ -28,6 +28,7 @@ The app is organised as feature slices on top of a thin shared `core`. Each busi
 | `:feature:login:{domain,data,ui,navigation}` | Sign-in: phone number, then OTP (read from the SMS); starts the session. | [`CLAUDE.md`](CLAUDE.md) |
 | `:feature:webview:{ui,navigation}` | In-app web pages (`WebPageDestination(url, title)`), e.g. the privacy policy, instead of an external browser. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:lead:{domain,data}` | Core slice: lead types both features show, and their wire DTOs + mappers. | [`CLAUDE.md`](CLAUDE.md) |
+| `:core:location` | The device's location: `LocationTracker` (one fix or updates) and `rememberLocationRequester` (asks for permission and to turn location on, then gets the fix). | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:session:{domain,data}` | Core slice: the signed-in session (tokens, user, user type, the day it started), written by sign-in and read by `:app`. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:model` | `AppResult`/`AppError`, the result type every repository returns. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:network` | The HTTP client: main `Retrofit`, auth and token refresh, interceptors, `safeApiCall`. The only module that builds a client; feature `data` modules declare their own endpoints on it. | [`core/network/README.md`](core/network/README.md) |
@@ -35,6 +36,7 @@ The app is organised as feature slices on top of a thin shared `core`. Each busi
 | `:core:navigation` | `Destination`/`Navigator`/`DestinationHandler`: how one module opens another feature's screens without depending on its `ui`. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:designsystem` | All Material3-based UI, plus the app theme. The only module allowed to depend on Material3 — everything else goes through its wrapped components (`AppText`, `AppButton`, `AppScaffold`, etc.). | [`core/designsystem/README.md`](core/designsystem/README.md) |
 | `:core:common` | Compose helpers and strings shared by more than one feature. | [`CLAUDE.md`](CLAUDE.md) |
+| `:core:camera` | Photo capture with CameraX: `PhotoCapture` to embed in a Compose screen, `OpenPhotoCapture` to open it from any Activity/Fragment (XML screens included). The caller picks the front or back camera; the screen has a flash on/off button. | [`CLAUDE.md`](CLAUDE.md) |
 | `:formbuilder` | Parses a JSON form schema (`kotlinx.serialization`) and renders it using `:core:designsystem`'s components. | [`formbuilder/README.md`](formbuilder/README.md) |
 
 Shared build setup lives in convention plugins under `build-logic/` (see [`build-logic/README.md`](build-logic/README.md)). A shareable write-up of the architecture, with diagrams, is in [`docs/architecture.docx`](docs/architecture.docx).
