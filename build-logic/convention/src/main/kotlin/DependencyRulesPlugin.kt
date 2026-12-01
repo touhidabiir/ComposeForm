@@ -53,7 +53,7 @@ internal fun dependencyRuleViolation(from: String, to: String): String? {
     }
     if (from == ":app") return null
     if (to == ":core:network-mock") {
-        return "only :app may depend on :core:network-mock, and only for the flavors that serve mocks."
+        return "only :app may depend on :core:network-mock, and only for its mock flavor."
     }
 
     if (target.feature != null) {

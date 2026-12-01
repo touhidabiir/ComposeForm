@@ -14,8 +14,8 @@ import okio.Buffer
 // page_no) and path args (leadId) entirely - except the reasons endpoint below, which is the one
 // case that needs its "type" query param inspected to pick the right canned list - so the full
 // Retrofit/OkHttp/safeApiCall pipeline still runs for real, only the transport is faked.
-// TODO: delete this whole module (and the @MockInterceptor/@MockEnabled wiring in :core:network
-// and :app) once a real backend is live.
+// Kept after the real backends exist: it's the mock flavor's backend, for running the app with no
+// server at all. A new endpoint gets a mock here too, so the mock flavor keeps working.
 internal class MockDataInterceptor : Interceptor {
 
     private companion object {

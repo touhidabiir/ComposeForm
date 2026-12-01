@@ -148,7 +148,7 @@ The plugin reads only the module's **Gradle path**, so the rules work only if mo
 7. **A `navigation` module depends only on `:core:navigation`.** It holds destinations, nothing else, because other features depend on it.
 8. **A `ui` module never depends on a `data` module** (its own or a core slice's). It sees only its `domain` (models and repository interfaces); Hilt supplies the implementation.
 9. **A `data` module never depends on a `ui` or `navigation` module.**
-10. **Only `:app` depends on `:core:network-mock`**, and only for the flavors that may serve mocks, so mock code never reaches the prod APK through another module.
+10. **Only `:app` depends on `:core:network-mock`**, and only for its `mock` flavor, so mock code never reaches a `sit`/`uat`/`prod` APK through another module.
 
 `:app` is exempt from every rule except 1 and 5: it may depend on any other module, because it wires everything together (Hilt needs every `data` module, manifest merging needs every `ui` module).
 
