@@ -82,7 +82,7 @@ dependencies {
     // Mocked backend responses, only in the mock flavor, so no sit, uat or prod APK contains any
     // mock code. Being on the classpath is what turns them on (see :core:network's RetrofitFactory).
     "mockImplementation"(project(":core:network-mock"))
-    implementation(project(":core:common"))
+    implementation(project(":common"))
     implementation(project(":core:navigation"))
     // Destinations the home screen opens.
     implementation(project(":feature:lead:navigation"))

@@ -20,7 +20,7 @@ The repo has three kinds of module: shared `core` modules, one folder per busine
 ```
 core/
   model/  network/  network-mock/  database/  navigation/       infrastructure
-  designsystem/  common/  location/  camera/                   shared UI and device features
+  designsystem/  location/  camera/                           shared UI and device features
   lead/  session/                                              core slices (domain/ + data/)
 feature/
   lead/           domain/  data/  ui/  navigation/
@@ -28,7 +28,7 @@ feature/
   specificform/   domain/  data/  ui/  navigation/
   login/          domain/  data/  ui/  navigation/
   webview/                         ui/  navigation/
-formbuilder/
+formbuilder/  common/                                         shared libraries
 app/
 build-logic/
 ```
@@ -41,7 +41,7 @@ build-logic/
 | `core:database` | Room setup shared by every `data` module with local storage: `buildRoomDatabase`, `safeDbCall` | Tables, entities, DAOs |
 | `core:navigation` | `Destination`, `Navigator`, `DestinationHandler` | Any concrete destination |
 | `core:designsystem` | All Material3 access, the app theme | Feature-specific compositions |
-| `core:common` | Compose helpers and strings more than one feature uses | Anything only one feature uses |
+| `:common` | Compose helpers and strings more than one feature uses | Anything only one feature uses |
 | `core:location`, `core:camera` | Device features any screen can use: the device's location (with its permission flow), and photo capture with CameraX | Business logic |
 | `core:<topic>:domain` / `:data` | Data two or more features use, split like a feature (`core:lead`, `core:session`) | UI; data only one feature uses |
 | `feature:x:domain` | The feature's models and repository interfaces (pure Kotlin) | Android, Retrofit, DTOs |
@@ -50,7 +50,7 @@ build-logic/
 | `feature:x:navigation` | Destination classes, result contracts | Screens or logic |
 | `:app` | Assembly: DI root, `Navigator`, the splash that routes to a home per user type, ending the session, build flavors, config into `core:network` | Feature logic |
 
-**What counts as a feature:** a business area, not a screen; `feature:lead:ui` can hold twenty lead screens. A feature with no API is just a `ui` module (`feature:webview` is `ui` + `navigation`), and a `navigation` module exists only when another module navigates in. `:formbuilder` stays a standalone library that features reuse.
+**What counts as a feature:** a business area, not a screen; `feature:lead:ui` can hold twenty lead screens. A feature with no API is just a `ui` module (`feature:webview` is `ui` + `navigation`), and a `navigation` module exists only when another module navigates in. `:formbuilder` and `:common` stay standalone libraries that features reuse, outside `core`.
 
 ## Dependency rules
 
@@ -72,7 +72,7 @@ Each layer depends only on the core modules it needs, the same in every feature 
 | --- | --- | --- |
 | `feature:x:domain` | `core:model`, core slices' `domain` | Android, any `data`/`ui`, `core:network`, other features' `domain` |
 | `feature:x:data` | `feature:x:domain`, `core:model`, `core:network`, `core:database`, core slices' `domain` and `data` | Any `ui` or `navigation`, other features' `data` |
-| `feature:x:ui` | `feature:x:domain`, its own `navigation`, `core:designsystem`, `core:common`, `core:navigation`, `core:location`, `core:camera`, core slices' `domain`, other features' `navigation`, `:formbuilder` | Any `data`, `core:network`, `core:database`, Material3 directly, other features' `ui` and `domain` |
+| `feature:x:ui` | `feature:x:domain`, its own `navigation`, `core:designsystem`, `:common`, `core:navigation`, `core:location`, `core:camera`, core slices' `domain`, other features' `navigation`, `:formbuilder` | Any `data`, `core:network`, `core:database`, Material3 directly, other features' `ui` and `domain` |
 | `feature:x:navigation` | `core:navigation` | Everything else |
 | `core:<topic>:domain` | `core:model`, other core slices' `domain` | Android, any `data`, any `feature` |
 | `core:<topic>:data` | Its own `domain`, `core:model`, `core:network`, `core:database` | Any `feature`, any `ui` or `navigation` |
@@ -262,7 +262,7 @@ build-logic/
 | --- | --- |
 | `composeform.android.application` | `:app` |
 | `composeform.android.library` | `data` and `navigation` modules, `core:network`, `core:network-mock`, `core:database`, `core:navigation`, `core:session:data` |
-| `composeform.android.library.compose` | `core:designsystem`, `core:common`, `core:location`, `core:camera`, `:formbuilder` |
+| `composeform.android.library.compose` | `core:designsystem`, `:common`, `core:location`, `core:camera`, `:formbuilder` |
 | `composeform.android.feature` | Every `ui` module |
 | `composeform.android.retrofit` | A `data` module that calls the backend, on top of the library and Hilt plugins |
 | `composeform.android.room` | A `data` module with its own Room database (`feature:specificform:data`) |

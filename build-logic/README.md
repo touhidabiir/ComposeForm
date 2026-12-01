@@ -80,8 +80,8 @@ The plugin classes sit in the default package (no `package` line). That's delibe
 | --- | --- | --- |
 | `AndroidApplicationConventionPlugin` (`composeform.android.application`) | `com.android.application`, the Compose compiler, SDK levels, Java version, `buildFeatures.compose`, the Compose dependencies, the dependency rules | `:app` |
 | `AndroidLibraryConventionPlugin` (`composeform.android.library`) | `com.android.library`, `compileSdk`/`minSdk`, Java version, the dependency rules. No Compose. | `:core:network`, `:core:network-mock`, `:core:navigation`, `:core:database`, `:core:session:data`, every `data` and `navigation` module |
-| `AndroidLibraryComposeConventionPlugin` (`composeform.android.library.compose`) | Everything `composeform.android.library` does, plus the Compose compiler, `buildFeatures.compose` and the Compose dependencies | `:core:designsystem`, `:core:common`, `:formbuilder`, `:core:location`, `:core:camera` |
-| `AndroidFeatureConventionPlugin` (`composeform.android.feature`) | Everything `composeform.android.library.compose` + `composeform.hilt` do, plus what every screen module uses: `:core:designsystem`, `:core:common`, `material-icons-extended`, lifecycle ViewModel/runtime Compose, `hilt-navigation-compose` | every feature `ui` module |
+| `AndroidLibraryComposeConventionPlugin` (`composeform.android.library.compose`) | Everything `composeform.android.library` does, plus the Compose compiler, `buildFeatures.compose` and the Compose dependencies | `:core:designsystem`, `:common`, `:formbuilder`, `:core:location`, `:core:camera` |
+| `AndroidFeatureConventionPlugin` (`composeform.android.feature`) | Everything `composeform.android.library.compose` + `composeform.hilt` do, plus what every screen module uses: `:core:designsystem`, `:common`, `material-icons-extended`, lifecycle ViewModel/runtime Compose, `hilt-navigation-compose` | every feature `ui` module |
 | `JvmLibraryConventionPlugin` (`composeform.jvm.library`) | `org.jetbrains.kotlin.jvm` (a plain Kotlin module, no Android), Java and Kotlin JVM target, the dependency rules | `:core:model`, every `domain` module, `:core:lead:data` |
 | `HiltConventionPlugin` (`composeform.hilt`) | KSP, `hilt-android`, `hilt-compiler` (through KSP). Not the Hilt Gradle plugin - see "Things that will bite you" | `:app`, `:core:network`, `:core:network-mock`, `:core:location`, every `data` module, every `ui` module (via the feature plugin) |
 | `RetrofitConventionPlugin` (`composeform.android.retrofit`) | `:core:network` (`safeApiCall`, the shared `Retrofit`), `retrofit` and `gson`, all as `implementation`: they stay inside the `data` module and never reach a `ui` module or `:app`, and `:core:network` never has to re-export Retrofit with `api` | a `data` module that calls the backend, on top of `composeform.android.library` + `composeform.hilt`: `:feature:lead:data`, `:feature:acquisition:data`, `:feature:specificform:data`, `:feature:login:data` |
@@ -166,7 +166,7 @@ Copy `DependencyRulesPlugin.kt` and register it like the others. If your module 
 | …that calls the backend (has a Retrofit service) | additionally `composeform.android.retrofit` |
 | …that also stores data in Room | additionally `composeform.android.room` |
 | A feature's `navigation` | `composeform.android.library` |
-| A shared Compose library (like `:core:common`) | `composeform.android.library.compose` |
+| A shared Compose library (like `:common`) | `composeform.android.library.compose` |
 | A plain Kotlin library with no Android at all | `composeform.jvm.library` |
 
 Then add only that module's own dependencies.
