@@ -1,6 +1,6 @@
 # ComposeForm Architecture
 
-Oct 19, 2026 · Touhid Abir
+Dec 1, 2026 · Touhid Abir
 
 ## Summary
 
@@ -19,13 +19,15 @@ The repo has three kinds of module: shared `core` modules, one folder per busine
 
 ```
 core/
-  model/  network/  network-mock/  designsystem/  common/  navigation/     infrastructure
-  lead/  session/                                          core slices (domain/ + data/)
+  model/  network/  network-mock/  database/  navigation/       infrastructure
+  designsystem/  common/  location/  camera/                   shared UI and device features
+  lead/  session/                                              core slices (domain/ + data/)
 feature/
   lead/           domain/  data/  ui/  navigation/
   acquisition/    domain/  data/  ui/  navigation/
-  specificform/   domain/  data/  ui/
+  specificform/   domain/  data/  ui/  navigation/
   login/          domain/  data/  ui/  navigation/
+  webview/                         ui/  navigation/
 formbuilder/
 app/
 build-logic/
@@ -36,16 +38,19 @@ build-logic/
 | `core:model` | `AppResult`, `AppError`, generic value types | Business models, shared or not |
 | `core:network` | The HTTP client, base-URL qualifier, auth and token refresh, `safeApiCall` | Feature endpoints, DTOs, repositories |
 | `core:network-mock` | Canned responses for the `mock` build flavor | Anything a real build needs |
+| `core:database` | Room setup shared by every `data` module with local storage: `buildRoomDatabase`, `safeDbCall` | Tables, entities, DAOs |
 | `core:navigation` | `Destination`, `Navigator`, `DestinationHandler` | Any concrete destination |
 | `core:designsystem` | All Material3 access, the app theme | Feature-specific compositions |
-| `core:<topic>:domain` / `:data` | Data two or more features use, split like a feature | UI; data only one feature uses |
+| `core:common` | Compose helpers and strings more than one feature uses | Anything only one feature uses |
+| `core:location`, `core:camera` | Device features any screen can use: the device's location (with its permission flow), and photo capture with CameraX | Business logic |
+| `core:<topic>:domain` / `:data` | Data two or more features use, split like a feature (`core:lead`, `core:session`) | UI; data only one feature uses |
 | `feature:x:domain` | The feature's models and repository interfaces (pure Kotlin) | Android, Retrofit, DTOs |
 | `feature:x:data` | The feature's Retrofit API, DTOs, mappers, repository implementations | Anything a screen touches directly |
 | `feature:x:ui` | Screens, ViewModels, strings, its host Activity, handlers for its own destinations | Other features' screens |
 | `feature:x:navigation` | Destination classes, result contracts | Screens or logic |
-| `:app` | Assembly: DI root, `Navigator`, deep-link parsing, config into `core:network` | Feature logic |
+| `:app` | Assembly: DI root, `Navigator`, the splash that routes to a home per user type, ending the session, build flavors, config into `core:network` | Feature logic |
 
-**What counts as a feature:** a business area, not a screen; `feature:lead:ui` can hold twenty lead screens. A feature with no API is just a `ui` module, and a `navigation` module exists only when another module navigates in. `:formbuilder` stays a standalone library that features reuse.
+**What counts as a feature:** a business area, not a screen; `feature:lead:ui` can hold twenty lead screens. A feature with no API is just a `ui` module (`feature:webview` is `ui` + `navigation`), and a `navigation` module exists only when another module navigates in. `:formbuilder` stays a standalone library that features reuse.
 
 ## Dependency rules
 
@@ -66,14 +71,14 @@ Each layer depends only on the core modules it needs, the same in every feature 
 | Module | May depend on | Must never depend on |
 | --- | --- | --- |
 | `feature:x:domain` | `core:model`, core slices' `domain` | Android, any `data`/`ui`, `core:network`, other features' `domain` |
-| `feature:x:data` | `feature:x:domain`, `core:model`, `core:network`, core slices' `domain` and `data` | Any `ui` or `navigation`, other features' `data` |
-| `feature:x:ui` | `feature:x:domain`, its own `navigation`, `core:designsystem`, `core:common`, `core:navigation`, core slices' `domain`, other features' `navigation`, `:formbuilder` | Any `data`, `core:network`, Material3 directly, other features' `ui` and `domain` |
+| `feature:x:data` | `feature:x:domain`, `core:model`, `core:network`, `core:database`, core slices' `domain` and `data` | Any `ui` or `navigation`, other features' `data` |
+| `feature:x:ui` | `feature:x:domain`, its own `navigation`, `core:designsystem`, `core:common`, `core:navigation`, `core:location`, `core:camera`, core slices' `domain`, other features' `navigation`, `:formbuilder` | Any `data`, `core:network`, `core:database`, Material3 directly, other features' `ui` and `domain` |
 | `feature:x:navigation` | `core:navigation` | Everything else |
 | `core:<topic>:domain` | `core:model`, other core slices' `domain` | Android, any `data`, any `feature` |
-| `core:<topic>:data` | Its own `domain`, `core:model`, `core:network` | Any `feature`, any `ui` or `navigation` |
+| `core:<topic>:data` | Its own `domain`, `core:model`, `core:network`, `core:database` | Any `feature`, any `ui` or `navigation` |
 | `core:network-mock` | `core:network` (for the qualifier it provides under) | Anything but `:app` depending on it |
 | Other `core:*` | Other `core` modules only, in one direction | Any `feature` |
-| `:app` | Everything | Nothing depends on `:app` |
+| `:app` | Everything except `core:database` | Nothing depends on `:app` |
 
 **Enforced by the build.** A forbidden project dependency fails the build (see Build logic), so a violation is caught on the developer's machine, not in review. `:app` depends on every `data` module only because Hilt must see each `@Binds`; no screen ever does.
 
@@ -89,9 +94,13 @@ Every repository returns `AppResult<T>` from `core:model`: either `Success` or `
 
 `core:network` holds infrastructure only: the main `Retrofit` behind the `@BaseUrl` qualifier, the interceptors (auth, token refresh, request ID, error body) and `safeApiCall`, which maps every exception to an `AppError`. Its only endpoint is the token refresh, which the token authenticator itself calls. A second, unrelated backend gets its own base-URL qualifier and client here, never a reuse of `@BaseUrl`.
 
-Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and, in the `mock` build flavor, mocked responses from `core:network-mock` (see Build logic). DTOs are mapped to domain models here, so malformed backend data never reaches a screen. Room DAOs and entities will follow the same shape once a database is added, with a `core:database` module holding only the database setup.
+Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and, in the `mock` build flavor, mocked responses from `core:network-mock` (see Build logic). DTOs are mapped to domain models here, so malformed backend data never reaches a screen.
 
-OkHttp, Retrofit and Gson stay `implementation` inside `core:network`. A `data` module that declares a Retrofit interface adds Retrofit (and Gson, for its annotations) itself, also as `implementation`, so none of it reaches `ui` or `:app`. Code: see Appendix.
+OkHttp, Retrofit and Gson stay `implementation` inside `core:network`. A `data` module that declares a Retrofit interface gets `core:network`, Retrofit and Gson from the `composeform.android.retrofit` plugin, also as `implementation`, so none of it reaches `ui` or `:app`. Code: see Appendix.
+
+**Local storage.** Room follows the same split as the network. `core:database` holds only the shared setup: `buildRoomDatabase` (file naming, debug-only query logging) and `safeDbCall`, the database counterpart of `safeApiCall`. Each `data` module that stores data declares its own entities, DAOs and one `@Database`, all `internal`, applies the `composeform.android.room` plugin, and commits its exported schema; `feature:specificform:data` keeps forms saved for later this way. Every schema version bump needs a migration. Tables two features need live in a core slice's `data` module, like any shared data.
+
+**The session.** `core:session` is a core slice holding the signed-in user, their user type and the day the session started; sign-in (`feature:login:data`) writes it and `:app` reads it. A session lasts for the day it started on. `:app` decides where the app goes from it (a home per user type, or sign-in), and is the one place a session ends: on log out, when the refresh token is rejected, or when the day changes.
 
 ## Sharing data between features
 
@@ -114,7 +123,7 @@ Features never depend on each other's `domain` or `data`: anything two features 
 A screen opens another feature's screen by sending a destination to a `Navigator`; only the owning feature knows whether that destination is a Compose screen, an XML Activity or a Fragment-based flow.
 
 1. **Inside a feature**, the feature decides: its own Compose `NavHost`, a Fragment nav graph, or plain Activities.
-2. **Between features**, only destinations and the `Navigator` are used.
+2. **Between features**, only destinations and the `Navigator` are used. One feature opens another the same way `:app` does: `feature:login:ui` depends on `feature:webview:navigation` and opens the privacy policy with `navigator.navigate(WebPageDestination(url, title))`.
 
 ```kotlin
 // feature:lead:navigation
@@ -133,14 +142,14 @@ The owning feature's `ui` registers a `DestinationHandler` for each destination;
 | Fragment | Never a cross-feature entry point. A Fragment-based feature exposes an Activity (or its own nav graph) as its entry; its Fragments stay internal |
 
 - **ViewModels never navigate.** They emit a one-off event; the Activity, Fragment or composable calls `navigator.navigate(...)`.
-- **Results across features** use an `ActivityResultContract` published in the target's `navigation` module. That's why `navigation` modules are Android libraries, not pure Kotlin.
-- **Deep links and push notifications** are parsed in `:app` into a `Destination` and sent through the same `Navigator`.
-- **Each `ui` module has its own `AndroidManifest.xml`** declaring its Activities; `:app`'s manifest lists only its own launcher Activity.
+- **Results across features** use an `ActivityResultContract` published in the target's `navigation` module, such as `feature:login:navigation`'s `OpenLogin`, which the splash uses to learn whether sign-in succeeded. The contract builds its `Intent` through an interface the feature's `ui` binds with Hilt, so the Activity class stays private. That's why `navigation` modules are Android libraries, not pure Kotlin.
+- **Deep links and push notifications**, when added, are parsed in `:app` into a `Destination` and sent through the same `Navigator`.
+- **Each `ui` module has its own `AndroidManifest.xml`** declaring its Activities; `:app`'s manifest lists only its own: the splash and the home Activity for each user type.
 - **Feature screens are `internal`**: only the feature's own host Activity renders them.
 
 ## Build logic
 
-Shared Gradle setup (SDK levels, Java version, Compose, Hilt) lives in convention plugins in `build-logic/`. Each module applies one plugin, such as `composeform.android.feature` or `composeform.jvm.library`, and states only its namespace and its own dependencies. A rules plugin, applied by every module's base plugin, fails the build on any dependency the Dependency rules table forbids. Plugin list and an example build file: see Appendix.
+Shared Gradle setup (SDK levels, Java version, Compose, Hilt, Retrofit, Room) lives in convention plugins in `build-logic/`. Each module applies one plugin, such as `composeform.android.feature` or `composeform.jvm.library`, and states only its namespace and its own dependencies. A rules plugin, applied by every module's base plugin, fails the build on any dependency the Dependency rules table forbids. Plugin list and an example build file: see Appendix.
 
 **Build flavors.** `:app` has one flavor per backend, `sit`, `uat` and `prod`, plus `mock`, which has no backend. Each sets its own base URL (bound to `@BaseUrl`), launcher name and, apart from `prod`, application ID, so all four install side by side. Only `mock` includes `core:network-mock`; `core:network` declares its interceptor as an optional Hilt binding and adds it when present, so a flavor's name says exactly what a build talks to and no `sit`/`uat`/`prod` APK contains mock code. Library modules have no flavors: anything environment-specific reaches them through Hilt.
 
@@ -252,11 +261,13 @@ build-logic/
 | Plugin | Used by |
 | --- | --- |
 | `composeform.android.application` | `:app` |
-| `composeform.android.library` | `data` and `navigation` modules, `core:network`, `core:network-mock`, `core:navigation` |
-| `composeform.android.library.compose` | `core:designsystem`, `core:common`, `:formbuilder` |
+| `composeform.android.library` | `data` and `navigation` modules, `core:network`, `core:network-mock`, `core:database`, `core:navigation`, `core:session:data` |
+| `composeform.android.library.compose` | `core:designsystem`, `core:common`, `core:location`, `core:camera`, `:formbuilder` |
 | `composeform.android.feature` | Every `ui` module |
+| `composeform.android.retrofit` | A `data` module that calls the backend, on top of the library and Hilt plugins |
+| `composeform.android.room` | A `data` module with its own Room database (`feature:specificform:data`) |
 | `composeform.jvm.library` | Every `domain` module, `core:model`, `core:lead:data` |
-| `composeform.hilt` | `:app`, `core:network` and every module with Hilt bindings |
+| `composeform.hilt` | `:app`, `core:network`, `core:network-mock`, `core:location` and every module with Hilt bindings |
 | `composeform.dependency.rules` | Every module, applied by the application, Android library and JVM library plugins |
 
 The root `settings.gradle.kts` adds `pluginManagement { includeBuild("build-logic") }`. A feature's `ui` build file then needs only:
@@ -267,6 +278,22 @@ android { namespace = "com.touhid.composeform.feature.acquisition.ui" }
 dependencies {
     implementation(project(":feature:acquisition:domain"))
     implementation(project(":feature:acquisition:navigation"))
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.coil.compose)
+}
+```
+
+And a `data` module that calls the backend:
+
+```kotlin
+plugins {
+    id("composeform.android.library")
+    id("composeform.hilt")
+    id("composeform.android.retrofit")   // core:network, Retrofit, Gson
+}
+android { namespace = "com.touhid.composeform.feature.lead.data" }
+dependencies {
+    implementation(project(":feature:lead:domain"))
+    implementation(project(":core:lead:data"))
 }
 ```

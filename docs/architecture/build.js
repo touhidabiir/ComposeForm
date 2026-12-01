@@ -184,7 +184,7 @@ const children = [
   new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: 'Feature-sliced modules for an Android app with hundreds of screens and APIs', size: 24, color: C.muted })] }),
   new Paragraph({
     border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: C.brand, space: 8 } }, spacing: { after: 320 },
-    children: [new TextRun({ text: 'Touhid Abir  ·  October 2026', size: 19, color: C.muted })],
+    children: [new TextRun({ text: 'Touhid Abir  ·  December 2026', size: 19, color: C.muted })],
   }),
   new Paragraph({ spacing: { after: 120 }, children: [new Bookmark({ id: 'contents', children: [new TextRun({ text: 'Contents', bold: true, size: 28, color: C.brand })] })] }),
   ...headings.map(h => new Paragraph({
