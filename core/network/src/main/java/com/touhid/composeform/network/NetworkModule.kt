@@ -65,8 +65,8 @@ internal object NetworkModule {
 }
 
 // @BindsOptionalOf needs an abstract module, so it can't sit in the object above. Declares the
-// mock interceptor as optional: :core:network-mock provides it in the flavors that include that
-// module, and everywhere else (prod) RetrofitFactory gets an empty Optional.
+// mock interceptor as optional: :core:network-mock provides it in the mock flavor, the only one
+// that includes that module, and in sit, uat and prod RetrofitFactory gets an empty Optional.
 @Module
 @InstallIn(SingletonComponent::class)
 internal abstract class MockInterceptorModule {
