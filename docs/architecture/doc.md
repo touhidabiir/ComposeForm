@@ -19,7 +19,7 @@ The repo has three kinds of module: shared `core` modules, one folder per busine
 
 ```
 core/
-  model/  network/  designsystem/  common/  navigation/     infrastructure
+  model/  network/  network-mock/  designsystem/  common/  navigation/     infrastructure
   lead/  session/                                          core slices (domain/ + data/)
 feature/
   lead/           domain/  data/  ui/  navigation/
@@ -35,6 +35,7 @@ build-logic/
 | --- | --- | --- |
 | `core:model` | `AppResult`, `AppError`, generic value types | Business models, shared or not |
 | `core:network` | The HTTP client, base-URL qualifier, auth and token refresh, `safeApiCall` | Feature endpoints, DTOs, repositories |
+| `core:network-mock` | Canned responses for the `mock` build flavor | Anything a real build needs |
 | `core:navigation` | `Destination`, `Navigator`, `DestinationHandler` | Any concrete destination |
 | `core:designsystem` | All Material3 access, the app theme | Feature-specific compositions |
 | `core:<topic>:domain` / `:data` | Data two or more features use, split like a feature | UI; data only one feature uses |
@@ -70,6 +71,7 @@ Each layer depends only on the core modules it needs, the same in every feature 
 | `feature:x:navigation` | `core:navigation` | Everything else |
 | `core:<topic>:domain` | `core:model`, other core slices' `domain` | Android, any `data`, any `feature` |
 | `core:<topic>:data` | Its own `domain`, `core:model`, `core:network` | Any `feature`, any `ui` or `navigation` |
+| `core:network-mock` | `core:network` (for the qualifier it provides under) | Anything but `:app` depending on it |
 | Other `core:*` | Other `core` modules only, in one direction | Any `feature` |
 | `:app` | Everything | Nothing depends on `:app` |
 
@@ -87,7 +89,7 @@ Every repository returns `AppResult<T>` from `core:model`: either `Success` or `
 
 `core:network` holds infrastructure only: the main `Retrofit` behind the `@BaseUrl` qualifier, the interceptors (auth, token refresh, request ID, error body) and `safeApiCall`, which maps every exception to an `AppError`. Its only endpoint is the token refresh, which the token authenticator itself calls. A second, unrelated backend gets its own base-URL qualifier and client here, never a reuse of `@BaseUrl`.
 
-Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and, in the `mock` build flavor, mocked responses from `core:network-mock`. DTOs are mapped to domain models here, so malformed backend data never reaches a screen. Room DAOs and entities will follow the same shape once a database is added, with a `core:database` module holding only the database setup.
+Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and, in the `mock` build flavor, mocked responses from `core:network-mock` (see Build logic). DTOs are mapped to domain models here, so malformed backend data never reaches a screen. Room DAOs and entities will follow the same shape once a database is added, with a `core:database` module holding only the database setup.
 
 OkHttp, Retrofit and Gson stay `implementation` inside `core:network`. A `data` module that declares a Retrofit interface adds Retrofit (and Gson, for its annotations) itself, also as `implementation`, so none of it reaches `ui` or `:app`. Code: see Appendix.
 
@@ -139,6 +141,8 @@ The owning feature's `ui` registers a `DestinationHandler` for each destination;
 ## Build logic
 
 Shared Gradle setup (SDK levels, Java version, Compose, Hilt) lives in convention plugins in `build-logic/`. Each module applies one plugin, such as `composeform.android.feature` or `composeform.jvm.library`, and states only its namespace and its own dependencies. A rules plugin, applied by every module's base plugin, fails the build on any dependency the Dependency rules table forbids. Plugin list and an example build file: see Appendix.
+
+**Build flavors.** `:app` has one flavor per backend, `sit`, `uat` and `prod`, plus `mock`, which has no backend. Each sets its own base URL (bound to `@BaseUrl`), launcher name and, apart from `prod`, application ID, so all four install side by side. Only `mock` includes `core:network-mock`; `core:network` declares its interceptor as an optional Hilt binding and adds it when present, so a flavor's name says exactly what a build talks to and no `sit`/`uat`/`prod` APK contains mock code. Library modules have no flavors: anything environment-specific reaches them through Hilt.
 
 **Hilt in library modules.** Only `:app` applies the Hilt Gradle plugin. Library modules contribute `@Module`s, `@Inject` classes and `@HiltViewModel`s through the Hilt compiler alone, and an `@AndroidEntryPoint` Activity or Fragment in a feature module uses Hilt's long form, `@AndroidEntryPoint(ComponentActivity::class) class LeadActivity : Hilt_LeadActivity()`.
 
@@ -248,7 +252,7 @@ build-logic/
 | Plugin | Used by |
 | --- | --- |
 | `composeform.android.application` | `:app` |
-| `composeform.android.library` | `data` and `navigation` modules, `core:network`, `core:navigation` |
+| `composeform.android.library` | `data` and `navigation` modules, `core:network`, `core:network-mock`, `core:navigation` |
 | `composeform.android.library.compose` | `core:designsystem`, `core:common`, `:formbuilder` |
 | `composeform.android.feature` | Every `ui` module |
 | `composeform.jvm.library` | Every `domain` module, `core:model`, `core:lead:data` |
