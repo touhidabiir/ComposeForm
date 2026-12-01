@@ -85,9 +85,9 @@ Every repository returns `AppResult<T>` from `core:model`: either `Success` or `
 
 ## Data layer
 
-`core:network` holds infrastructure only: the main `Retrofit` behind the `@BaseUrl` qualifier, the interceptors (auth, token refresh, request ID, error body, debug mock) and `safeApiCall`, which maps every exception to an `AppError`. Its only endpoint is the token refresh, which the token authenticator itself calls. A second, unrelated backend gets its own base-URL qualifier and client here, never a reuse of `@BaseUrl`.
+`core:network` holds infrastructure only: the main `Retrofit` behind the `@BaseUrl` qualifier, the interceptors (auth, token refresh, request ID, error body) and `safeApiCall`, which maps every exception to an `AppError`. Its only endpoint is the token refresh, which the token authenticator itself calls. A second, unrelated backend gets its own base-URL qualifier and client here, never a reuse of `@BaseUrl`.
 
-Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and debug mocks. DTOs are mapped to domain models here, so malformed backend data never reaches a screen. Room DAOs and entities will follow the same shape once a database is added, with a `core:database` module holding only the database setup.
+Each `data` module holds its feature's Retrofit API, DTOs, mappers and repository implementations, all `internal`. It creates its API from the main `Retrofit` in its own Hilt module, so every endpoint shares the same auth, token refresh, error mapping and, in the `mock` build flavor, mocked responses from `core:network-mock`. DTOs are mapped to domain models here, so malformed backend data never reaches a screen. Room DAOs and entities will follow the same shape once a database is added, with a `core:database` module holding only the database setup.
 
 OkHttp, Retrofit and Gson stay `implementation` inside `core:network`. A `data` module that declares a Retrofit interface adds Retrofit (and Gson, for its annotations) itself, also as `implementation`, so none of it reaches `ui` or `:app`. Code: see Appendix.
 

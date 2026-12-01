@@ -6,7 +6,7 @@ import retrofit2.http.POST
 
 // The specific-form endpoints on the main backend (@BaseUrl). Created from :core:network's main
 // Retrofit in SpecificFormDataModule, so they share that client's auth, token refresh, error
-// mapping and debug mocks.
+// mapping and, in the mock flavor, mocked responses.
 internal interface SpecificFormApi {
 
     @GET("v1/forms/specific")

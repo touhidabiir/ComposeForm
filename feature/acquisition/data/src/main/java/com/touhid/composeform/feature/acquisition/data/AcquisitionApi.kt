@@ -8,7 +8,7 @@ import retrofit2.http.Query
 
 // The acquisition endpoints on the main backend (@BaseUrl). Created from :core:network's main
 // Retrofit in AcquisitionDataModule, so it shares that client's auth, token refresh, error mapping
-// and debug mocks.
+// and, in the mock flavor, mocked responses.
 internal interface AcquisitionApi {
 
     @GET("v1/acquisitions")
