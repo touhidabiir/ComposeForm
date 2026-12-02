@@ -1,6 +1,6 @@
 # `:core:designsystem`
 
-An Android library module (namespace `com.touhid.composeform.designsystem`) owning all Material3-based UI and the app theme. `:app`, `:formbuilder`, `:core:common` and every feature `ui` module depend on it.
+An Android library module (namespace `com.touhid.composeform.designsystem`) owning all Material3-based UI and the app theme. `:app`, `:formbuilder`, `:common` and every feature `ui` module depend on it.
 
 ## Material3 boundary (important, easy to violate accidentally)
 

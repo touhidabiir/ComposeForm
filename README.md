@@ -32,12 +32,17 @@ The app is organised as feature slices on top of a thin shared `core`. Each busi
 | `:core:session:{domain,data}` | Core slice: the signed-in session (tokens, user, user type, the day it started), written by sign-in and read by `:app`. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:model` | `AppResult`/`AppError`, the result type every repository returns. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:network` | The HTTP client: main `Retrofit`, auth and token refresh, interceptors, `safeApiCall`. The only module that builds a client; feature `data` modules declare their own endpoints on it. | [`core/network/README.md`](core/network/README.md) |
+| `:core:network-mock` | Canned backend responses (`MockDataInterceptor`) for the app's `mock` build flavor, so the app runs with no server. Only that flavor includes it, so no `sit`/`uat`/`prod` APK contains mock code. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:database` | Room infrastructure: `buildRoomDatabase` and `safeDbCall`. No tables; each `data` module that stores data locally declares its own entities, DAOs and database. | [`core/database/README.md`](core/database/README.md) |
 | `:core:navigation` | `Destination`/`Navigator`/`DestinationHandler`: how one module opens another feature's screens without depending on its `ui`. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:designsystem` | All Material3-based UI, plus the app theme. The only module allowed to depend on Material3 — everything else goes through its wrapped components (`AppText`, `AppButton`, `AppScaffold`, etc.). | [`core/designsystem/README.md`](core/designsystem/README.md) |
-| `:core:common` | Compose helpers and strings shared by more than one feature. | [`CLAUDE.md`](CLAUDE.md) |
+| `:common` | Compose helpers and strings shared by more than one feature. | [`CLAUDE.md`](CLAUDE.md) |
 | `:core:camera` | Photo capture with CameraX: `PhotoCapture` to embed in a Compose screen, `OpenPhotoCapture` to open it from any Activity/Fragment (XML screens included). The caller picks the front or back camera; the screen has a flash on/off button. | [`CLAUDE.md`](CLAUDE.md) |
 | `:formbuilder` | Parses a JSON form schema (`kotlinx.serialization`) and renders it using `:core:designsystem`'s components. | [`formbuilder/README.md`](formbuilder/README.md) |
+
+## Build flavors
+
+`:app` has four flavors: `mock` (canned responses, no server), `sit`, `uat` and `prod` (each calls its own backend). Each combines with `debug`/`release`, e.g. `./gradlew :app:assembleMockDebug` or `./gradlew :app:assembleProdRelease`; `mock`, `sit` and `uat` have their own application ID, so all four install side by side. See "Build flavors" in [`CLAUDE.md`](CLAUDE.md).
 
 Shared build setup lives in convention plugins under `build-logic/` (see [`build-logic/README.md`](build-logic/README.md)). A shareable write-up of the architecture, with diagrams, is in [`docs/architecture.docx`](docs/architecture.docx).
 

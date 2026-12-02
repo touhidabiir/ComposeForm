@@ -2,7 +2,7 @@ package com.touhid.composeform.network
 
 import com.touhid.composeform.network.interceptor.AppVersionInterceptor
 import com.touhid.composeform.network.interceptor.RequestIdInterceptor
-import com.touhid.composeform.network.mock.MockDataInterceptor
+import com.touhid.composeform.network.qualifier.MockInterceptor
 import okhttp3.Authenticator
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -10,6 +10,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
+import java.util.Optional
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -26,7 +27,11 @@ internal class RetrofitFactory @Inject constructor(
     private val requestIdInterceptor: RequestIdInterceptor,
     private val appVersionInterceptor: AppVersionInterceptor,
     private val loggingInterceptor: HttpLoggingInterceptor,
+    // Present only in the mock flavor, the only one that includes :core:network-mock.
+    @MockInterceptor mockInterceptor: Optional<Interceptor>,
 ) {
+
+    private val mockInterceptor: Interceptor? = mockInterceptor.orElse(null)
 
     fun create(
         baseUrl: String,
@@ -43,18 +48,15 @@ internal class RetrofitFactory @Inject constructor(
             .apply { authInterceptor?.let(::addInterceptor) }
             .apply { interceptors.forEach(::addInterceptor) }
             .addInterceptor(loggingInterceptor)
-            // TODO: remove once the real backend is live - also delete the whole network/mock/
-            // package (MockDataInterceptor.kt, MockJson.kt) at the same time, it exists solely to
-            // back this call.
-            // Debug-gated so a release build can never end up silently serving fake data instead
-            // of failing to reach a real backend. Harmless for paths it doesn't mock - it falls
-            // through to the real request.
+            // Only in the mock flavor: the others don't include :core:network-mock, so the
+            // Optional is empty and their clients always call the real server. A path the mocks
+            // don't cover falls through to a real request.
             // Must stay the LAST application interceptor: for a mocked path it returns a canned
             // response without calling chain.proceed(), so any interceptor added after it never
             // runs. Placed here it stands in for only the network transport - the request-id/version/auth
             // headers are still added, the error mapping still runs, and loggingInterceptor
             // still logs both the request and the mocked response to logcat.
-            .apply { if (BuildConfig.DEBUG) addInterceptor(MockDataInterceptor()) }
+            .apply { mockInterceptor?.let(::addInterceptor) }
             .apply { authenticator?.let { this.authenticator(it) } }
             .build()
 

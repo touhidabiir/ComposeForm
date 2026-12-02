@@ -79,11 +79,11 @@ The plugin classes sit in the default package (no `package` line). That's delibe
 | Class (plugin id) | What it sets up | Applied by |
 | --- | --- | --- |
 | `AndroidApplicationConventionPlugin` (`composeform.android.application`) | `com.android.application`, the Compose compiler, SDK levels, Java version, `buildFeatures.compose`, the Compose dependencies, the dependency rules | `:app` |
-| `AndroidLibraryConventionPlugin` (`composeform.android.library`) | `com.android.library`, `compileSdk`/`minSdk`, Java version, the dependency rules. No Compose. | `:core:network`, `:core:navigation`, `:core:database`, `:core:session:data`, every `data` and `navigation` module |
-| `AndroidLibraryComposeConventionPlugin` (`composeform.android.library.compose`) | Everything `composeform.android.library` does, plus the Compose compiler, `buildFeatures.compose` and the Compose dependencies | `:core:designsystem`, `:core:common`, `:formbuilder`, `:core:location`, `:core:camera` |
-| `AndroidFeatureConventionPlugin` (`composeform.android.feature`) | Everything `composeform.android.library.compose` + `composeform.hilt` do, plus what every screen module uses: `:core:designsystem`, `:core:common`, `material-icons-extended`, lifecycle ViewModel/runtime Compose, `hilt-navigation-compose` | every feature `ui` module |
+| `AndroidLibraryConventionPlugin` (`composeform.android.library`) | `com.android.library`, `compileSdk`/`minSdk`, Java version, the dependency rules. No Compose. | `:core:network`, `:core:network-mock`, `:core:navigation`, `:core:database`, `:core:session:data`, every `data` and `navigation` module |
+| `AndroidLibraryComposeConventionPlugin` (`composeform.android.library.compose`) | Everything `composeform.android.library` does, plus the Compose compiler, `buildFeatures.compose` and the Compose dependencies | `:core:designsystem`, `:common`, `:formbuilder`, `:core:location`, `:core:camera` |
+| `AndroidFeatureConventionPlugin` (`composeform.android.feature`) | Everything `composeform.android.library.compose` + `composeform.hilt` do, plus what every screen module uses: `:core:designsystem`, `:common`, `material-icons-extended`, lifecycle ViewModel/runtime Compose, `hilt-navigation-compose` | every feature `ui` module |
 | `JvmLibraryConventionPlugin` (`composeform.jvm.library`) | `org.jetbrains.kotlin.jvm` (a plain Kotlin module, no Android), Java and Kotlin JVM target, the dependency rules | `:core:model`, every `domain` module, `:core:lead:data` |
-| `HiltConventionPlugin` (`composeform.hilt`) | KSP, `hilt-android`, `hilt-compiler` (through KSP). Not the Hilt Gradle plugin - see "Things that will bite you" | `:app`, `:core:network`, `:core:location`, every `data` module, every `ui` module (via the feature plugin) |
+| `HiltConventionPlugin` (`composeform.hilt`) | KSP, `hilt-android`, `hilt-compiler` (through KSP). Not the Hilt Gradle plugin - see "Things that will bite you" | `:app`, `:core:network`, `:core:network-mock`, `:core:location`, every `data` module, every `ui` module (via the feature plugin) |
 | `RetrofitConventionPlugin` (`composeform.android.retrofit`) | `:core:network` (`safeApiCall`, the shared `Retrofit`), `retrofit` and `gson`, all as `implementation`: they stay inside the `data` module and never reach a `ui` module or `:app`, and `:core:network` never has to re-export Retrofit with `api` | a `data` module that calls the backend, on top of `composeform.android.library` + `composeform.hilt`: `:feature:lead:data`, `:feature:acquisition:data`, `:feature:specificform:data`, `:feature:login:data` |
 | `RoomConventionPlugin` (`composeform.android.room`) | KSP, `room-runtime`, `room-ktx`, `room-compiler` (through KSP), schema export to the module's own `schemas/` folder, and `:core:database` (`buildRoomDatabase`, `safeDbCall`) | a `data` module that keeps its own Room database, on top of `composeform.android.library` + `composeform.hilt`: `:feature:specificform:data` |
 | `DependencyRulesPlugin` (`composeform.dependency.rules`) | Fails the build when a module depends on a module the architecture forbids (e.g. a `ui` module on a `data` module). The rules are listed in "Dependency rules" below. | Never applied directly: the application, Android library and JVM library plugins apply it, so every module gets it |
@@ -142,12 +142,13 @@ The plugin reads only the module's **Gradle path**, so the rules work only if mo
 1. **Nothing depends on `:app`.** `:app` assembles every other module, so a dependency on it would run backwards. A module's dependency on itself (some plugins add one) is ignored.
 2. **Only `:app` and feature modules may depend on a feature module.** A core or library module can't reach up into a feature.
 3. **A feature depends on another feature only through its `navigation` module.** `:feature:acquisition:ui -> :feature:lead:navigation` is fine (opening a lead screen); `-> :feature:lead:domain` or `-> :feature:lead:data` is not. If two features need the same data, move it into a core slice (`:core:<topic>:domain` + `:core:<topic>:data`) and have both depend on that.
-4. **Only `data` modules (and `:app`) depend on `:core:network`.** Screens never touch the HTTP client; they go through a repository.
+4. **Only `data` modules (and `:app`) depend on `:core:network`.** Screens never touch the HTTP client; they go through a repository. `:core:network-mock` is the one other exception: it needs the `@MockInterceptor` qualifier it provides.
 5. **Only `data` modules depend on `:core:database`, `:app` included.** Same reason as rule 4; `:app` has nothing to configure in a database, so unlike the network it gets no exception.
 6. **A `domain` module depends only on `:core:model` and core-slice `domain` modules.** It stays pure Kotlin business logic.
 7. **A `navigation` module depends only on `:core:navigation`.** It holds destinations, nothing else, because other features depend on it.
 8. **A `ui` module never depends on a `data` module** (its own or a core slice's). It sees only its `domain` (models and repository interfaces); Hilt supplies the implementation.
 9. **A `data` module never depends on a `ui` or `navigation` module.**
+10. **Only `:app` depends on `:core:network-mock`**, and only for its `mock` flavor, so mock code never reaches a `sit`/`uat`/`prod` APK through another module.
 
 `:app` is exempt from every rule except 1 and 5: it may depend on any other module, because it wires everything together (Hilt needs every `data` module, manifest merging needs every `ui` module).
 
@@ -165,7 +166,7 @@ Copy `DependencyRulesPlugin.kt` and register it like the others. If your module 
 | …that calls the backend (has a Retrofit service) | additionally `composeform.android.retrofit` |
 | …that also stores data in Room | additionally `composeform.android.room` |
 | A feature's `navigation` | `composeform.android.library` |
-| A shared Compose library (like `:core:common`) | `composeform.android.library.compose` |
+| A shared Compose library (like `:common`) | `composeform.android.library.compose` |
 | A plain Kotlin library with no Android at all | `composeform.jvm.library` |
 
 Then add only that module's own dependencies.

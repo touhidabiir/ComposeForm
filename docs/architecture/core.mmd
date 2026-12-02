@@ -7,11 +7,15 @@ flowchart LR
         dom["<b>domain</b>"]
     end
 
+    subgraph libs["shared library"]
+        ccom["common<br/>shared Compose helpers"]
+    end
+
     subgraph core["core infrastructure"]
         cds["designsystem<br/>Material3 wrappers"]
-        ccom["common<br/>shared Compose helpers"]
         cnav["navigation<br/>Destination, Navigator"]
-        cnet["network<br/>Retrofit, auth, safeAppCall"]
+        cnet["network<br/>Retrofit, auth, safeApiCall"]
+        cdb["database<br/>Room setup, safeDbCall"]
         cmodel["model<br/>AppResult, AppError"]
     end
 
@@ -20,6 +24,7 @@ flowchart LR
     ui --> cnav
     nav --> cnav
     data --> cnet
+    data --> cdb
     dom --> cmodel
 
     classDef ui fill:#BBDEFB,stroke:#1565C0,color:#0D2A4A
@@ -32,12 +37,13 @@ flowchart LR
     class nav nav
     class data data
     class dom domain
-    class cds,ccom,cnav,cnet,cmodel core
+    class cds,ccom,cnav,cnet,cdb,cmodel core
 
     style layers fill:#FAFAFA,stroke:#9E9E9E
     style core fill:#F5F5F5,stroke:#9E9E9E
+    style libs fill:#F5F5F5,stroke:#9E9E9E
 
     linkStyle 0,1,2 stroke:#1565C0,stroke-width:2px
     linkStyle 3 stroke:#6A1B9A,stroke-width:2px
-    linkStyle 4 stroke:#E65100,stroke-width:2px
-    linkStyle 5 stroke:#2E7D32,stroke-width:2px
+    linkStyle 4,5 stroke:#E65100,stroke-width:2px
+    linkStyle 6 stroke:#2E7D32,stroke-width:2px

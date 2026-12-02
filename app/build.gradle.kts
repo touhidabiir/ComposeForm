@@ -17,8 +17,51 @@ android {
     }
 
     buildFeatures {
-        // For BuildConfig.VERSION_CODE, sent as the X-Version header (di/AppNetworkModule.kt).
+        // For BuildConfig.VERSION_CODE (the X-Version header) and the flavor's BASE_URL, both read
+        // in di/AppNetworkModule.kt.
         buildConfig = true
+        // For the per-flavor resValue("string", "app_name", ...) below. Off by default since
+        // AGP 9, which then fails the build: "Product Flavor 'mock' contains custom resource
+        // values, but the feature is disabled."
+        resValues = true
+    }
+
+    // One flavor per backend environment, plus mock, which has no backend: it answers requests
+    // with :core:network-mock's canned responses. sit, uat and prod always call their real servers.
+    // Only :app has flavors: library modules have none, so Gradle resolves them the same way for
+    // every flavor, and :core:network never knows which environment it talks to - it gets the
+    // base URL through @BaseUrl, and the mocks only by their module being on the classpath.
+    // Every flavor but prod gets its own application ID and launcher name, so all four install
+    // side by side.
+    flavorDimensions += "environment"
+    productFlavors {
+        create("mock") {
+            dimension = "environment"
+            applicationIdSuffix = ".mock"
+            versionNameSuffix = "-mock"
+            resValue("string", "app_name", "ComposeForm Mock")
+            // Never reached for a mocked path; a path the mocks don't cover fails to connect.
+            buildConfigField("String", "BASE_URL", "\"https://api-mock.composeform.dummy/\"")
+        }
+        create("sit") {
+            dimension = "environment"
+            applicationIdSuffix = ".sit"
+            versionNameSuffix = "-sit"
+            resValue("string", "app_name", "ComposeForm SIT")
+            buildConfigField("String", "BASE_URL", "\"https://api-sit.composeform.dummy/\"")
+        }
+        create("uat") {
+            dimension = "environment"
+            applicationIdSuffix = ".uat"
+            versionNameSuffix = "-uat"
+            resValue("string", "app_name", "ComposeForm UAT")
+            buildConfigField("String", "BASE_URL", "\"https://api-uat.composeform.dummy/\"")
+        }
+        create("prod") {
+            dimension = "environment"
+            resValue("string", "app_name", "ComposeForm")
+            buildConfigField("String", "BASE_URL", "\"https://api.composeform.dummy/\"")
+        }
     }
 
     buildTypes {
@@ -36,7 +79,10 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":formbuilder"))
     implementation(project(":core:network"))
-    implementation(project(":core:common"))
+    // Mocked backend responses, only in the mock flavor, so no sit, uat or prod APK contains any
+    // mock code. Being on the classpath is what turns them on (see :core:network's RetrofitFactory).
+    "mockImplementation"(project(":core:network-mock"))
+    implementation(project(":common"))
     implementation(project(":core:navigation"))
     // Destinations the home screen opens.
     implementation(project(":feature:lead:navigation"))

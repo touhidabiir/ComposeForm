@@ -6,7 +6,8 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 // The lead endpoints on the main backend (@BaseUrl). Created from :core:network's main Retrofit in
-// LeadDataModule, so it shares that client's auth, token refresh, error mapping and debug mocks.
+// LeadDataModule, so it shares that client's auth, token refresh, error mapping and, in the mock
+// flavor, mocked responses.
 internal interface LeadApi {
 
     @GET("v1/leads")
