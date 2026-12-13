@@ -18,7 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.icon.AppIcon
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
@@ -49,7 +49,7 @@ fun ListEmptyState(
         AppText(
             text = message,
             style = AppTextStyle.BodyMedium,
-            override = AppTextOverride(color = StatusNeutral),
+            fontStyle = AppTextFontStyle(color = StatusNeutral),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )

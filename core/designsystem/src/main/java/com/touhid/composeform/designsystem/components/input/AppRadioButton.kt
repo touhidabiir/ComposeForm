@@ -8,7 +8,7 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppSpacingNew
@@ -21,7 +21,7 @@ fun AppRadioButton(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     Row(
         modifier = modifier.selectable(
@@ -38,6 +38,6 @@ fun AppRadioButton(
             enabled = enabled,
             colors = RadioButtonDefaults.colors(selectedColor = AppColorsNew.Brand, unselectedColor = AppColorsNew.TextHint),
         )
-        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+        StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
     }
 }

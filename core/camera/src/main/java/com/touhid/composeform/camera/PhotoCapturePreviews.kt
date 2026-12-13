@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
@@ -32,7 +32,7 @@ private fun CameraFeedPlaceholder() {
     ) {
         AppText(
             text = "Camera feed",
-            override = AppTextOverride(color = Color.White.copy(alpha = 0.6f)),
+            fontStyle = AppTextFontStyle(color = Color.White.copy(alpha = 0.6f)),
         )
     }
 }

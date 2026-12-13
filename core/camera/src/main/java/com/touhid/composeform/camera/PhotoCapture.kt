@@ -32,7 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import kotlinx.coroutines.launch
@@ -227,7 +227,7 @@ private fun SelfieGuide() {
         AppText(
             text = stringResource(R.string.camera_selfie_guide_title),
             style = AppTextStyle.TitleMedium,
-            override = AppTextOverride(color = OnLightColor),
+            fontStyle = AppTextFontStyle(color = OnLightColor),
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
@@ -236,7 +236,7 @@ private fun SelfieGuide() {
         AppText(
             text = stringResource(R.string.camera_selfie_guide_message),
             style = AppTextStyle.BodyMedium,
-            override = AppTextOverride(color = OnLightColor),
+            fontStyle = AppTextFontStyle(color = OnLightColor),
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
@@ -286,7 +286,7 @@ internal fun NoCameraMessage(modifier: Modifier = Modifier) {
     ) {
         AppText(
             text = stringResource(R.string.camera_unavailable),
-            override = AppTextOverride(color = Color.White),
+            fontStyle = AppTextFontStyle(color = Color.White),
             textAlign = TextAlign.Center,
         )
     }

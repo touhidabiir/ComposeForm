@@ -7,7 +7,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppSpacingNew
@@ -20,7 +20,7 @@ fun AppSwitch(
     modifier: Modifier = Modifier,
     label: String? = null,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     if (label == null) {
         Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled, colors = appSwitchColors())
@@ -31,7 +31,7 @@ fun AppSwitch(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
     ) {
-        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+        StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
         Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, colors = appSwitchColors())
     }
 }

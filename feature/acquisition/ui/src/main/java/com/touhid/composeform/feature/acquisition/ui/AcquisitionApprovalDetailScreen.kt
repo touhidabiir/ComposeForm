@@ -88,7 +88,7 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.BrandPrimary
@@ -339,8 +339,8 @@ private fun ShopIdentityCard(shopName: String, walletNumber: String) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
             AppIcon(icon = Icons.Filled.Storefront, contentDescription = null, modifier = Modifier.size(24.dp), tint = BrandPrimary)
             Column {
-                AppText(text = shopName, style = AppTextStyle.Label, override = AppTextOverride(color = StatusNeutral))
-                AppText(text = walletNumber, style = AppTextStyle.BodyLarge, override = AppTextOverride(fontWeight = FontWeight.Bold))
+                AppText(text = shopName, style = AppTextStyle.Label, fontStyle = AppTextFontStyle(color = StatusNeutral))
+                AppText(text = walletNumber, style = AppTextStyle.BodyLarge, fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold))
             }
         }
     }
@@ -467,7 +467,7 @@ private fun OutletInformationCard(outletInfo: OutletInfo, digitalPayment: Digita
             label = stringResource(R.string.acquisition_registered_address),
             value = outletInfo.address,
             icon = { AppIcon(icon = Icons.Filled.LocationOn, contentDescription = null, modifier = Modifier.size(RowIconSize)) },
-            labelOverride = AppTextOverride(color = AccentIndigo),
+            labelFontStyle = AppTextFontStyle(color = AccentIndigo),
         )
         Spacer(modifier = Modifier.height(AppSpacing.Small))
         AppIconLabelValue(
@@ -481,7 +481,7 @@ private fun OutletInformationCard(outletInfo: OutletInfo, digitalPayment: Digita
             label = stringResource(R.string.acquisition_product_type),
             value = outletInfo.productType,
             icon = genericRowIcon,
-            valueOverride = AppTextOverride(color = AccentIndigo, fontWeight = FontWeight.Bold),
+            valueFontStyle = AppTextFontStyle(color = AccentIndigo, fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = Modifier.height(AppSpacing.Small))
         AppIconLabelValue(label = stringResource(R.string.acquisition_outlet_location_type), value = outletInfo.outletLocationType, icon = genericRowIcon)
@@ -497,7 +497,7 @@ private fun OutletInformationCard(outletInfo: OutletInfo, digitalPayment: Digita
 @Composable
 private fun WalletInformationCard(walletInfo: WalletInfo) {
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(text = stringResource(R.string.acquisition_wallet_information_title), style = AppTextStyle.TitleMedium, override = AppTextOverride(color = AccentIndigo))
+        AppText(text = stringResource(R.string.acquisition_wallet_information_title), style = AppTextStyle.TitleMedium, fontStyle = AppTextFontStyle(color = AccentIndigo))
         Spacer(modifier = Modifier.height(AppSpacing.Medium))
         AppIconLabelValue(
             label = stringResource(R.string.acquisition_proposed_wallet_number),
@@ -579,7 +579,7 @@ private fun ColumnScope.SurveyResponsesSheetContent(responses: List<SurveyRespon
         AppText(
             text = stringResource(R.string.acquisition_qa_breakdown_title),
             style = AppTextStyle.TitleMedium,
-            override = AppTextOverride(fontWeight = FontWeight.Bold),
+            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
             modifier = Modifier.weight(1f),
         )
         AppIconButton(icon = Icons.Filled.Close, contentDescription = stringResource(CommonR.string.common_close), onClick = onDismissRequest)
@@ -595,7 +595,7 @@ private fun ColumnScope.SurveyResponsesSheetContent(responses: List<SurveyRespon
             AppText(
                 text = stringResource(R.string.acquisition_answer_prefix, response.answer),
                 style = AppTextStyle.BodyMedium,
-                override = AppTextOverride(color = BrandPrimary, fontWeight = FontWeight.Bold),
+                fontStyle = AppTextFontStyle(color = BrandPrimary, fontWeight = FontWeight.Bold),
             )
         }
         if (index != responses.lastIndex) {
@@ -621,17 +621,17 @@ private fun ScoreCircle(title: String, score: Double, maxScore: Int, ringColor: 
             modifier = Modifier.padding(AppSpacing.Small),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AppText(text = title, style = AppTextStyle.Label, override = AppTextOverride(color = StatusNeutral))
+            AppText(text = title, style = AppTextStyle.Label, fontStyle = AppTextFontStyle(color = StatusNeutral))
             Row(verticalAlignment = Alignment.Bottom) {
                 AppText(
                     text = "%.1f".format(score).toBengaliDigits(),
                     style = AppTextStyle.TitleLarge,
-                    override = AppTextOverride(fontWeight = FontWeight.Bold),
+                    fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
                 )
                 AppText(
                     text = "/$maxScore".toBengaliDigits(),
                     style = AppTextStyle.BodyMedium,
-                    override = AppTextOverride(color = StatusNeutral),
+                    fontStyle = AppTextFontStyle(color = StatusNeutral),
                 )
             }
         }
@@ -809,12 +809,12 @@ private fun ColumnScope.ApprovalReasonSheetContent(
     val noteMissing = noteRequired && noteText.isBlank()
 
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(text = stringResource(R.string.acquisition_verification_title), style = AppTextStyle.TitleMedium, override = AppTextOverride(fontWeight = FontWeight.Bold))
+        AppText(text = stringResource(R.string.acquisition_verification_title), style = AppTextStyle.TitleMedium, fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold))
         Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
         AppText(
             text = stringResource(R.string.acquisition_score_agreement_question),
             style = AppTextStyle.BodyMedium,
-            override = AppTextOverride(color = StatusNeutral),
+            fontStyle = AppTextFontStyle(color = StatusNeutral),
         )
         Spacer(modifier = Modifier.height(AppSpacing.Medium))
         LikertScaleIndicator(selectedIndex = likertIndex, onSelect = { likertIndex = it }, modifier = Modifier.fillMaxWidth())
@@ -827,14 +827,14 @@ private fun ColumnScope.ApprovalReasonSheetContent(
             AppText(text = copy.reasonHeading, style = AppTextStyle.TitleMedium)
         }
         Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
-        AppText(text = copy.reasonSubtitle, style = AppTextStyle.BodyMedium, override = AppTextOverride(color = StatusNeutral))
+        AppText(text = copy.reasonSubtitle, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusNeutral))
         Spacer(modifier = Modifier.height(AppSpacing.Medium))
 
         when {
             reasonsLoading -> Box(modifier = Modifier.fillMaxWidth().padding(AppSpacing.Medium), contentAlignment = Alignment.Center) {
                 AppProgressIndicator()
             }
-            reasonsError != null -> AppText(text = reasonsError, style = AppTextStyle.BodyMedium, override = AppTextOverride(color = StatusError))
+            reasonsError != null -> AppText(text = reasonsError, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusError))
             else -> Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
                 reasons.forEach { reason ->
                     val isSelected = reason.id in selectedReasonIds
@@ -865,13 +865,13 @@ private fun ColumnScope.ApprovalReasonSheetContent(
         AppText(
             text = stringResource(R.string.acquisition_note_required),
             style = AppTextStyle.BodyMedium,
-            override = AppTextOverride(color = StatusError),
+            fontStyle = AppTextFontStyle(color = StatusError),
         )
     }
     Spacer(modifier = Modifier.height(AppSpacing.Medium))
 
     if (submitError != null) {
-        AppText(text = submitError, style = AppTextStyle.BodyMedium, override = AppTextOverride(color = StatusError))
+        AppText(text = submitError, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusError))
         Spacer(modifier = Modifier.height(AppSpacing.Small))
     }
 
@@ -944,10 +944,10 @@ private fun LikertScaleIndicator(selectedIndex: Int, onSelect: (Int) -> Unit, mo
                     text = label,
                     style = AppTextStyle.Label,
                     textAlign = TextAlign.Center,
-                    override = if (isSelected) {
-                        AppTextOverride(fontWeight = FontWeight.Bold, color = stepColor)
+                    fontStyle = if (isSelected) {
+                        AppTextFontStyle(fontWeight = FontWeight.Bold, color = stepColor)
                     } else {
-                        AppTextOverride()
+                        AppTextFontStyle()
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )

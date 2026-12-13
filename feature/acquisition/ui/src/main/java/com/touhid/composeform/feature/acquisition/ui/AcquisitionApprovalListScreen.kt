@@ -60,7 +60,7 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBarAction
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.BrandPrimary
@@ -212,7 +212,7 @@ private fun AcquisitionApprovalListContent(
                         AppText(
                             text = stringResource(CommonR.string.common_results_found_count, state.totalCount),
                             style = AppTextStyle.Label,
-                            override = AppTextOverride(color = StatusNeutral),
+                            fontStyle = AppTextFontStyle(color = StatusNeutral),
                         )
                     }
                 }

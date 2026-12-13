@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppSize
@@ -28,7 +28,7 @@ fun AppRadioCheckCircle(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     Row(
         modifier = modifier.selectable(
@@ -41,7 +41,7 @@ fun AppRadioCheckCircle(
         horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
     ) {
         CheckCircleIndicator(selected = selected)
-        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+        StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
     }
 }
 

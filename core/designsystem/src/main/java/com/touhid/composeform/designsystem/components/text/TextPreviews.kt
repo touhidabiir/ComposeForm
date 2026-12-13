@@ -54,7 +54,7 @@ private fun TextPreview() {
                 AppIconLabelValue(
                     label = "Custom label color",
                     value = "2 No Road, Block-B, Bakalia",
-                    labelOverride = AppTextOverride(color = AppColorsNew.Error),
+                    labelFontStyle = AppTextFontStyle(color = AppColorsNew.Error),
                 )
                 AppIconLabelValue(
                     value = "Icon at the end",

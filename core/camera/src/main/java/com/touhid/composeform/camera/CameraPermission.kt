@@ -32,7 +32,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.touhid.composeform.designsystem.components.button.AppButton
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 
@@ -105,7 +105,7 @@ internal fun CameraPermissionRequest(
         AppText(
             text = stringResource(R.string.camera_permission_title),
             style = AppTextStyle.TitleLarge,
-            override = AppTextOverride(color = Color.White),
+            fontStyle = AppTextFontStyle(color = Color.White),
             textAlign = TextAlign.Center,
         )
         AppText(
@@ -116,7 +116,7 @@ internal fun CameraPermissionRequest(
                     R.string.camera_permission_message
                 },
             ),
-            override = AppTextOverride(color = Color.White.copy(alpha = 0.8f)),
+            fontStyle = AppTextFontStyle(color = Color.White.copy(alpha = 0.8f)),
             textAlign = TextAlign.Center,
         )
         AppButton(

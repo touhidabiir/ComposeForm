@@ -51,7 +51,7 @@ import com.touhid.composeform.designsystem.components.surface.AppProgressDialog
 import com.touhid.composeform.designsystem.components.surface.AppSnackbarHost
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.BrandPrimary
@@ -172,7 +172,7 @@ private fun OtpContent(
         AppText(
             text = BangladeshPhoneNumber.toInternational(state.phoneNumber),
             style = AppTextStyle.TitleMedium,
-            override = AppTextOverride(fontWeight = FontWeight.Bold),
+            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = Modifier.height(AppSpacing.Medium))
         AppText(
@@ -220,7 +220,7 @@ private fun ResendPrompt(enabled: Boolean, onResend: () -> Unit) {
             text = stringResource(R.string.login_otp_resend),
             style = AppTextStyle.BodyLarge,
             color = if (enabled) BrandPrimary else BrandPrimary.copy(alpha = 0.45f),
-            override = AppTextOverride(fontWeight = FontWeight.Medium),
+            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Medium),
         )
     }
 }
@@ -247,7 +247,7 @@ private fun SupportHotline() {
             text = LoginConfig.SUPPORT_HOTLINE,
             style = AppTextStyle.BodyLarge,
             color = MutedTextColor,
-            override = AppTextOverride(fontWeight = FontWeight.Bold),
+            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = Modifier.width(AppSpacing.Small))
         AppIconButton(

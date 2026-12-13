@@ -148,7 +148,7 @@ private fun RenderField(
     val displayLabel = questionNumberText?.let { "$it. ${field.label}" } ?: field.label
     when (field) {
         is FormField.Text -> {
-            AppText(text = displayLabel, override = field.style.toOverride(), modifier = sizeModifier)
+            AppText(text = displayLabel, fontStyle = field.style.toFontStyle(), modifier = sizeModifier)
         }
 
         is FormField.InputBox -> {
@@ -176,7 +176,7 @@ private fun RenderField(
                 checked = checked,
                 onCheckedChange = { state.update(field.key, FormValue.Text(it.toString())) },
                 label = displayLabel,
-                labelOverride = field.style.toOverride(),
+                labelFontStyle = field.style.toFontStyle(),
                 modifier = sizeModifier,
             )
         }
@@ -187,7 +187,7 @@ private fun RenderField(
                 checked = checked,
                 onCheckedChange = { state.update(field.key, FormValue.Text(it.toString())) },
                 label = displayLabel,
-                labelOverride = field.style.toOverride(),
+                labelFontStyle = field.style.toFontStyle(),
                 modifier = sizeModifier,
             )
         }
@@ -196,20 +196,20 @@ private fun RenderField(
             val selectedId = (state.values[field.key] as? FormValue.Option)?.id
             Column(modifier = sizeModifier) {
                 if (field.label.isNotBlank()) {
-                    AppText(text = displayLabel, override = field.style.toOverride())
+                    AppText(text = displayLabel, fontStyle = field.style.toFontStyle())
                 }
                 OptionsContainer(field.orientation) { optionModifier ->
                     field.options.forEach { option ->
                         RenderOption(option, optionModifier) {
                             val selected = option.id == selectedId
                             val onClick = { state.update(field.key, FormValue.Option(option.id, option.value)) }
-                            val labelOverride = option.style.toOverride()
+                            val labelFontStyle = option.style.toFontStyle()
                             when (field.appearance) {
                                 FormRadioAppearance.Dot -> AppRadioButton(
                                     selected = selected,
                                     onClick = onClick,
                                     label = option.value,
-                                    labelOverride = labelOverride,
+                                    labelFontStyle = labelFontStyle,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
 
@@ -217,7 +217,7 @@ private fun RenderField(
                                     selected = selected,
                                     onClick = onClick,
                                     label = option.value,
-                                    labelOverride = labelOverride,
+                                    labelFontStyle = labelFontStyle,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
 
@@ -225,7 +225,7 @@ private fun RenderField(
                                     selected = selected,
                                     onClick = onClick,
                                     label = option.value,
-                                    labelOverride = labelOverride,
+                                    labelFontStyle = labelFontStyle,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                             }
@@ -236,7 +236,7 @@ private fun RenderField(
         }
 
         is FormField.Dropdown -> {
-            val dropdownOptions = field.options.map { AppDropdownOption(it.value, it.style.toOverride()) }
+            val dropdownOptions = field.options.map { AppDropdownOption(it.value, it.style.toFontStyle()) }
             val selectedId = (state.values[field.key] as? FormValue.Option)?.id
             val selectedIndex = field.options.indexOfFirst { it.id == selectedId }
             AppDropdown(
@@ -248,7 +248,7 @@ private fun RenderField(
                     state.update(field.key, FormValue.Option(option.id, option.value))
                 },
                 label = displayLabel,
-                labelOverride = field.style.toOverride(),
+                labelFontStyle = field.style.toFontStyle(),
                 modifier = sizeModifier,
             )
         }
@@ -257,7 +257,7 @@ private fun RenderField(
             val selected = (state.values[field.key] as? FormValue.Options)?.selected.orEmpty()
             Column(modifier = sizeModifier) {
                 if (field.label.isNotBlank()) {
-                    AppText(text = displayLabel, override = field.style.toOverride())
+                    AppText(text = displayLabel, fontStyle = field.style.toFontStyle())
                 }
                 OptionsContainer(field.orientation) { optionModifier ->
                     field.options.forEach { option ->
@@ -274,7 +274,7 @@ private fun RenderField(
                                     state.update(field.key, FormValue.Options(newSelected))
                                 },
                                 label = option.value,
-                                labelOverride = option.style.toOverride(),
+                                labelFontStyle = option.style.toFontStyle(),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -290,7 +290,7 @@ private fun RenderField(
                     text = displayLabel,
                     onClick = onClick,
                     enabled = errors.isEmpty(),
-                    textOverride = field.style.toOverride(),
+                    textFontStyle = field.style.toFontStyle(),
                     modifier = sizeModifier,
                 )
 
@@ -299,7 +299,7 @@ private fun RenderField(
                     onClick = onClick,
                     enabled = errors.isEmpty(),
                     progressText = field.progressText,
-                    textOverride = field.style.toOverride(),
+                    textFontStyle = field.style.toFontStyle(),
                     modifier = sizeModifier,
                 )
             }

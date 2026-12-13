@@ -15,7 +15,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppShape
 
@@ -55,10 +55,10 @@ fun AppTextField(
     // Applies only to color, for label/placeholder/supportingText - fontSize/fontWeight are
     // deliberately not threaded through, since Material3's OutlinedTextField manages the label's
     // own TextStyle internally to drive its floating/shrink animation, and forcing an explicit
-    // style there risks breaking it. Color has no such interaction, so it's safe to override.
-    textOverride: AppTextOverride = AppTextOverride(),
+    // style there risks breaking it. Color has no such interaction, so it's safe to change.
+    textFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
-    val overrideTextColor = if (textOverride.color.isSpecified) textOverride.color else Color.Unspecified
+    val fontStyleTextColor = if (textFontStyle.color.isSpecified) textFontStyle.color else Color.Unspecified
     val keyboardType = when (type) {
         AppTextFieldType.Text -> KeyboardType.Text
         AppTextFieldType.Number -> KeyboardType.Number
@@ -86,10 +86,10 @@ fun AppTextField(
         },
         enabled = if (wholeFieldTriggersAction) false else enabled,
         readOnly = readOnly,
-        label = label?.let { { Text(it, color = overrideTextColor) } },
-        placeholder = placeholder?.let { { Text(it, color = overrideTextColor) } },
+        label = label?.let { { Text(it, color = fontStyleTextColor) } },
+        placeholder = placeholder?.let { { Text(it, color = fontStyleTextColor) } },
         isError = isError,
-        supportingText = supportingText?.let { { Text(it, color = overrideTextColor) } },
+        supportingText = supportingText?.let { { Text(it, color = fontStyleTextColor) } },
         singleLine = singleLine,
         maxLines = if (singleLine) 1 else maxLines,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),

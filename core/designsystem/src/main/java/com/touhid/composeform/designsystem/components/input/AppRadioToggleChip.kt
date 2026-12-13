@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppBorderWidth
 import com.touhid.composeform.designsystem.theme.AppColorsNew
@@ -31,7 +31,7 @@ fun AppRadioToggleChip(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     Surface(
         modifier = modifier.selectable(
@@ -47,7 +47,7 @@ fun AppRadioToggleChip(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+            StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
             SelectionCircle(selected = selected)
         }
     }

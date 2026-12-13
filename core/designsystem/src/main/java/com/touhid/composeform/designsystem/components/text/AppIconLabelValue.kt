@@ -34,10 +34,10 @@ fun AppIconLabelValue(
     label: String? = null,
     icon: (@Composable () -> Unit)? = null,
     iconPosition: AppIconPosition = AppIconPosition.Start,
-    labelOverride: AppTextOverride = AppTextOverride(),
-    valueOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
+    valueFontStyle: AppTextFontStyle = AppTextFontStyle(),
     subValue: String? = null,
-    subValueOverride: AppTextOverride = AppTextOverride(),
+    subValueFontStyle: AppTextFontStyle = AppTextFontStyle(),
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val textBlock: @Composable () -> Unit = {
@@ -47,7 +47,7 @@ fun AppIconLabelValue(
                     text = it,
                     style = AppTextStyleNew.Body,
                     color = AppColorsNew.TextStrong,
-                    override = labelOverride,
+                    fontStyle = labelFontStyle,
                 )
             }
             Row(
@@ -55,7 +55,7 @@ fun AppIconLabelValue(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.XS),
             ) {
-                StyledText(text = value, style = AppTextStyleNew.Title, override = valueOverride)
+                StyledText(text = value, style = AppTextStyleNew.Title, fontStyle = valueFontStyle)
                 trailingIcon?.invoke()
             }
             subValue?.let {
@@ -63,7 +63,7 @@ fun AppIconLabelValue(
                     text = it,
                     style = AppTextStyleNew.Body,
                     color = AppColorsNew.TextSecondary,
-                    override = subValueOverride,
+                    fontStyle = subValueFontStyle,
                     modifier = Modifier.padding(top = AppSpacingNew.XS),
                 )
             }

@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.Role
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppSpacingNew
@@ -28,7 +28,7 @@ fun AppCheckbox(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
     // Escape hatch for a one-off checked-state accent color that doesn't warrant its own theme
     // token - no-op (falls back to AppColorsNew.Brand) when left unspecified, same convention as
     // AppButton's containerColor/contentColor.
@@ -53,12 +53,12 @@ fun AppCheckbox(
     ) {
         if (position == AppCheckboxPosition.Start) {
             Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, colors = checkboxColors)
-            StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+            StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
         } else {
             // weight(1f) pushes the checkbox to the row's trailing edge - relies on the caller's
             // own container giving this Row a bounded width to expand into (e.g. via its own
             // fillMaxWidth()), same as any other weighted Row child.
-            StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride, modifier = Modifier.weight(1f))
+            StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle, modifier = Modifier.weight(1f))
             Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, colors = checkboxColors)
         }
     }

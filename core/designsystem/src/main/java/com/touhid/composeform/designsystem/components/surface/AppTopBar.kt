@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppTextStyleNew
@@ -23,7 +23,7 @@ data class AppTopBarAction(
 fun AppTopBar(
     title: String,
     modifier: Modifier = Modifier,
-    titleOverride: AppTextOverride = AppTextOverride(),
+    titleFontStyle: AppTextFontStyle = AppTextFontStyle(),
     navigationIcon: ImageVector? = null,
     navigationIconContentDescription: String = "Navigate back",
     onNavigationClick: () -> Unit = {},
@@ -32,7 +32,7 @@ fun AppTopBar(
 ) {
     TopAppBar(
         modifier = modifier,
-        title = { StyledText(text = title, style = AppTextStyleNew.Title, color = AppColorsNew.TextStrong, override = titleOverride) },
+        title = { StyledText(text = title, style = AppTextStyleNew.Title, color = AppColorsNew.TextStrong, fontStyle = titleFontStyle) },
         navigationIcon = {
             navigationIcon?.let {
                 AppIconButton(

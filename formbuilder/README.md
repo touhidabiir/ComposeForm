@@ -8,7 +8,7 @@ formbuilder/src/main/java/com/touhid/composeform/formbuilder/
 │                            # FormTextStyle, FormSize, FormOrientation, FormValue — the JSON-facing data model
 ├── FormSchemaParser.kt      # parseFormSchema(jsonString): FormSchema
 ├── FormValidator.kt         # internal validate(schema, values): Map<String, String> (field key -> error)
-├── FormFieldMappers.kt      # FormTextStyle -> AppTextOverride, inputType string -> AppTextFieldType,
+├── FormFieldMappers.kt      # FormTextStyle -> AppTextFontStyle, inputType string -> AppTextFieldType,
 │                            # FormSize -> Modifier (fillMaxWidth/Height, fixed dp, or no-op for wrap_content)
 ├── FormState.kt             # internal FormState (values + touched), rememberSaveable via a kotlinx.serialization Saver
 ├── FormRenderer.kt          # public FormRenderer(schema, modifier, onSubmit) entry point

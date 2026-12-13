@@ -81,7 +81,7 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBarAction
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.BrandPrimary
@@ -256,7 +256,7 @@ private fun LeadDashboardContent(
                         AppText(
                             text = stringResource(CommonR.string.common_results_found_count, state.totalCount),
                             style = AppTextStyle.Label,
-                            override = AppTextOverride(color = StatusNeutral),
+                            fontStyle = AppTextFontStyle(color = StatusNeutral),
                         )
                     }
                 }
@@ -375,7 +375,7 @@ private fun LeadListCard(lead: LeadListItem, onSubmitEkycTapped: () -> Unit) {
                 label = stringResource(R.string.leaddashboard_reviewer),
                 value = "${reviewer.name} (${reviewer.designation})",
                 icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
-                valueOverride = AppTextOverride(color = AccentIndigo),
+                valueFontStyle = AppTextFontStyle(color = AccentIndigo),
                 subValue = "${reviewer.hierarchyKey}- ${reviewer.hierarchyValue}",
             )
         }
@@ -386,7 +386,7 @@ private fun LeadListCard(lead: LeadListItem, onSubmitEkycTapped: () -> Unit) {
                 label = stringResource(R.string.leaddashboard_ekyc_submitter),
                 value = submitter.name,
                 icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
-                valueOverride = AppTextOverride(color = AccentIndigo),
+                valueFontStyle = AppTextFontStyle(color = AccentIndigo),
             )
         }
 
@@ -467,7 +467,7 @@ private fun RejectionDetailsSheet(lead: LeadListItem, onDismissRequest: () -> Un
             AppText(
                 text = lead.shopName,
                 style = AppTextStyle.TitleMedium,
-                override = AppTextOverride(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                fontStyle = AppTextFontStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold),
                 modifier = Modifier.weight(1f),
             )
             AppIconButton(icon = Icons.Filled.Close, contentDescription = stringResource(CommonR.string.common_close), onClick = onDismissRequest)

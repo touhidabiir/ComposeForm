@@ -24,19 +24,19 @@ enum class AppTextStyle(internal val newStyle: AppTextStyleNew) {
     Label(AppTextStyleNew.BodyBold),
 }
 
-/** The old text entry point: [AppTextNew] plus [override]. Use [AppTextNew] in new code. */
+/** The old text entry point: [AppTextNew] plus [fontStyle]. Use [AppTextNew] in new code. */
 @Composable
 fun AppText(
     text: String,
     modifier: Modifier = Modifier,
     style: AppTextStyle = AppTextStyle.BodyLarge,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
+    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    StyledText(AnnotatedString(text), style.newStyle, color, override, modifier, maxLines, overflow, textAlign)
+    StyledText(AnnotatedString(text), style.newStyle, color, fontStyle, modifier, maxLines, overflow, textAlign)
 }
 
 // For text where only part of the run needs a different color/weight (e.g. a colored "নোট:"
@@ -48,18 +48,18 @@ fun AppText(
     modifier: Modifier = Modifier,
     style: AppTextStyle = AppTextStyle.BodyLarge,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
+    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    StyledText(text, style.newStyle, color, override, modifier, maxLines, overflow, textAlign)
+    StyledText(text, style.newStyle, color, fontStyle, modifier, maxLines, overflow, textAlign)
 }
 
 /**
  * The one place the design system draws text, for [AppText], [AppTextNew] and every component
- * label. [override] exists only for the components whose public API still takes an
- * [AppTextOverride]; new code leaves it empty. An unspecified [color] follows the surrounding
+ * label. [fontStyle] exists only for the components whose public API still takes an
+ * [AppTextFontStyle]; new code leaves it empty. An unspecified [color] follows the surrounding
  * content color: [AppColorsNew.TextPrimary] on a plain surface, white inside a brand button. The
  * font family comes from the current theme, so
  * AppLocalizedTypography's font still applies.
@@ -69,7 +69,7 @@ internal fun StyledText(
     text: AnnotatedString,
     style: AppTextStyleNew,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
+    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
@@ -77,13 +77,13 @@ internal fun StyledText(
 ) {
     val base = style.toTextStyle().copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily)
     val resolvedStyle = base.copy(
-        fontSize = override.fontSize.orElse(base.fontSize),
-        fontWeight = override.fontWeight ?: base.fontWeight,
+        fontSize = fontStyle.fontSize.orElse(base.fontSize),
+        fontWeight = fontStyle.fontWeight ?: base.fontWeight,
     )
     Text(
         text = text,
         modifier = modifier,
-        color = if (override.color.isSpecified) override.color else color,
+        color = if (fontStyle.color.isSpecified) fontStyle.color else color,
         style = resolvedStyle,
         maxLines = maxLines,
         overflow = overflow,
@@ -96,11 +96,11 @@ internal fun StyledText(
     text: String,
     style: AppTextStyleNew,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
+    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    StyledText(AnnotatedString(text), style, color, override, modifier, maxLines, overflow, textAlign)
+    StyledText(AnnotatedString(text), style, color, fontStyle, modifier, maxLines, overflow, textAlign)
 }

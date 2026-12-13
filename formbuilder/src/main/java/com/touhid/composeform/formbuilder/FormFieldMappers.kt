@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.touhid.composeform.designsystem.components.input.AppTextFieldType
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.theme.InterFontFamily
 import com.touhid.composeform.designsystem.theme.NotoSansBengaliFontFamily
 import com.touhid.composeform.formbuilder.schema.FormBorder
@@ -22,9 +22,9 @@ import com.touhid.composeform.formbuilder.schema.FormLanguage
 import com.touhid.composeform.formbuilder.schema.FormSize
 import com.touhid.composeform.formbuilder.schema.FormTextStyle
 
-internal fun FormTextStyle?.toOverride(): AppTextOverride {
-    if (this == null) return AppTextOverride()
-    return AppTextOverride(
+internal fun FormTextStyle?.toFontStyle(): AppTextFontStyle {
+    if (this == null) return AppTextFontStyle()
+    return AppTextFontStyle(
         fontSize = size?.sp ?: TextUnit.Unspecified,
         fontWeight = weight?.toFontWeight(),
         color = color?.let { parseHexColor(it) } ?: Color.Unspecified,

@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppBorderWidth
 import com.touhid.composeform.designsystem.theme.AppColorsNew
@@ -55,11 +55,11 @@ fun AppButton(
     enabled: Boolean = true,
     buttonType: AppButtonStyle = AppButtonStyle.Primary,
     // Escape hatch for a one-off brand color that doesn't warrant its own AppButtonStyle case -
-    // no-op (falls back to buttonType) when left unspecified, same convention as AppTextOverride.
+    // no-op (falls back to buttonType) when left unspecified, same convention as AppTextFontStyle.
     containerColor: Color = Color.Unspecified,
     contentColor: Color = Color.Unspecified,
     leadingIcon: (@Composable () -> Unit)? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
+    textFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     val styleColors = when (buttonType) {
         AppButtonStyle.Primary -> ButtonDefaults.buttonColors(containerColor = AppColorsNew.Brand, contentColor = AppColorsNew.OnBrand)
@@ -79,7 +79,7 @@ fun AppButton(
             it()
             Spacer(modifier = Modifier.width(AppSpacingNew.S))
         }
-        StyledText(text = text, style = AppTextStyleNew.BodyBold, override = textOverride)
+        StyledText(text = text, style = AppTextStyleNew.BodyBold, fontStyle = textFontStyle)
     }
 }
 
@@ -94,7 +94,7 @@ fun AppOutlinedButton(
     // covers both the text and the border.
     contentColor: Color = Color.Unspecified,
     leadingIcon: (@Composable () -> Unit)? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
+    textFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     val styleColor = when (buttonType) {
         AppButtonStyle.Primary -> AppColorsNew.Brand
@@ -122,7 +122,7 @@ fun AppOutlinedButton(
             it()
             Spacer(modifier = Modifier.width(AppSpacingNew.S))
         }
-        StyledText(text = text, style = AppTextStyleNew.BodyBold, override = textOverride)
+        StyledText(text = text, style = AppTextStyleNew.BodyBold, fontStyle = textFontStyle)
     }
 }
 
@@ -133,7 +133,7 @@ fun AppStepperButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     progressText: String? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
+    textFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     val containerColor = AppColorsNew.Brand
     val contentColor = AppColorsNew.OnBrand
@@ -161,7 +161,7 @@ fun AppStepperButton(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                StyledText(text = label, style = AppTextStyleNew.BodyBold, override = textOverride)
+                StyledText(text = label, style = AppTextStyleNew.BodyBold, fontStyle = textFontStyle)
                 Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(AppIconSize.M))
             }
             if (progressText != null) {

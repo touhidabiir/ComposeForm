@@ -10,8 +10,8 @@ import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 /**
- * Text in one of the app's [AppTextStyleNew] styles. Unlike AppText there is no size or weight
- * override: pick the style that matches, so the same kind of text looks the same everywhere.
+ * Text in one of the app's [AppTextStyleNew] styles. Unlike AppText there is no [AppTextFontStyle]
+ * to change size or weight: pick the style that matches, so the same kind of text looks the same everywhere.
  * [color] should be one of [AppColorsNew]; left unspecified it follows the surrounding content
  * color: [AppColorsNew.TextPrimary] on a plain surface, [AppColorsNew.OnBrand] inside a brand button.
  */

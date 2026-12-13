@@ -16,10 +16,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.isSpecified
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.orElse
 
-data class AppDropdownOption(val label: String, val labelOverride: AppTextOverride = AppTextOverride())
+data class AppDropdownOption(val label: String, val labelFontStyle: AppTextFontStyle = AppTextFontStyle())
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,16 +29,16 @@ fun AppDropdown(
     onOptionSelected: (AppDropdownOption) -> Unit,
     modifier: Modifier = Modifier,
     label: String? = null,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     val baseTextStyle = LocalTextStyle.current
-    val selectedOverride = selectedOption?.labelOverride ?: AppTextOverride()
+    val selectedFontStyle = selectedOption?.labelFontStyle ?: AppTextFontStyle()
     val resolvedTextStyle = baseTextStyle.copy(
-        fontSize = selectedOverride.fontSize.orElse(baseTextStyle.fontSize),
-        fontWeight = selectedOverride.fontWeight ?: baseTextStyle.fontWeight,
-        color = if (selectedOverride.color.isSpecified) selectedOverride.color else baseTextStyle.color,
+        fontSize = selectedFontStyle.fontSize.orElse(baseTextStyle.fontSize),
+        fontWeight = selectedFontStyle.fontWeight ?: baseTextStyle.fontWeight,
+        color = if (selectedFontStyle.color.isSpecified) selectedFontStyle.color else baseTextStyle.color,
     )
 
     ExposedDropdownMenuBox(
@@ -52,7 +52,7 @@ fun AppDropdown(
             onValueChange = {},
             readOnly = true,
             textStyle = resolvedTextStyle,
-            label = label?.let { { AppText(text = it, override = labelOverride) } },
+            label = label?.let { { AppText(text = it, fontStyle = labelFontStyle) } },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
         )
         ExposedDropdownMenu(
@@ -61,7 +61,7 @@ fun AppDropdown(
         ) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { AppText(text = option.label, override = option.labelOverride) },
+                    text = { AppText(text = option.label, fontStyle = option.labelFontStyle) },
                     onClick = {
                         onOptionSelected(option)
                         expanded = false

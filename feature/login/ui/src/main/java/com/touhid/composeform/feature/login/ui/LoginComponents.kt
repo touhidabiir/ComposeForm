@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
 
 private val VersionColor = Color(0xFF2E2A6B)
@@ -35,7 +35,7 @@ internal fun LoginTitle(text: String, modifier: Modifier = Modifier) {
         text = text,
         modifier = modifier,
         style = AppTextStyle.TitleLarge,
-        override = AppTextOverride(fontWeight = FontWeight.Bold),
+        fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
     )
 }
 

@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.DialogProperties
 import com.touhid.composeform.designsystem.components.button.AppButtonStyle
 import com.touhid.composeform.designsystem.components.text.AppTextNew
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.components.text.StyledText
 import com.touhid.composeform.designsystem.theme.AppColorsNew
 import com.touhid.composeform.designsystem.theme.AppShape
@@ -38,8 +38,8 @@ fun AppAlertDialog(
     confirmButtonType: AppButtonStyle = AppButtonStyle.Primary,
     // false blocks back press / outside tap, e.g. while a decision must be made explicitly.
     dismissible: Boolean = true,
-    titleOverride: AppTextOverride = AppTextOverride(),
-    messageOverride: AppTextOverride = AppTextOverride(),
+    titleFontStyle: AppTextFontStyle = AppTextFontStyle(),
+    messageFontStyle: AppTextFontStyle = AppTextFontStyle(),
     onDismissClick: (() -> Unit)? = null,
 ) {
     val confirmColor = when (confirmButtonType) {
@@ -61,8 +61,8 @@ fun AppAlertDialog(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible),
-        title = { StyledText(text = title, style = AppTextStyleNew.Heading, color = AppColorsNew.TextStrong, override = titleOverride) },
-        text = { StyledText(text = message, style = AppTextStyleNew.Body, color = AppColorsNew.TextSecondary, override = messageOverride) },
+        title = { StyledText(text = title, style = AppTextStyleNew.Heading, color = AppColorsNew.TextStrong, fontStyle = titleFontStyle) },
+        text = { StyledText(text = message, style = AppTextStyleNew.Body, color = AppColorsNew.TextSecondary, fontStyle = messageFontStyle) },
         confirmButton = {
             TextButton(
                 onClick = onConfirm,

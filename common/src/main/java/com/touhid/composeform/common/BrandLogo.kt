@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.BrandPrimary
 
@@ -46,7 +46,7 @@ fun BrandLogo(modifier: Modifier = Modifier, onBrandBackground: Boolean = false)
         ) {
             AppText(
                 text = stringResource(R.string.common_brand_name),
-                override = AppTextOverride(fontSize = 34.sp, fontWeight = FontWeight.Normal, color = contentColor),
+                fontStyle = AppTextFontStyle(fontSize = 34.sp, fontWeight = FontWeight.Normal, color = contentColor),
             )
             Box(
                 modifier = Modifier
@@ -56,7 +56,7 @@ fun BrandLogo(modifier: Modifier = Modifier, onBrandBackground: Boolean = false)
             ) {
                 AppText(
                     text = stringResource(R.string.common_brand_tag),
-                    override = AppTextOverride(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = contentColor),
+                    fontStyle = AppTextFontStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = contentColor),
                 )
             }
         }
