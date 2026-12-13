@@ -9,46 +9,48 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 
+// The app is light-only (ComposeFormAppTheme); this only feeds the Dark previews.
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFFD0BCFF),
+    secondary = Color(0xFFCCC2DC),
+    tertiary = Color(0xFFEFB8C8),
 )
 
-// Every Material3 color role comes from AppColorsNew, so Material components that pick their own
+// Every Material3 color role comes from AppColors, so Material components that pick their own
 // colors (text fields, menus, switches, snackbars) match the rest of the app. Surfaces stay plain
 // white rather than picking up a brand tint.
 private val LightColorScheme = lightColorScheme(
-    primary = AppColorsNew.Brand,
-    onPrimary = AppColorsNew.OnBrand,
-    primaryContainer = AppColorsNew.BrandContainer,
-    onPrimaryContainer = AppColorsNew.Brand,
-    secondary = AppColorsNew.TextSecondary,
-    onSecondary = AppColorsNew.OnBrand,
-    tertiary = AppColorsNew.Info,
-    onTertiary = AppColorsNew.OnBrand,
-    background = AppColorsNew.Background,
-    onBackground = AppColorsNew.TextPrimary,
-    surface = AppColorsNew.Surface,
-    onSurface = AppColorsNew.TextPrimary,
-    surfaceVariant = AppColorsNew.Background,
-    onSurfaceVariant = AppColorsNew.TextSecondary,
-    surfaceTint = AppColorsNew.Surface,
-    surfaceContainerLowest = AppColorsNew.Surface,
-    surfaceContainerLow = AppColorsNew.Surface,
-    surfaceContainer = AppColorsNew.Surface,
-    surfaceContainerHigh = AppColorsNew.Surface,
-    surfaceContainerHighest = AppColorsNew.Background,
-    outline = AppColorsNew.TextHint,
-    outlineVariant = AppColorsNew.Divider,
-    error = AppColorsNew.Error,
-    onError = AppColorsNew.OnBrand,
-    errorContainer = AppColorsNew.ErrorContainer,
-    onErrorContainer = AppColorsNew.Error,
-    scrim = AppColorsNew.Scrim,
+    primary = AppColors.Brand,
+    onPrimary = AppColors.OnBrand,
+    primaryContainer = AppColors.BrandContainer,
+    onPrimaryContainer = AppColors.Brand,
+    secondary = AppColors.TextSecondary,
+    onSecondary = AppColors.OnBrand,
+    tertiary = AppColors.Info,
+    onTertiary = AppColors.OnBrand,
+    background = AppColors.Background,
+    onBackground = AppColors.TextPrimary,
+    surface = AppColors.Surface,
+    onSurface = AppColors.TextPrimary,
+    surfaceVariant = AppColors.Background,
+    onSurfaceVariant = AppColors.TextSecondary,
+    surfaceTint = AppColors.Surface,
+    surfaceContainerLowest = AppColors.Surface,
+    surfaceContainerLow = AppColors.Surface,
+    surfaceContainer = AppColors.Surface,
+    surfaceContainerHigh = AppColors.Surface,
+    surfaceContainerHighest = AppColors.Background,
+    outline = AppColors.TextHint,
+    outlineVariant = AppColors.Divider,
+    error = AppColors.Error,
+    onError = AppColors.OnBrand,
+    errorContainer = AppColors.ErrorContainer,
+    onErrorContainer = AppColors.Error,
+    scrim = AppColors.Scrim,
 )
 
 @Composable

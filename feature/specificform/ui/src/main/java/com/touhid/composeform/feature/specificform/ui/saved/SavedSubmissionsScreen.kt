@@ -34,16 +34,15 @@ import com.touhid.composeform.designsystem.components.surface.AppSnackbarHost
 import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.StatusError
-import com.touhid.composeform.designsystem.theme.StatusNeutral
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.feature.specificform.domain.SavedSubmission
 import com.touhid.composeform.feature.specificform.ui.R
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun SavedSubmissionsScreen(
@@ -126,7 +125,7 @@ private fun SavedSubmissionsContent(
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = edgeToEdgeContentPadding(),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
             ) {
                 items(state.items, key = { it.id }) { item ->
                     SavedSubmissionRow(
@@ -153,14 +152,14 @@ private fun SavedSubmissionRow(
     onDelete: () -> Unit,
 ) {
     AppCard(modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
-            AppText(text = item.title, style = AppTextStyle.TitleMedium)
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
+            AppText(text = item.title, style = AppTextStyle.Title)
             AppText(
                 text = stringResource(R.string.specificform_saved_on, formatSavedAt(item.savedAt)),
-                style = AppTextStyle.BodyMedium,
-                color = StatusNeutral,
+                style = AppTextStyle.Body,
+                color = AppColors.TextSecondary,
             )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                 AppOutlinedButton(
                     text = stringResource(if (isUploading) R.string.specificform_uploading else R.string.specificform_upload),
                     onClick = onUpload,
@@ -171,7 +170,7 @@ private fun SavedSubmissionRow(
                     contentDescription = stringResource(R.string.specificform_delete),
                     onClick = onDelete,
                     enabled = !isUploading,
-                    tint = StatusError,
+                    tint = AppColors.Error,
                 )
             }
         }

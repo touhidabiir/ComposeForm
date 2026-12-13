@@ -31,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.touhid.composeform.common.R as CommonR
 import com.touhid.composeform.designsystem.components.button.AppButton
@@ -74,7 +73,7 @@ internal fun WebPageScreen(url: String, title: String?, onClose: () -> Unit) {
             if (loading) {
                 AppLinearProgressIndicator(
                     progress = { progress },
-                    modifier = Modifier.fillMaxWidth().height(2.dp),
+                    modifier = Modifier.fillMaxWidth().height(AppSpacing.XXS),
                 )
             }
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -148,8 +147,8 @@ private fun LoadError(onRetry: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
-            .padding(AppSpacing.Large),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium, Alignment.CenterVertically),
+            .padding(AppSpacing.XL),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.L, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AppText(text = stringResource(R.string.webview_load_error), textAlign = TextAlign.Center)

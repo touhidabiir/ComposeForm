@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
@@ -28,11 +27,11 @@ private fun CameraFeedPlaceholder() {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFF3A3A3A), Color(0xFF111111)))),
+            .background(Brush.verticalGradient(listOf(Color(0xFF3A3A3A), Color(0xFF111111)))), // design-token-ok: a stand-in for the camera image
     ) {
         AppText(
             text = "Camera feed",
-            fontStyle = AppTextFontStyle(color = Color.White.copy(alpha = 0.6f)),
+            color = Color.White.copy(alpha = 0.6f),
         )
     }
 }
@@ -151,9 +150,9 @@ private fun CaptureButtonPreview() {
     ComposeFormTheme {
         // The three flash modes, then flash + capture disabled (as while capturing).
         Row(
-            horizontalArrangement = Arrangement.spacedBy(AppSpacing.Large),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.XL),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(AppSpacing.Large),
+            modifier = Modifier.padding(AppSpacing.XL),
         ) {
             FlashMode.entries.forEach { mode ->
                 FlashButton(flash = FlashControl(mode = mode, onClick = {}), enabled = true, color = Color.White)

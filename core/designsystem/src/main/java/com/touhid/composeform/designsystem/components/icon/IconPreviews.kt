@@ -11,7 +11,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -21,8 +21,8 @@ private fun IconButtonPreview() {
     ComposeFormTheme {
         Surface {
             Row(
-                modifier = Modifier.padding(AppSpacingNew.L),
-                horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
+                modifier = Modifier.padding(AppSpacing.L),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 AppIconButton(icon = Icons.Filled.Menu, contentDescription = "Menu", onClick = {})
                 AppIconButton(icon = Icons.Filled.Settings, contentDescription = "Settings", onClick = {}, enabled = false)

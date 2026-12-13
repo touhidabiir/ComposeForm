@@ -17,8 +17,8 @@ import com.touhid.composeform.designsystem.components.button.AppButtonStyle
 import com.touhid.composeform.designsystem.components.button.AppOutlinedButton
 import com.touhid.composeform.designsystem.components.layout.AppScaffold
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormAppTheme
 
 // Stands in for a real eKYC verification flow (e.g. a third-party SDK's own Activity) - this
@@ -37,13 +37,13 @@ class EkycVerificationActivity : ComponentActivity() {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(AppSpacing.Medium),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium, Alignment.CenterVertically),
+                            .padding(AppSpacing.L),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.L, Alignment.CenterVertically),
                     ) {
-                        AppText(text = "ই-কেওয়াইসি ভেরিফিকেশন (ডামি)", style = AppTextStyle.TitleMedium)
+                        AppText(text = "ই-কেওয়াইসি ভেরিফিকেশন (ডামি)", style = AppTextStyle.Title)
                         AppText(
                             text = "প্রকৃত ভেরিফিকেশন ফ্লো এখানে বসবে - এই স্ক্রিনটি শুধু ফলাফল ফিরিয়ে দেওয়ার প্রবাহ পরীক্ষা করার জন্য।",
-                            style = AppTextStyle.BodyMedium,
+                            style = AppTextStyle.Body,
                         )
                         AppButton(
                             text = "Confirm",

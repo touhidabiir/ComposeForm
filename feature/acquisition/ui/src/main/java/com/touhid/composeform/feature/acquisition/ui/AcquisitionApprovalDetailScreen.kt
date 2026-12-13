@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -53,9 +52,7 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -64,6 +61,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.touhid.composeform.common.ListEmptyState
+import com.touhid.composeform.common.R as CommonR
 import com.touhid.composeform.common.copyIconButton
 import com.touhid.composeform.common.formatRejectionTimestamp
 import com.touhid.composeform.designsystem.components.button.AppButton
@@ -88,15 +86,15 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppBorderWidth
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppIconSize
+import com.touhid.composeform.designsystem.theme.AppShape
+import com.touhid.composeform.designsystem.theme.AppSize
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
-import com.touhid.composeform.designsystem.theme.StatusError
-import com.touhid.composeform.designsystem.theme.StatusNeutral
-import com.touhid.composeform.designsystem.theme.StatusNeutralContainer
-import com.touhid.composeform.designsystem.theme.StatusSuccess
+import com.touhid.composeform.designsystem.theme.toSpanStyle
 import com.touhid.composeform.feature.acquisition.domain.AcquisitionAudit
 import com.touhid.composeform.feature.acquisition.domain.AcquisitionDetail
 import com.touhid.composeform.feature.acquisition.domain.AcquisitionImages
@@ -105,22 +103,17 @@ import com.touhid.composeform.feature.acquisition.domain.ContactInfo
 import com.touhid.composeform.feature.acquisition.domain.ContactPerson
 import com.touhid.composeform.feature.acquisition.domain.DigitalPayment
 import com.touhid.composeform.feature.acquisition.domain.Facility
-import com.touhid.composeform.lead.domain.LeadCloser
 import com.touhid.composeform.feature.acquisition.domain.OutletInfo
 import com.touhid.composeform.feature.acquisition.domain.PremiumnessScoreRange
+import com.touhid.composeform.feature.acquisition.domain.SurveyResponse
+import com.touhid.composeform.feature.acquisition.domain.WalletInfo
+import com.touhid.composeform.lead.domain.LeadCloser
 import com.touhid.composeform.lead.domain.Rejection
 import com.touhid.composeform.lead.domain.RejectionReason
 import com.touhid.composeform.lead.domain.Reviewer
-import com.touhid.composeform.feature.acquisition.domain.SurveyResponse
-import com.touhid.composeform.feature.acquisition.domain.WalletInfo
-import com.touhid.composeform.common.R as CommonR
 
-private val RowIconSize = 16.dp
+private val RowIconSize = AppIconSize.S
 private const val MaxPremiumnessScore = 100
-
-// Same brand secondary accent as the list screens - one caller here too, kept local rather than
-// promoted into :designsystem's theme (see LeadDashboardScreen.kt for the fuller rationale).
-private val AccentIndigo = Color(0xFF675C92)
 
 // The generic marker icon most Outlet/Wallet Information rows use in the design - only the
 // phone and address rows get a semantically distinct icon (phone/location glyphs).
@@ -129,7 +122,7 @@ private val genericRowIcon: @Composable () -> Unit = {
         icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
         contentDescription = null,
         modifier = Modifier.size(RowIconSize),
-        tint = StatusNeutral,
+        tint = AppColors.TextSecondary,
     )
 }
 
@@ -207,7 +200,7 @@ private fun AcquisitionApprovalDetailContent(
         },
         bottomBar = {
             if (state.detail != null) {
-                AppBottomActionBar(cornerRadius = AppSpacing.Medium) {
+                AppBottomActionBar(cornerRadius = AppSpacing.L) {
                     // onApprove/onReject (navigation-worthy - pops the back stack, see
                     // AcquisitionActivity) aren't called directly from these buttons. Tapping either
                     // opens its reason sheet first; onApprove/onReject only fire once the sheet's
@@ -217,14 +210,14 @@ private fun AcquisitionApprovalDetailContent(
                         text = stringResource(R.string.acquisition_reject),
                         onClick = { onAction(AcquisitionApprovalDetailAction.OnRejectTapped) },
                         buttonType = AppButtonStyle.Danger,
-                        leadingIcon = { AppIcon(icon = Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = StatusError) },
+                        leadingIcon = { AppIcon(icon = Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = AppColors.Error) },
                         modifier = Modifier.weight(1f),
                     )
                     AppButton(
                         text = stringResource(R.string.acquisition_approve),
                         onClick = { onAction(AcquisitionApprovalDetailAction.OnApproveTapped) },
                         buttonType = AppButtonStyle.Success,
-                        leadingIcon = { AppIcon(icon = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = Color.White) },
+                        leadingIcon = { AppIcon(icon = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = AppColors.OnBrand) },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -273,8 +266,8 @@ private fun AcquisitionDetailBody(detail: AcquisitionDetail) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(AppSpacing.Medium),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+            .padding(AppSpacing.L),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
     ) {
         ShopIdentityCard(shopName = detail.shopName, walletNumber = detail.walletNumber)
 
@@ -301,26 +294,26 @@ private fun AcquisitionDetailBody(detail: AcquisitionDetail) {
             val ownerName = if (hasOwnerData) outletOwner.name else contactPerson.name
             val ownerPhone = if (hasOwnerData) outletOwner.phoneNumber else contactPerson.phoneNumber
 
-            AppText(text = stringResource(R.string.acquisition_owner_contact_title), style = AppTextStyle.TitleMedium)
-            Spacer(modifier = Modifier.height(AppSpacing.Medium))
+            AppText(text = stringResource(R.string.acquisition_owner_contact_title), style = AppTextStyle.Title)
+            Spacer(modifier = Modifier.height(AppSpacing.L))
             AppIconLabelValue(
                 label = stringResource(R.string.acquisition_shop_owner_info),
                 value = ownerName,
                 icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = Modifier.size(RowIconSize)) },
             )
-            Spacer(modifier = Modifier.height(AppSpacing.Small))
+            Spacer(modifier = Modifier.height(AppSpacing.S))
             AppIconLabelValue(
                 value = ownerPhone,
                 trailingIcon = copyIconButton(ownerPhone),
             )
             if (hasOwnerData) {
-                Spacer(modifier = Modifier.height(AppSpacing.Medium))
+                Spacer(modifier = Modifier.height(AppSpacing.L))
                 AppIconLabelValue(
                     label = contactPerson.designation?.let { stringResource(R.string.acquisition_shop_operator_info_with_designation, it) } ?: stringResource(R.string.acquisition_shop_operator_info),
                     value = contactPerson.name,
                     icon = { AppIcon(icon = Icons.Filled.Groups, contentDescription = null, modifier = Modifier.size(RowIconSize)) },
                 )
-                Spacer(modifier = Modifier.height(AppSpacing.Small))
+                Spacer(modifier = Modifier.height(AppSpacing.S))
                 AppIconLabelValue(
                     value = contactPerson.phoneNumber,
                     trailingIcon = copyIconButton(contactPerson.phoneNumber),
@@ -336,11 +329,11 @@ private fun AcquisitionDetailBody(detail: AcquisitionDetail) {
 @Composable
 private fun ShopIdentityCard(shopName: String, walletNumber: String) {
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
-            AppIcon(icon = Icons.Filled.Storefront, contentDescription = null, modifier = Modifier.size(24.dp), tint = BrandPrimary)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.L)) {
+            AppIcon(icon = Icons.Filled.Storefront, contentDescription = null, modifier = Modifier.size(AppIconSize.M), tint = AppColors.Brand)
             Column {
-                AppText(text = shopName, style = AppTextStyle.Label, fontStyle = AppTextFontStyle(color = StatusNeutral))
-                AppText(text = walletNumber, style = AppTextStyle.BodyLarge, fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold))
+                AppText(text = shopName, style = AppTextStyle.BodyBold, color = AppColors.TextSecondary)
+                AppText(text = walletNumber, style = AppTextStyle.BodyBold)
             }
         }
     }
@@ -359,25 +352,25 @@ private fun PreviousRejectionsCard(rejections: List<Rejection>) {
         Row(
             modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
         ) {
-            AppIcon(icon = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = Modifier.size(20.dp), tint = BrandPrimary)
+            AppIcon(icon = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = Modifier.size(AppIconSize.M), tint = AppColors.Brand)
             AppText(
                 text = stringResource(R.string.acquisition_previous_rejections_title),
-                style = AppTextStyle.TitleMedium,
-                color = BrandPrimary,
+                style = AppTextStyle.Title,
+                color = AppColors.Brand,
                 modifier = Modifier.weight(1f),
             )
             AppIcon(
                 icon = if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
                 contentDescription = stringResource(if (expanded) R.string.acquisition_collapse else R.string.acquisition_expand),
-                tint = StatusNeutral,
+                tint = AppColors.TextSecondary,
             )
         }
         AnimatedVisibility(visible = expanded) {
             Column(
-                modifier = Modifier.padding(top = AppSpacing.Medium),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                modifier = Modifier.padding(top = AppSpacing.L),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
             ) {
                 rejections.forEachIndexed { index, rejection ->
                     val attemptLabel = if (rejections.size > 1) {
@@ -392,37 +385,37 @@ private fun PreviousRejectionsCard(rejections: List<Rejection>) {
     }
 }
 
-private val RejectionBulletSize = 6.dp
+private val RejectionBulletSize = AppSize.StatusDot
 
 @Composable
 private fun RejectionAttemptBlock(rejection: Rejection, attemptLabel: String?) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(width = 1.dp, color = StatusNeutralContainer, shape = RoundedCornerShape(AppSpacing.Small))
-            .padding(AppSpacing.Medium),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+            .border(width = AppBorderWidth.Thin, color = AppColors.Divider, shape = AppShape.M)
+            .padding(AppSpacing.L),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.S),
     ) {
         if (attemptLabel != null) {
             Box(
                 modifier = Modifier
-                    .background(color = StatusNeutralContainer, shape = RoundedCornerShape(AppSpacing.ExtraSmall))
-                    .padding(horizontal = AppSpacing.Small, vertical = 2.dp),
+                    .background(color = AppColors.Divider, shape = AppShape.S)
+                    .padding(horizontal = AppSpacing.S, vertical = AppSpacing.XXS),
             ) {
-                AppText(text = stringResource(R.string.acquisition_rejection_attempt, attemptLabel), style = AppTextStyle.Label, color = StatusNeutral)
+                AppText(text = stringResource(R.string.acquisition_rejection_attempt, attemptLabel), style = AppTextStyle.BodyBold, color = AppColors.TextSecondary)
             }
         }
         rejection.reasons.forEach { reason ->
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                 // Top-aligned with a nudge down to the first text line's center, so a reason that
                 // wraps onto a second line keeps its bullet beside the first line, not the middle.
                 Box(
                     modifier = Modifier
-                        .padding(top = 7.dp)
+                        .padding(top = AppSpacing.S)
                         .size(RejectionBulletSize)
-                        .background(color = StatusNeutral, shape = CircleShape),
+                        .background(color = AppColors.TextSecondary, shape = CircleShape),
                 )
-                AppText(text = reason.reason, style = AppTextStyle.BodyMedium)
+                AppText(text = reason.reason, style = AppTextStyle.Body)
             }
         }
         if (rejection.note.isNotBlank()) {
@@ -432,64 +425,63 @@ private fun RejectionAttemptBlock(rejection: Rejection, attemptLabel: String?) {
                 // note itself stays muted. One AnnotatedString, not a Row of two AppTexts, so a
                 // multi-line note wraps back under the label rather than in a column beside it.
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = BrandPrimary)) { append(noteLabel) }
+                    withStyle(AppTextStyle.BodyBold.toSpanStyle(AppColors.Brand)) { append(noteLabel) }
                     append(" ")
                     append(rejection.note)
                 },
-                style = AppTextStyle.Label,
-                color = StatusNeutral,
+                style = AppTextStyle.BodyBold,
+                color = AppColors.TextSecondary,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(color = RejectionNoteBackgroundColor, shape = RoundedCornerShape(AppSpacing.Small))
-                    .padding(AppSpacing.Small),
+                    .background(color = AppColors.Background, shape = AppShape.M)
+                    .padding(AppSpacing.S),
             )
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             AppText(
                 text = stringResource(CommonR.string.common_reviewer_label, rejection.reviewer?.name ?: "-"),
-                style = AppTextStyle.Label,
-                color = StatusNeutral,
+                style = AppTextStyle.BodyBold,
+                color = AppColors.TextSecondary,
                 modifier = Modifier.weight(1f),
             )
-            AppText(text = formatRejectionTimestamp(rejection.reviewedAt), style = AppTextStyle.Label, color = StatusNeutral)
+            AppText(text = formatRejectionTimestamp(rejection.reviewedAt), style = AppTextStyle.BodyBold, color = AppColors.TextSecondary)
         }
     }
 }
 
-private val RejectionNoteBackgroundColor = Color(0xFFF5F5F5)
-
 @Composable
 private fun OutletInformationCard(outletInfo: OutletInfo, digitalPayment: DigitalPayment) {
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(text = stringResource(R.string.acquisition_outlet_information_title), style = AppTextStyle.TitleMedium)
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        AppText(text = stringResource(R.string.acquisition_outlet_information_title), style = AppTextStyle.Title)
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         AppIconLabelValue(
             label = stringResource(R.string.acquisition_registered_address),
             value = outletInfo.address,
             icon = { AppIcon(icon = Icons.Filled.LocationOn, contentDescription = null, modifier = Modifier.size(RowIconSize)) },
-            labelFontStyle = AppTextFontStyle(color = AccentIndigo),
+            labelColor = AppColors.TextSecondary,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(R.string.acquisition_bmcc),
             value = outletInfo.bmccCode,
             icon = genericRowIcon,
             subValue = outletInfo.bmccName,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(R.string.acquisition_product_type),
             value = outletInfo.productType,
             icon = genericRowIcon,
-            valueFontStyle = AppTextFontStyle(color = AccentIndigo, fontWeight = FontWeight.Bold),
+            valueStyle = AppTextStyle.TitleBold,
+            valueColor = AppColors.TextSecondary,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_outlet_location_type), value = outletInfo.outletLocationType, icon = genericRowIcon)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_outlet_type), value = outletInfo.outletType, icon = genericRowIcon)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_card_payment_available), value = digitalPayment.cardPaymentAvailable.toYesNo(), icon = genericRowIcon)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_other_mfs_available), value = digitalPayment.otherMfsAvailable.toYesNo(), icon = genericRowIcon)
     }
 }
@@ -497,19 +489,19 @@ private fun OutletInformationCard(outletInfo: OutletInfo, digitalPayment: Digita
 @Composable
 private fun WalletInformationCard(walletInfo: WalletInfo) {
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(text = stringResource(R.string.acquisition_wallet_information_title), style = AppTextStyle.TitleMedium, fontStyle = AppTextFontStyle(color = AccentIndigo))
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        AppText(text = stringResource(R.string.acquisition_wallet_information_title), style = AppTextStyle.Title, color = AppColors.TextSecondary)
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         AppIconLabelValue(
             label = stringResource(R.string.acquisition_proposed_wallet_number),
             value = walletInfo.proposedWalletNumber,
             icon = genericRowIcon,
             trailingIcon = copyIconButton(walletInfo.proposedWalletNumber),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_sim_stays_at_outlet), value = walletInfo.simStaysAtOutlet.toBengaliYesNo(), icon = genericRowIcon)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_sim_used_in_smartphone), value = walletInfo.simUsedInSmartphone.toBengaliYesNo(), icon = genericRowIcon)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(label = stringResource(R.string.acquisition_sim_owned_by_shop_owner), value = walletInfo.simOwnedByShopOwner.toBengaliYesNo(), icon = genericRowIcon)
     }
 }
@@ -520,14 +512,14 @@ private fun WalletInformationCard(walletInfo: WalletInfo) {
 // do on its own.
 private fun String.toComposeColor(): Color = Color(android.graphics.Color.parseColor(this))
 
-private val PhotoPlaceholderColor = Color(0xFFCFD8DC)
-private val PhotoMinHeight = 180.dp
+private val PhotoPlaceholderColor = AppColors.Placeholder
+private val PhotoMinHeight = 180.dp // design-token-ok: a photo's height before it loads
 
 // Falls back to when the API sends an empty premiumness_score_ranges list - unreachable via
 // today's mock (MockJson.ACQUISITION_DETAIL always supplies 5 populated ranges), but ranges[activeIndex]
 // would otherwise crash the whole screen on a genuinely empty response instead of just rendering
 // an un-tinted ring.
-private val UnknownScoreTierColor = Color(0xFFCFD8DC)
+private val UnknownScoreTierColor = AppColors.Placeholder
 
 @Composable
 private fun ScoreSection(score: Double, ranges: List<PremiumnessScoreRange>, surveyResponses: List<SurveyResponse>) {
@@ -538,7 +530,7 @@ private fun ScoreSection(score: Double, ranges: List<PremiumnessScoreRange>, sur
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
     ) {
         ScoreCircle(title = stringResource(R.string.acquisition_premiumness_score_title), score = score, maxScore = MaxPremiumnessScore, ringColor = tierColor)
         ScoreBandIndicator(ranges = ranges, activeIndex = activeIndex, modifier = Modifier.fillMaxWidth())
@@ -569,33 +561,32 @@ private fun ColumnScope.SurveyResponsesSheetContent(responses: List<SurveyRespon
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(32.dp)
-                .background(BrandPrimary, CircleShape),
+                .size(AppSize.AvatarS)
+                .background(AppColors.Brand, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            AppIcon(icon = Icons.Filled.Star, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
+            AppIcon(icon = Icons.Filled.Star, contentDescription = null, modifier = Modifier.size(AppIconSize.S), tint = AppColors.OnBrand)
         }
-        Spacer(modifier = Modifier.width(AppSpacing.Small))
+        Spacer(modifier = Modifier.width(AppSpacing.S))
         AppText(
             text = stringResource(R.string.acquisition_qa_breakdown_title),
-            style = AppTextStyle.TitleMedium,
-            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
+            style = AppTextStyle.TitleBold,
             modifier = Modifier.weight(1f),
         )
         AppIconButton(icon = Icons.Filled.Close, contentDescription = stringResource(CommonR.string.common_close), onClick = onDismissRequest)
     }
-    Spacer(modifier = Modifier.height(AppSpacing.Medium))
+    Spacer(modifier = Modifier.height(AppSpacing.L))
     AppHorizontalDivider()
     responses.forEachIndexed { index, response ->
         Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.Medium),
+            modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.L),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            AppText(text = response.question, style = AppTextStyle.BodyMedium, modifier = Modifier.weight(1f))
+            AppText(text = response.question, style = AppTextStyle.Body, modifier = Modifier.weight(1f))
             AppText(
                 text = stringResource(R.string.acquisition_answer_prefix, response.answer),
-                style = AppTextStyle.BodyMedium,
-                fontStyle = AppTextFontStyle(color = BrandPrimary, fontWeight = FontWeight.Bold),
+                style = AppTextStyle.BodyBold,
+                color = AppColors.Brand,
             )
         }
         if (index != responses.lastIndex) {
@@ -609,41 +600,44 @@ private fun ColumnScope.SurveyResponsesSheetContent(responses: List<SurveyRespon
 // explicit color), so it's built directly here from plain Foundation border()/CircleShape. Only
 // the ring is tinted by the active band - the score number itself stays plain/dark, matching the
 // design (the color communicates the tier, the number doesn't need to repeat it).
+private val ScoreCircleSize = 160.dp // design-token-ok: the score chart's own size
+private val ScoreRingWidth = AppSpacing.L
+
 @Composable
 private fun ScoreCircle(title: String, score: Double, maxScore: Int, ringColor: Color, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(160.dp)
-            .border(border = BorderStroke(width = 16.dp, color = ringColor), shape = CircleShape),
+            .size(ScoreCircleSize)
+            .border(border = BorderStroke(width = ScoreRingWidth, color = ringColor), shape = CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier.padding(AppSpacing.Small),
+            modifier = Modifier.padding(AppSpacing.S),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AppText(text = title, style = AppTextStyle.Label, fontStyle = AppTextFontStyle(color = StatusNeutral))
+            AppText(text = title, style = AppTextStyle.BodyBold, color = AppColors.TextSecondary)
             Row(verticalAlignment = Alignment.Bottom) {
                 AppText(
                     text = "%.1f".format(score).toBengaliDigits(),
-                    style = AppTextStyle.TitleLarge,
-                    fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
+                    style = AppTextStyle.Heading,
                 )
                 AppText(
                     text = "/$maxScore".toBengaliDigits(),
-                    style = AppTextStyle.BodyMedium,
-                    fontStyle = AppTextFontStyle(color = StatusNeutral),
+                    style = AppTextStyle.Body,
+                    color = AppColors.TextSecondary,
                 )
             }
         }
     }
 }
 
-private val ScoreBandBarHeight = 16.dp
+private val ScoreBandBarHeight = AppSpacing.L
+private val InactiveScoreBandBarHeight = AppSpacing.S
 private const val InactiveScoreBandAlpha = 0.4f
 
 @Composable
 private fun ScoreBandIndicator(ranges: List<PremiumnessScoreRange>, activeIndex: Int, modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall)) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS)) {
         ranges.forEachIndexed { index, range ->
             val isActive = index == activeIndex
             val color = range.color.toComposeColor()
@@ -668,15 +662,15 @@ private fun ScoreBandIndicator(ranges: List<PremiumnessScoreRange>, activeIndex:
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(if (isActive) ScoreBandBarHeight else 8.dp)
+                            .height(if (isActive) ScoreBandBarHeight else InactiveScoreBandBarHeight)
                             .alpha(if (isActive) 1f else InactiveScoreBandAlpha)
-                            .background(color = color, shape = RoundedCornerShape(percent = 50)),
+                            .background(color = color, shape = AppShape.Pill),
                     )
                 }
-                Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
+                Spacer(modifier = Modifier.height(AppSpacing.XS))
                 AppText(
                     text = "${range.minScore}-${range.maxScore}".toBengaliDigits(),
-                    style = AppTextStyle.Label,
+                    style = AppTextStyle.BodyBold,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().alpha(if (isActive) 1f else InactiveScoreBandAlpha),
                 )
@@ -700,15 +694,15 @@ private fun PhotoBlock(caption: String, counter: String, imageUrl: String) {
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = PhotoMinHeight)
-                .clip(RoundedCornerShape(AppSpacing.Small)),
+                .clip(AppShape.M),
             contentScale = ContentScale.FillWidth,
             placeholder = ColorPainter(PhotoPlaceholderColor),
             error = ColorPainter(PhotoPlaceholderColor),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            AppText(text = caption, style = AppTextStyle.BodyMedium)
-            AppText(text = counter, style = AppTextStyle.Label)
+            AppText(text = caption, style = AppTextStyle.Body)
+            AppText(text = counter, style = AppTextStyle.BodyBold)
         }
     }
 }
@@ -717,20 +711,21 @@ private fun PhotoBlock(caption: String, counter: String, imageUrl: String) {
 // every step's circle, not just the selected one; index-paired with the acquisition_likert_labels
 // string-array (resolved inside LikertScaleIndicator, since stringArrayResource needs a
 // @Composable context this top-level val can't provide).
+// design-token-ok on each: a chart's own scale, not UI colors.
 private val LikertStepColors = listOf(
-    Color(0xFFD1544C),
-    Color(0xFFE08A3E),
-    Color(0xFFE8C547),
-    Color(0xFF5BBF8A),
-    Color(0xFF2E9E5B),
+    Color(0xFFD1544C), // design-token-ok
+    Color(0xFFE08A3E), // design-token-ok
+    Color(0xFFE8C547), // design-token-ok
+    Color(0xFF5BBF8A), // design-token-ok
+    Color(0xFF2E9E5B), // design-token-ok
 )
 
-private val LikertCircleSize = 24.dp
-private val LikertConnectorHeight = 2.dp
+private val LikertCircleSize = AppIconSize.M
+private val LikertConnectorHeight = AppBorderWidth.Thick
 private const val InactiveLikertStepAlpha = 0.5f
-private val ReasonCardCheckIconSize = 14.dp
-private val ReasonDotSize = 8.dp
-private val ReasonCardBackgroundColor = Color(0xFFFEF3F8)
+private val ReasonCardCheckIconSize = AppIconSize.S
+private val ReasonDotSize = AppSpacing.S
+private val ReasonCardBackgroundColor = AppColors.BrandContainer
 
 private data class ReasonSheetCopy(
     val reasonHeading: String,
@@ -745,17 +740,17 @@ private fun reasonSheetCopy(type: ReasonSheetType): ReasonSheetCopy = when (type
     ReasonSheetType.Approve -> ReasonSheetCopy(
         reasonHeading = stringResource(R.string.acquisition_approval_reason_heading),
         reasonSubtitle = stringResource(R.string.acquisition_approval_reason_subtitle),
-        accentColor = StatusSuccess,
+        accentColor = AppColors.Success,
         confirmLabel = stringResource(R.string.acquisition_approve_lead),
         confirmButtonStyle = AppButtonStyle.Success,
     )
     ReasonSheetType.Reject -> ReasonSheetCopy(
         reasonHeading = stringResource(R.string.acquisition_rejection_reason_heading),
         reasonSubtitle = stringResource(R.string.acquisition_rejection_reason_subtitle),
-        // Reuses BrandPrimary (already this pink/magenta elsewhere in this file, e.g.
-        // ShopIdentityCard's Storefront icon) rather than StatusError, since the design's reject
+        // Reuses AppColors.Brand (already this pink/magenta elsewhere in this file, e.g.
+        // ShopIdentityCard's Storefront icon) rather than AppColors.Error, since the design's reject
         // accent (card border/checkbox) is a distinct pink from the confirm button's solid red.
-        accentColor = BrandPrimary,
+        accentColor = AppColors.Brand,
         confirmLabel = stringResource(R.string.acquisition_reject_lead),
         confirmButtonStyle = AppButtonStyle.Danger,
     )
@@ -809,33 +804,33 @@ private fun ColumnScope.ApprovalReasonSheetContent(
     val noteMissing = noteRequired && noteText.isBlank()
 
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        AppText(text = stringResource(R.string.acquisition_verification_title), style = AppTextStyle.TitleMedium, fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold))
-        Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
+        AppText(text = stringResource(R.string.acquisition_verification_title), style = AppTextStyle.TitleBold)
+        Spacer(modifier = Modifier.height(AppSpacing.XS))
         AppText(
             text = stringResource(R.string.acquisition_score_agreement_question),
-            style = AppTextStyle.BodyMedium,
-            fontStyle = AppTextFontStyle(color = StatusNeutral),
+            style = AppTextStyle.Body,
+            color = AppColors.TextSecondary,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         LikertScaleIndicator(selectedIndex = likertIndex, onSelect = { likertIndex = it }, modifier = Modifier.fillMaxWidth())
     }
-    Spacer(modifier = Modifier.height(AppSpacing.Medium))
+    Spacer(modifier = Modifier.height(AppSpacing.L))
 
     AppCard(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             Box(modifier = Modifier.size(ReasonDotSize).background(color = copy.accentColor, shape = CircleShape))
-            AppText(text = copy.reasonHeading, style = AppTextStyle.TitleMedium)
+            AppText(text = copy.reasonHeading, style = AppTextStyle.Title)
         }
-        Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
-        AppText(text = copy.reasonSubtitle, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusNeutral))
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.XS))
+        AppText(text = copy.reasonSubtitle, style = AppTextStyle.Body, color = AppColors.TextSecondary)
+        Spacer(modifier = Modifier.height(AppSpacing.L))
 
         when {
-            reasonsLoading -> Box(modifier = Modifier.fillMaxWidth().padding(AppSpacing.Medium), contentAlignment = Alignment.Center) {
+            reasonsLoading -> Box(modifier = Modifier.fillMaxWidth().padding(AppSpacing.L), contentAlignment = Alignment.Center) {
                 AppProgressIndicator()
             }
-            reasonsError != null -> AppText(text = reasonsError, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusError))
-            else -> Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+            reasonsError != null -> AppText(text = reasonsError, style = AppTextStyle.Body, color = AppColors.Error)
+            else -> Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                 reasons.forEach { reason ->
                     val isSelected = reason.id in selectedReasonIds
                     ReasonCheckboxCard(
@@ -850,7 +845,7 @@ private fun ColumnScope.ApprovalReasonSheetContent(
             }
         }
     }
-    Spacer(modifier = Modifier.height(AppSpacing.Medium))
+    Spacer(modifier = Modifier.height(AppSpacing.L))
 
     AppTextField(
         value = noteText,
@@ -858,21 +853,21 @@ private fun ColumnScope.ApprovalReasonSheetContent(
         placeholder = stringResource(R.string.acquisition_note_placeholder),
         singleLine = false,
         flatWhenUnfocused = true,
-        modifier = Modifier.fillMaxWidth().height(96.dp),
+        modifier = Modifier.fillMaxWidth().height(96.dp), // design-token-ok: about three lines of note
     )
     if (noteMissing) {
-        Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
+        Spacer(modifier = Modifier.height(AppSpacing.XS))
         AppText(
             text = stringResource(R.string.acquisition_note_required),
-            style = AppTextStyle.BodyMedium,
-            fontStyle = AppTextFontStyle(color = StatusError),
+            style = AppTextStyle.Body,
+            color = AppColors.Error,
         )
     }
-    Spacer(modifier = Modifier.height(AppSpacing.Medium))
+    Spacer(modifier = Modifier.height(AppSpacing.L))
 
     if (submitError != null) {
-        AppText(text = submitError, style = AppTextStyle.BodyMedium, fontStyle = AppTextFontStyle(color = StatusError))
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        AppText(text = submitError, style = AppTextStyle.Body, color = AppColors.Error)
+        Spacer(modifier = Modifier.height(AppSpacing.S))
     }
 
     AppButton(
@@ -896,13 +891,13 @@ private fun ReasonCheckboxCard(label: String, selected: Boolean, accentColor: Co
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = ReasonCardBackgroundColor, shape = RoundedCornerShape(AppSpacing.Small))
+            .background(color = ReasonCardBackgroundColor, shape = AppShape.M)
             .border(
-                border = BorderStroke(width = if (selected) 1.5.dp else 1.dp, color = if (selected) accentColor else StatusNeutralContainer),
-                shape = RoundedCornerShape(AppSpacing.Small),
+                border = BorderStroke(width = if (selected) AppBorderWidth.Thick else AppBorderWidth.Thin, color = if (selected) accentColor else AppColors.Divider),
+                shape = AppShape.M,
             )
             .clickable(onClick = onToggle)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = AppSpacing.L, vertical = AppSpacing.M),
     ) {
         AppCheckbox(
             checked = selected,
@@ -939,16 +934,12 @@ private fun LikertScaleIndicator(selectedIndex: Int, onSelect: (Int) -> Unit, mo
                     LikertStepCircle(selected = isSelected, color = stepColor)
                     LikertConnector(visible = index != likertLabels.lastIndex)
                 }
-                Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
+                Spacer(modifier = Modifier.height(AppSpacing.XS))
                 AppText(
                     text = label,
-                    style = AppTextStyle.Label,
+                    style = AppTextStyle.BodyBold,
                     textAlign = TextAlign.Center,
-                    fontStyle = if (isSelected) {
-                        AppTextFontStyle(fontWeight = FontWeight.Bold, color = stepColor)
-                    } else {
-                        AppTextFontStyle()
-                    },
+                    color = if (isSelected) stepColor else Color.Unspecified,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -965,7 +956,7 @@ private fun RowScope.LikertConnector(visible: Boolean) {
         modifier = Modifier
             .weight(1f)
             .height(LikertConnectorHeight)
-            .background(if (visible) StatusNeutralContainer else Color.Transparent),
+            .background(if (visible) AppColors.Divider else Color.Transparent),
     )
 }
 
@@ -977,11 +968,11 @@ private fun LikertStepCircle(selected: Boolean, color: Color) {
         modifier = Modifier
             .size(LikertCircleSize)
             .background(color = if (selected) color else Color.Transparent, shape = CircleShape)
-            .border(width = 2.dp, color = color, shape = CircleShape),
+            .border(width = AppBorderWidth.Thick, color = color, shape = CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            AppIcon(icon = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(ReasonCardCheckIconSize), tint = Color.White)
+            AppIcon(icon = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(ReasonCardCheckIconSize), tint = AppColors.OnBrand)
         }
     }
 }
@@ -1015,7 +1006,7 @@ private val PreviewRejectReasons = listOf(
 @Composable
 private fun ApprovalReasonSheetContentApprovePreview() {
     ComposeFormTheme {
-        Column(modifier = Modifier.fillMaxWidth().background(Color.White).padding(AppSpacing.Medium)) {
+        Column(modifier = Modifier.fillMaxWidth().background(AppColors.Surface).padding(AppSpacing.L)) {
             ApprovalReasonSheetContent(
                 type = ReasonSheetType.Approve,
                 reasons = PreviewApproveReasons,
@@ -1033,7 +1024,7 @@ private fun ApprovalReasonSheetContentApprovePreview() {
 @Composable
 private fun ApprovalReasonSheetContentRejectPreview() {
     ComposeFormTheme {
-        Column(modifier = Modifier.fillMaxWidth().background(Color.White).padding(AppSpacing.Medium)) {
+        Column(modifier = Modifier.fillMaxWidth().background(AppColors.Surface).padding(AppSpacing.L)) {
             ApprovalReasonSheetContent(
                 type = ReasonSheetType.Reject,
                 reasons = PreviewRejectReasons,
@@ -1165,8 +1156,8 @@ private fun SurveyResponsesSheetPreview() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.White)
-                .padding(AppSpacing.Medium),
+                .background(AppColors.Surface)
+                .padding(AppSpacing.L),
         ) {
             SurveyResponsesSheetContent(responses = PreviewDetail.surveyResponses, onDismissRequest = {})
         }

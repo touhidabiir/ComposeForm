@@ -16,9 +16,9 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppRadius
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 
 // A modal sheet anchored to the bottom of the screen - the Material3-wrapping reason this lives
 // here, same as AppProgressDialog/AppPullToRefreshBox. Kept unopinionated (bare ColumnScope
@@ -54,7 +54,7 @@ fun AppBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         modifier = modifier.windowInsetsPadding(WindowInsets.statusBars),
-        containerColor = AppColorsNew.Surface,
+        containerColor = AppColors.Surface,
         shape = RoundedCornerShape(topStart = AppRadius.XL, topEnd = AppRadius.XL),
         dragHandle = if (showDragHandle) { { BottomSheetDefaults.DragHandle() } } else null,
         contentWindowInsets = { WindowInsets(0) },
@@ -63,7 +63,7 @@ fun AppBottomSheet(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(AppSpacingNew.L),
+                .padding(AppSpacing.L),
             content = content,
         )
     }

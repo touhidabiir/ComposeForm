@@ -456,7 +456,7 @@ private fun FormRendererPreview() {
         AppScaffold {
             FormRenderer(
                 schema = schema,
-                modifier = Modifier.padding(AppSpacing.Medium),
+                modifier = Modifier.padding(AppSpacing.L),
                 onSubmit = {},
             )
         }
@@ -599,7 +599,7 @@ private fun SpecificFormRendererPreview() {
         AppScaffold {
             FormRenderer(
                 schema = schema,
-                modifier = Modifier.padding(AppSpacing.Medium),
+                modifier = Modifier.padding(AppSpacing.L),
                 onSubmit = {},
             )
         }

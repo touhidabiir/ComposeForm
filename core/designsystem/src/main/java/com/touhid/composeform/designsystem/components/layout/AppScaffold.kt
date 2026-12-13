@@ -20,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Dp
 import com.touhid.composeform.designsystem.components.surface.AppTopBarScrollBehavior
-import com.touhid.composeform.designsystem.theme.AppColorsNew
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppSpacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,7 +57,7 @@ fun AppScaffold(
         // containerColor at that edge of the content (reads as a stray "empty bar"). Excluding it
         // here only for the edge that's actually missing its bar lets content run edge-to-edge
         // there instead, same as an actually absent bar should look.
-        containerColor = AppColorsNew.Background,
+        containerColor = AppColors.Background,
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .let { if (topBar == null) it.exclude(WindowInsets.statusBars) else it }
             .let { if (bottomBar == null) it.exclude(WindowInsets.navigationBars) else it },
@@ -74,7 +74,7 @@ fun AppScaffold(
 // LazyRow's contentPadding, or to Modifier.padding(...) on a Column using verticalScroll(). One
 // shared place for that math, rather than every such screen re-deriving it inline.
 @Composable
-fun edgeToEdgeContentPadding(horizontal: Dp = AppSpacingNew.L, vertical: Dp = AppSpacingNew.S): PaddingValues {
+fun edgeToEdgeContentPadding(horizontal: Dp = AppSpacing.L, vertical: Dp = AppSpacing.S): PaddingValues {
     return PaddingValues(
         start = horizontal,
         end = horizontal,

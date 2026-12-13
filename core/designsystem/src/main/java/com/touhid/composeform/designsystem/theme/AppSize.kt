@@ -8,6 +8,9 @@ object AppIconSize {
     val M = 24.dp
     val L = 32.dp
     val XL = 40.dp
+
+    /** Illustration-sized icons: empty states, the logo mark. */
+    val XXL = 56.dp
 }
 
 /** Line widths for borders, dividers and outlines. */

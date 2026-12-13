@@ -32,11 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import kotlinx.coroutines.launch
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import java.io.File
+import kotlinx.coroutines.launch
 
 /**
  * A full camera to embed in any Compose screen: asks for the permission, shows the live camera, a
@@ -140,7 +140,6 @@ private fun PhotoCaptureWithCamera(
 }
 
 /** Text and controls on the front camera's light screen. */
-private val OnLightColor = Color(0xFF362B73)
 
 /**
  * What [PhotoCapture] draws, without any camera logic. Taking [cameraFeed] as a slot is what lets
@@ -162,7 +161,7 @@ internal fun PhotoCaptureLayout(
     onBackClick: (() -> Unit)? = null,
     cameraFeed: @Composable () -> Unit,
 ) {
-    val controlsColor = if (lens == CameraLens.Front) OnLightColor else Color.White
+    val controlsColor = if (lens == CameraLens.Front) AppColors.TextPrimary else Color.White
 
     Box(
         modifier = modifier
@@ -189,7 +188,7 @@ internal fun PhotoCaptureLayout(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(vertical = AppSpacing.Medium),
+                        .padding(vertical = AppSpacing.L),
                 ) {
                     cameraFeed()
                 }
@@ -214,7 +213,7 @@ internal fun PhotoCaptureLayout(
                     .statusBarsPadding()
                     // The button's 48dp touch target centres the 24dp arrow; this puts the arrow
                     // itself about 16dp from the edges, like the XML layout's margins.
-                    .padding(AppSpacing.ExtraSmall),
+                    .padding(AppSpacing.XS),
             )
         }
     }
@@ -223,24 +222,24 @@ internal fun PhotoCaptureLayout(
 /** The two selfie instructions under the front camera's image. */
 @Composable
 private fun SelfieGuide() {
-    Column(Modifier.padding(horizontal = AppSpacing.Medium)) {
+    Column(Modifier.padding(horizontal = AppSpacing.L)) {
         AppText(
             text = stringResource(R.string.camera_selfie_guide_title),
-            style = AppTextStyle.TitleMedium,
-            fontStyle = AppTextFontStyle(color = OnLightColor),
+            style = AppTextStyle.Title,
+            color = AppColors.TextPrimary,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = AppSpacing.Small),
+                .padding(bottom = AppSpacing.S),
         )
         AppText(
             text = stringResource(R.string.camera_selfie_guide_message),
-            style = AppTextStyle.BodyMedium,
-            fontStyle = AppTextFontStyle(color = OnLightColor),
+            style = AppTextStyle.Body,
+            color = AppColors.TextPrimary,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = AppSpacing.Large),
+                .padding(bottom = AppSpacing.XL),
         )
     }
 }
@@ -262,7 +261,7 @@ private fun CaptureControls(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .padding(bottom = AppSpacing.Large),
+            .padding(bottom = AppSpacing.XL),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
             if (flash != null) {
@@ -282,11 +281,11 @@ internal fun NoCameraMessage(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
-            .padding(AppSpacing.Large),
+            .padding(AppSpacing.XL),
     ) {
         AppText(
             text = stringResource(R.string.camera_unavailable),
-            fontStyle = AppTextFontStyle(color = Color.White),
+            color = Color.White,
             textAlign = TextAlign.Center,
         )
     }

@@ -8,7 +8,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppColors
 import kotlinx.coroutines.launch
 
 // Shared by every row that offers a "copy to clipboard" trailing icon (Lead Dashboard,
@@ -28,7 +28,7 @@ fun copyIconButton(text: String): @Composable () -> Unit {
             icon = Icons.Filled.ContentCopy,
             contentDescription = "Copy",
             onClick = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Copied text", text))) } },
-            tint = BrandPrimary,
+            tint = AppColors.Brand,
         )
     }
 }

@@ -4,16 +4,11 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
-
-private val VersionColor = Color(0xFF2E2A6B)
-internal val MutedTextColor = Color(0xFF757575)
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 // "version: 1.0" at the top of both sign-in screens. Read from the installed package, since
 // :app's BuildConfig isn't visible from a feature module.
@@ -24,8 +19,8 @@ internal fun VersionLabel(modifier: Modifier = Modifier) {
     AppText(
         text = stringResource(R.string.login_version, versionName),
         modifier = modifier,
-        style = AppTextStyle.BodyMedium,
-        color = VersionColor,
+        style = AppTextStyle.Body,
+        color = AppColors.TextPrimary,
     )
 }
 
@@ -34,8 +29,7 @@ internal fun LoginTitle(text: String, modifier: Modifier = Modifier) {
     AppText(
         text = text,
         modifier = modifier,
-        style = AppTextStyle.TitleLarge,
-        fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
+        style = AppTextStyle.Heading,
     )
 }
 

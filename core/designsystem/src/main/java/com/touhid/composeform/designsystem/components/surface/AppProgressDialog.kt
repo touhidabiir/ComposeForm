@@ -8,9 +8,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppShape
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 
 // A blocking, non-dismissable spinner overlay for a reload that already has content behind it
 // worth protecting from interaction (e.g. a retry) - distinct from pagination's inline "loading
@@ -24,8 +24,8 @@ fun AppProgressDialog() {
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
     ) {
-        Surface(shape = AppShape.M, color = AppColorsNew.Surface) {
-            Box(modifier = Modifier.padding(AppSpacingNew.XL), contentAlignment = Alignment.Center) {
+        Surface(shape = AppShape.M, color = AppColors.Surface) {
+            Box(modifier = Modifier.padding(AppSpacing.XL), contentAlignment = Alignment.Center) {
                 AppProgressIndicator()
             }
         }

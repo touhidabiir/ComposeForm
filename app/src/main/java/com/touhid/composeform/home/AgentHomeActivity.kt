@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,6 +26,7 @@ import com.touhid.composeform.designsystem.components.button.AppButton
 import com.touhid.composeform.designsystem.components.layout.AppScaffold
 import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormAppTheme
 import com.touhid.composeform.feature.lead.navigation.LeadDashboardDestination
 import com.touhid.composeform.feature.specificform.navigation.SpecificFormDestination
@@ -108,11 +108,11 @@ class AgentHomeActivity : ComponentActivity() {
                         }) {
                             when (flowState) {
                                 is FormFlowState.Loading -> {
-                                    AppText(text = "Loading…", modifier = Modifier.padding(16.dp))
+                                    AppText(text = "Loading…", modifier = Modifier.padding(AppSpacing.L))
                                 }
 
                                 is FormFlowState.Error -> {
-                                    Column(modifier = Modifier.padding(16.dp)) {
+                                    Column(modifier = Modifier.padding(AppSpacing.L)) {
                                         AppText(text = flowState.message)
                                         AppButton(text = "Retry", onClick = viewModel::retry)
                                     }
@@ -121,7 +121,7 @@ class AgentHomeActivity : ComponentActivity() {
                                 is FormFlowState.Page -> {
                                     FormRenderer(
                                         schema = flowState.schema,
-                                        modifier = Modifier.padding(16.dp),
+                                        modifier = Modifier.padding(AppSpacing.L),
                                         initialValues = flowState.initialValues,
                                         pendingResult = pendingResult,
                                         onPickerFieldClick = { key, pickerSchema ->
@@ -134,7 +134,7 @@ class AgentHomeActivity : ComponentActivity() {
                                 }
 
                                 is FormFlowState.Completed -> {
-                                    AppText(text = "All done", modifier = Modifier.padding(16.dp))
+                                    AppText(text = "All done", modifier = Modifier.padding(AppSpacing.L))
                                 }
                             }
                         }
@@ -173,11 +173,11 @@ class AgentHomeActivity : ComponentActivity() {
                             }) {
                                 when (val state = loadState) {
                                     is PickerLoadState.Loading -> {
-                                        AppText(text = "Loading options…", modifier = Modifier.padding(16.dp))
+                                        AppText(text = "Loading options…", modifier = Modifier.padding(AppSpacing.L))
                                     }
 
                                     is PickerLoadState.Error -> {
-                                        Column(modifier = Modifier.padding(16.dp)) {
+                                        Column(modifier = Modifier.padding(AppSpacing.L)) {
                                             AppText(text = state.message)
                                             AppButton(text = "Retry", onClick = { retryTrigger++ })
                                         }
@@ -186,7 +186,7 @@ class AgentHomeActivity : ComponentActivity() {
                                     is PickerLoadState.Ready -> {
                                         FormRenderer(
                                             schema = state.schema,
-                                            modifier = Modifier.padding(16.dp),
+                                            modifier = Modifier.padding(AppSpacing.L),
                                             onSubmit = { values ->
                                                 val result = state.schema.singleAnswerValue(values)
                                                 activePickerKey?.let { key -> pendingResult = FormFieldResult(key, result) }

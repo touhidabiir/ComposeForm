@@ -9,10 +9,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import androidx.compose.ui.graphics.Color
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppIconSize
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 enum class AppIconPosition { Start, End, Top, Bottom }
 
@@ -34,37 +35,31 @@ fun AppIconLabelValue(
     label: String? = null,
     icon: (@Composable () -> Unit)? = null,
     iconPosition: AppIconPosition = AppIconPosition.Start,
-    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
-    valueFontStyle: AppTextFontStyle = AppTextFontStyle(),
+    labelColor: Color = AppColors.TextStrong,
+    valueStyle: AppTextStyle = AppTextStyle.Title,
+    valueColor: Color = Color.Unspecified,
     subValue: String? = null,
-    subValueFontStyle: AppTextFontStyle = AppTextFontStyle(),
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val textBlock: @Composable () -> Unit = {
         Column {
             label?.let {
-                StyledText(
-                    text = it,
-                    style = AppTextStyleNew.Body,
-                    color = AppColorsNew.TextStrong,
-                    fontStyle = labelFontStyle,
-                )
+                AppText(text = it, style = AppTextStyle.Body, color = labelColor)
             }
             Row(
-                modifier = Modifier.padding(top = if (label != null) AppSpacingNew.XS else AppSpacingNew.None),
+                modifier = Modifier.padding(top = if (label != null) AppSpacing.XS else AppSpacing.None),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.XS),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS),
             ) {
-                StyledText(text = value, style = AppTextStyleNew.Title, fontStyle = valueFontStyle)
+                AppText(text = value, style = valueStyle, color = valueColor)
                 trailingIcon?.invoke()
             }
             subValue?.let {
-                StyledText(
+                AppText(
                     text = it,
-                    style = AppTextStyleNew.Body,
-                    color = AppColorsNew.TextSecondary,
-                    fontStyle = subValueFontStyle,
-                    modifier = Modifier.padding(top = AppSpacingNew.XS),
+                    style = AppTextStyle.Body,
+                    color = AppColors.TextSecondary,
+                    modifier = Modifier.padding(top = AppSpacing.XS),
                 )
             }
         }
@@ -80,7 +75,7 @@ fun AppIconLabelValue(
             val iconSlot: @Composable () -> Unit = {
                 Box(
                     modifier = Modifier
-                        .padding(top = if (label != null) AppSpacingNew.XS else AppSpacingNew.None)
+                        .padding(top = if (label != null) AppSpacing.XS else AppSpacing.None)
                         .size(IconSlotSize),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -90,7 +85,7 @@ fun AppIconLabelValue(
             Row(
                 modifier = modifier,
                 verticalAlignment = if (label != null) Alignment.Top else Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 if (iconPosition == AppIconPosition.Start) iconSlot()
                 textBlock()
@@ -100,7 +95,7 @@ fun AppIconLabelValue(
         AppIconPosition.Top, AppIconPosition.Bottom -> {
             Column(
                 modifier = modifier,
-                verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 if (iconPosition == AppIconPosition.Top) icon?.invoke()
                 textBlock()

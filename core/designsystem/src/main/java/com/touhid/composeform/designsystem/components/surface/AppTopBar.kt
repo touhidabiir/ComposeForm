@@ -7,10 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.StyledText
-import com.touhid.composeform.designsystem.theme.AppColorsNew
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 data class AppTopBarAction(
     val icon: ImageVector,
@@ -23,7 +22,6 @@ data class AppTopBarAction(
 fun AppTopBar(
     title: String,
     modifier: Modifier = Modifier,
-    titleFontStyle: AppTextFontStyle = AppTextFontStyle(),
     navigationIcon: ImageVector? = null,
     navigationIconContentDescription: String = "Navigate back",
     onNavigationClick: () -> Unit = {},
@@ -32,7 +30,7 @@ fun AppTopBar(
 ) {
     TopAppBar(
         modifier = modifier,
-        title = { StyledText(text = title, style = AppTextStyleNew.Title, color = AppColorsNew.TextStrong, fontStyle = titleFontStyle) },
+        title = { AppText(text = title, style = AppTextStyle.Title, color = AppColors.TextStrong) },
         navigationIcon = {
             navigationIcon?.let {
                 AppIconButton(
@@ -53,11 +51,11 @@ fun AppTopBar(
         },
         scrollBehavior = scrollBehavior?.scrollBehavior,
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = AppColorsNew.Surface,
-            scrolledContainerColor = AppColorsNew.Surface,
-            navigationIconContentColor = AppColorsNew.TextStrong,
-            titleContentColor = AppColorsNew.TextStrong,
-            actionIconContentColor = AppColorsNew.TextStrong,
+            containerColor = AppColors.Surface,
+            scrolledContainerColor = AppColors.Surface,
+            navigationIconContentColor = AppColors.TextStrong,
+            titleContentColor = AppColors.TextStrong,
+            actionIconContentColor = AppColors.TextStrong,
         ),
     )
 }

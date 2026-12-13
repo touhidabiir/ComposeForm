@@ -15,10 +15,10 @@ import org.gradle.api.tasks.UntrackedTask
  * tokens - a raw `16.dp`, `14.sp`, `Color(0xFF...)` or `FontWeight.Bold` in a screen. Registered on
  * every Compose module except `:core:designsystem` itself, the one place those values may live.
  *
- * Reports only, for now: the screens still use the old tokens. Run with
- * `-PdesignTokens.strict=true` to fail the build on a finding instead; once every screen is moved
- * over, that becomes the default. A line that genuinely needs a one-off value (an image's fixed
- * height, say) opts out with a trailing `// design-token-ok` comment.
+ * Fails the build on a finding, and runs as part of `check` (so `./gradlew build` too).
+ * `-PdesignTokens.strict=false` turns it into a warning, for a work-in-progress branch. A line that
+ * genuinely needs a one-off value (an illustration's size, a chart's colors) opts out with a
+ * trailing `// design-token-ok` comment saying why.
  */
 @UntrackedTask(because = "A verification with no outputs; it should report every time it runs.")
 abstract class DesignTokenCheckTask : DefaultTask() {
@@ -55,10 +55,10 @@ abstract class DesignTokenCheckTask : DefaultTask() {
     private companion object {
         const val OPT_OUT = "design-token-ok"
         val RULES = listOf(
-            Rule(Regex("""\b\d+(\.\d+)?\.dp\b"""), "use AppSpacingNew, AppRadius, AppIconSize, AppBorderWidth or AppSize instead of a raw dp."),
-            Rule(Regex("""\b\d+(\.\d+)?\.sp\b"""), "use an AppTextStyleNew instead of a raw sp."),
-            Rule(Regex("""\bFontWeight\."""), "use an AppTextStyleNew that has the weight (e.g. BodyBold) instead of a FontWeight."),
-            Rule(Regex("""\bColor\(\s*0x"""), "use an AppColorsNew color instead of a raw color value."),
+            Rule(Regex("""\b\d+(\.\d+)?\.dp\b"""), "use AppSpacing, AppRadius, AppIconSize, AppBorderWidth or AppSize instead of a raw dp."),
+            Rule(Regex("""\b\d+(\.\d+)?\.sp\b"""), "use an AppTextStyle instead of a raw sp."),
+            Rule(Regex("""\bFontWeight\."""), "use an AppTextStyle that has the weight (e.g. BodyBold) instead of a FontWeight."),
+            Rule(Regex("""\bColor\(\s*0x"""), "use an AppColors color instead of a raw color value."),
         )
     }
 }
@@ -66,11 +66,13 @@ abstract class DesignTokenCheckTask : DefaultTask() {
 /** Registers [DesignTokenCheckTask] as `checkDesignTokens` on a Compose module. */
 internal fun Project.registerDesignTokenCheck() {
     if (path == ":core:designsystem") return
-    tasks.register("checkDesignTokens", DesignTokenCheckTask::class.java) {
+    val checkDesignTokens = tasks.register("checkDesignTokens", DesignTokenCheckTask::class.java) {
         group = "verification"
         description = "Reports hand-written dp, sp, colors and font weights that should be design tokens."
         sources.from(fileTree("src/main") { include("**/*.kt") })
-        strict.set(providers.gradleProperty("designTokens.strict").map { it.toBoolean() }.orElse(false))
+        strict.set(providers.gradleProperty("designTokens.strict").map { it.toBoolean() }.orElse(true))
         modulePath.set(path)
     }
+    // "check" comes from the Android plugin, which every caller applies before this.
+    tasks.named("check") { dependsOn(checkDesignTokens) }
 }

@@ -5,102 +5,56 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import com.touhid.composeform.designsystem.theme.AppColorsNew
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.theme.AppTextStyle
+import com.touhid.composeform.designsystem.theme.toTextStyle
 
 /**
- * The old text style names, kept only so current screens compile until they move to
- * [AppTextNew]/[AppTextStyleNew]. Each one renders as the [AppTextStyleNew] it maps to below.
+ * Text in one of the app's [AppTextStyle]s, the only way the app draws text. There is no way to
+ * change the size or weight: pick the style that matches, so the same kind of text looks the
+ * same everywhere.
+ *
+ * [color] should be one of [AppColors]. Left unspecified it follows the surrounding content
+ * color: [AppColors.TextPrimary] on a plain surface, [AppColors.OnBrand] inside a brand button.
+ * The font family comes from the current theme, so AppLocalizedTypography's font still applies.
  */
-enum class AppTextStyle(internal val newStyle: AppTextStyleNew) {
-    TitleLarge(AppTextStyleNew.Heading),
-    TitleMedium(AppTextStyleNew.Title),
-    BodyLarge(AppTextStyleNew.Body),
-    BodyMedium(AppTextStyleNew.Body),
-    Label(AppTextStyleNew.BodyBold),
-}
-
-/** The old text entry point: [AppTextNew] plus [fontStyle]. Use [AppTextNew] in new code. */
 @Composable
 fun AppText(
     text: String,
     modifier: Modifier = Modifier,
-    style: AppTextStyle = AppTextStyle.BodyLarge,
+    style: AppTextStyle = AppTextStyle.Body,
     color: Color = Color.Unspecified,
-    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    StyledText(AnnotatedString(text), style.newStyle, color, fontStyle, modifier, maxLines, overflow, textAlign)
+    AppText(AnnotatedString(text), modifier, style, color, maxLines, overflow, textAlign)
 }
 
-// For text where only part of the run needs a different color/weight (e.g. a colored "নোট:"
-// prefix ahead of plain note text) - the caller's SpanStyles apply on top of the resolved style,
-// so one Text still wraps as a single paragraph, which a Row of two AppTexts can't do.
+/**
+ * For text where only part of the run needs a different color or weight (e.g. a colored "নোট:"
+ * prefix ahead of plain note text), still wrapping as one paragraph, which a Row of two AppTexts
+ * can't do. Build the span with [AppTextStyle.toSpanStyle].
+ */
 @Composable
 fun AppText(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
-    style: AppTextStyle = AppTextStyle.BodyLarge,
+    style: AppTextStyle = AppTextStyle.Body,
     color: Color = Color.Unspecified,
-    fontStyle: AppTextFontStyle = AppTextFontStyle(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    StyledText(text, style.newStyle, color, fontStyle, modifier, maxLines, overflow, textAlign)
-}
-
-/**
- * The one place the design system draws text, for [AppText], [AppTextNew] and every component
- * label. [fontStyle] exists only for the components whose public API still takes an
- * [AppTextFontStyle]; new code leaves it empty. An unspecified [color] follows the surrounding
- * content color: [AppColorsNew.TextPrimary] on a plain surface, white inside a brand button. The
- * font family comes from the current theme, so
- * AppLocalizedTypography's font still applies.
- */
-@Composable
-internal fun StyledText(
-    text: AnnotatedString,
-    style: AppTextStyleNew,
-    color: Color = Color.Unspecified,
-    fontStyle: AppTextFontStyle = AppTextFontStyle(),
-    modifier: Modifier = Modifier,
-    maxLines: Int = Int.MAX_VALUE,
-    overflow: TextOverflow = TextOverflow.Clip,
-    textAlign: TextAlign? = null,
-) {
-    val base = style.toTextStyle().copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily)
-    val resolvedStyle = base.copy(
-        fontSize = fontStyle.fontSize.orElse(base.fontSize),
-        fontWeight = fontStyle.fontWeight ?: base.fontWeight,
-    )
     Text(
         text = text,
         modifier = modifier,
-        color = if (fontStyle.color.isSpecified) fontStyle.color else color,
-        style = resolvedStyle,
+        color = color,
+        style = style.toTextStyle().copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily),
         maxLines = maxLines,
         overflow = overflow,
         textAlign = textAlign,
     )
-}
-
-@Composable
-internal fun StyledText(
-    text: String,
-    style: AppTextStyleNew,
-    color: Color = Color.Unspecified,
-    fontStyle: AppTextFontStyle = AppTextFontStyle(),
-    modifier: Modifier = Modifier,
-    maxLines: Int = Int.MAX_VALUE,
-    overflow: TextOverflow = TextOverflow.Clip,
-    textAlign: TextAlign? = null,
-) {
-    StyledText(AnnotatedString(text), style, color, fontStyle, modifier, maxLines, overflow, textAlign)
 }

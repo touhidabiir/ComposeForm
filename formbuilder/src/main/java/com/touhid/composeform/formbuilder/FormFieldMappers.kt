@@ -9,12 +9,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.touhid.composeform.designsystem.components.input.AppTextFieldType
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.InterFontFamily
 import com.touhid.composeform.designsystem.theme.NotoSansBengaliFontFamily
 import com.touhid.composeform.formbuilder.schema.FormBorder
@@ -22,23 +19,27 @@ import com.touhid.composeform.formbuilder.schema.FormLanguage
 import com.touhid.composeform.formbuilder.schema.FormSize
 import com.touhid.composeform.formbuilder.schema.FormTextStyle
 
-internal fun FormTextStyle?.toFontStyle(): AppTextFontStyle {
-    if (this == null) return AppTextFontStyle()
-    return AppTextFontStyle(
-        fontSize = size?.sp ?: TextUnit.Unspecified,
-        fontWeight = weight?.toFontWeight(),
-        color = color?.let { parseHexColor(it) } ?: Color.Unspecified,
-    )
+/**
+ * The app's [AppTextStyle] nearest to the JSON's `size`/`weight`. The schema can't ask for a size
+ * or weight the app doesn't have: 17sp renders as [AppTextStyle.Title] (16sp), so a form looks
+ * like every other screen whatever its JSON says. `bold`/`semibold` picks the bold variant;
+ * headings are always bold.
+ */
+internal fun FormTextStyle?.toAppTextStyle(): AppTextStyle {
+    val bold = this?.weight?.lowercase() in setOf("bold", "semibold")
+    val size = this?.size
+    return when {
+        size == null -> if (bold) AppTextStyle.BodyBold else AppTextStyle.Body
+        size >= 22 -> AppTextStyle.HeadingLarge
+        size >= 18 -> AppTextStyle.Heading
+        size >= 15 -> if (bold) AppTextStyle.TitleBold else AppTextStyle.Title
+        size >= 13 -> if (bold) AppTextStyle.BodyBold else AppTextStyle.Body
+        else -> if (bold) AppTextStyle.CaptionBold else AppTextStyle.Caption
+    }
 }
 
-private fun String.toFontWeight(): FontWeight? = when (lowercase()) {
-    "light" -> FontWeight.Light
-    "normal" -> FontWeight.Normal
-    "medium" -> FontWeight.Medium
-    "semibold" -> FontWeight.SemiBold
-    "bold" -> FontWeight.Bold
-    else -> null
-}
+/** The JSON's `color` (`#RRGGBB` or `#AARRGGBB`); unspecified when absent or unparseable. */
+internal fun FormTextStyle?.toColor(): Color = this?.color?.let { parseHexColor(it) } ?: Color.Unspecified
 
 private fun parseHexColor(hex: String): Color? {
     val cleaned = hex.removePrefix("#")

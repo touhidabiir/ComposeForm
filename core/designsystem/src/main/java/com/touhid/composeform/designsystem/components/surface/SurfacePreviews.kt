@@ -16,7 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.button.AppButtonStyle
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -24,7 +24,7 @@ import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 @Composable
 private fun TopBarPreview() {
     ComposeFormTheme {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             AppTopBar(title = "Title only")
             AppTopBar(
                 title = "With back",
@@ -50,22 +50,22 @@ private fun TopBarPreview() {
 private fun CardDividerBadgePreview() {
     ComposeFormTheme {
         Column(
-            modifier = Modifier.padding(AppSpacingNew.L),
-            verticalArrangement = Arrangement.spacedBy(AppSpacingNew.L),
+            modifier = Modifier.padding(AppSpacing.L),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
         ) {
             AppStatusBadge(text = "Approved", tone = AppStatusTone.Success)
             AppStatusBadge(text = "Pending", tone = AppStatusTone.Warning)
             AppStatusBadge(text = "Cancelled", tone = AppStatusTone.Error)
             AppStatusBadge(text = "e-KYC submitted", tone = AppStatusTone.Info)
             AppStatusBadge(text = "Neutral", tone = AppStatusTone.Neutral)
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                 AppChip(text = "All", selected = true, onClick = {})
                 AppChip(text = "Pending", selected = false, onClick = {})
                 AppChip(text = "Approved", selected = false, onClick = {})
             }
             AppCard {
                 AppText(text = "Card title")
-                AppHorizontalDivider(modifier = Modifier.padding(vertical = AppSpacingNew.S))
+                AppHorizontalDivider(modifier = Modifier.padding(vertical = AppSpacing.S))
                 AppText(text = "Card body content")
             }
         }
@@ -94,7 +94,7 @@ private fun AlertDialogPreview() {
 @Composable
 private fun LinearProgressPreview() {
     ComposeFormTheme {
-        Column(modifier = Modifier.padding(AppSpacingNew.L), verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S)) {
+        Column(modifier = Modifier.padding(AppSpacing.L), verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             AppLinearProgressIndicator(progress = { 0.02f }, modifier = Modifier.width(120.dp))
             AppLinearProgressIndicator(progress = { 0.6f }, modifier = Modifier.width(120.dp))
         }

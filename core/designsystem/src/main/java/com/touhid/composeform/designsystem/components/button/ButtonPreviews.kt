@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -19,8 +19,8 @@ private fun ButtonPreview() {
     ComposeFormTheme {
         Surface {
             Column(
-                modifier = Modifier.padding(AppSpacingNew.L),
-                verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
+                modifier = Modifier.padding(AppSpacing.L),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 AppButton(text = "Primary Action", onClick = {})
                 AppButton(text = "Approve", onClick = {}, buttonType = AppButtonStyle.Success)

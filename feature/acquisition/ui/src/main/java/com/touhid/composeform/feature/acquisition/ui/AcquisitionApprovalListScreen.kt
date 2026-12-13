@@ -32,15 +32,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.touhid.composeform.common.ListEmptyState
 import com.touhid.composeform.common.OnEndOfListReached
+import com.touhid.composeform.common.R as CommonR
 import com.touhid.composeform.common.copyIconButton
 import com.touhid.composeform.designsystem.components.button.AppStepperButton
 import com.touhid.composeform.designsystem.components.icon.AppIcon
@@ -60,23 +59,17 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBarAction
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppIconSize
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
-import com.touhid.composeform.designsystem.theme.StatusNeutral
 import com.touhid.composeform.feature.acquisition.domain.AcquisitionListItem
 import com.touhid.composeform.lead.domain.LeadCloser
-import com.touhid.composeform.common.R as CommonR
 import kotlinx.coroutines.launch
 
-private val RowIconSize = 16.dp
-private val CopyIconSize = 14.dp
-
-// Same brand secondary accent as LeadDashboardScreen - one caller each, kept local rather than
-// promoted into :designsystem's theme (see LeadDashboardScreen.kt for the fuller rationale).
-private val AccentIndigo = Color(0xFF675C92)
+private val RowIconSize = AppIconSize.S
+private val CopyIconSize = AppIconSize.S
 
 @Composable
 internal fun AcquisitionApprovalListScreen(
@@ -178,7 +171,7 @@ private fun AcquisitionApprovalListContent(
         snackbarHost = { AppSnackbarHost(snackbarHostState) },
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.padding(AppSpacing.Medium)) {
+            Column(modifier = Modifier.padding(AppSpacing.L)) {
                 AppSearchField(
                     value = state.searchQuery,
                     onValueChange = { onAction(AcquisitionApprovalListAction.OnSearchQueryChanged(it)) },
@@ -193,26 +186,26 @@ private fun AcquisitionApprovalListContent(
                             icon = Icons.Filled.Search,
                             contentDescription = stringResource(CommonR.string.common_search),
                             onClick = { onAction(AcquisitionApprovalListAction.OnSearchSubmitted) },
-                            tint = AccentIndigo,
+                            tint = AppColors.TextSecondary,
                         )
                     },
                 )
                 if (state.activeSearchQuery != null) {
-                    Spacer(modifier = Modifier.height(AppSpacing.Small))
+                    Spacer(modifier = Modifier.height(AppSpacing.S))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS),
                     ) {
                         AppIcon(
                             icon = Icons.Filled.CheckCircle,
                             contentDescription = null,
                             modifier = Modifier.size(CopyIconSize),
-                            tint = StatusNeutral,
+                            tint = AppColors.TextSecondary,
                         )
                         AppText(
                             text = stringResource(CommonR.string.common_results_found_count, state.totalCount),
-                            style = AppTextStyle.Label,
-                            fontStyle = AppTextFontStyle(color = StatusNeutral),
+                            style = AppTextStyle.BodyBold,
+                            color = AppColors.TextSecondary,
                         )
                     }
                 }
@@ -239,7 +232,7 @@ private fun AcquisitionApprovalListContent(
                         // adds it back just for this scrollable list, so the last card doesn't
                         // sit under the system nav bar.
                         contentPadding = edgeToEdgeContentPadding(),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
                     ) {
                         // Composite id+index key: MockDataInterceptor returns the same fixed set
                         // of ids on every page, so a bare id key would collide once a second page
@@ -251,7 +244,7 @@ private fun AcquisitionApprovalListContent(
                             item {
                                 AppText(
                                     text = stringResource(R.string.acquisition_loading_more),
-                                    modifier = Modifier.fillMaxWidth().padding(AppSpacing.Medium),
+                                    modifier = Modifier.fillMaxWidth().padding(AppSpacing.L),
                                     textAlign = TextAlign.Center,
                                 )
                             }
@@ -270,49 +263,49 @@ private fun AcquisitionListCard(item: AcquisitionListItem, onReview: () -> Unit)
     AppCard(modifier = Modifier.fillMaxWidth()) {
         // The shop name takes the remaining width (wrapping onto multiple lines if long) so the
         // badge, measured first at its own intrinsic width, always stays pinned to the right edge.
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
-            AppText(text = item.shopName, style = AppTextStyle.TitleMedium, modifier = Modifier.weight(1f))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
+            AppText(text = item.shopName, style = AppTextStyle.Title, modifier = Modifier.weight(1f))
             AppStatusBadge(text = stringResource(CommonR.string.common_status_pending), tone = AppStatusTone.Warning)
         }
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_wallet_number),
             value = item.walletNumber,
-            icon = { AppIcon(icon = Icons.Filled.Phone, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
+            icon = { AppIcon(icon = Icons.Filled.Phone, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
             trailingIcon = copyIconButton(item.walletNumber),
         )
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_address),
             value = item.address,
             icon = { AppIcon(icon = Icons.Filled.LocationOn, contentDescription = null, modifier = iconModifier) },
         )
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_lead_closer),
             value = "${item.leadCloser.name} (${item.leadCloser.employeeId})",
-            icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
+            icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
             trailingIcon = copyIconButton(item.leadCloser.employeeId),
             subValue = stringResource(CommonR.string.common_serving_ma, item.leadCloser.servingMa),
         )
 
         if (item.rejectionCount > 0) {
-            Spacer(modifier = Modifier.height(AppSpacing.Medium))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall)) {
-                AppIcon(icon = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = iconModifier, tint = BrandPrimary)
+            Spacer(modifier = Modifier.height(AppSpacing.L))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS)) {
+                AppIcon(icon = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = iconModifier, tint = AppColors.Brand)
                 AppText(
                     text = stringResource(R.string.acquisition_previously_rejected_count, item.rejectionCount.toString().toBengaliDigits()),
-                    style = AppTextStyle.Label,
-                    color = BrandPrimary,
+                    style = AppTextStyle.BodyBold,
+                    color = AppColors.Brand,
                 )
             }
         }
 
         if (item.canReview) {
-            Spacer(modifier = Modifier.height(AppSpacing.Medium))
+            Spacer(modifier = Modifier.height(AppSpacing.L))
             AppStepperButton(label = stringResource(R.string.acquisition_review), onClick = onReview, modifier = Modifier.fillMaxWidth())
         }
     }

@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -51,20 +50,20 @@ import com.touhid.composeform.designsystem.components.surface.AppProgressDialog
 import com.touhid.composeform.designsystem.components.surface.AppSnackbarHost
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppSize
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
+import com.touhid.composeform.feature.login.domain.BangladeshPhoneNumber
 import com.touhid.composeform.feature.login.ui.BuildConfig
 import com.touhid.composeform.feature.login.ui.LoginConfig
 import com.touhid.composeform.feature.login.ui.LoginTitle
-import com.touhid.composeform.feature.login.ui.MutedTextColor
+import com.touhid.composeform.feature.login.ui.AppColors.TextSecondary
 import com.touhid.composeform.feature.login.ui.R
 import com.touhid.composeform.feature.login.ui.VersionLabel
 import com.touhid.composeform.location.LocationOutcome
 import com.touhid.composeform.location.rememberLocationRequester
-import com.touhid.composeform.feature.login.domain.BangladeshPhoneNumber
 
 // Release builds fill the OTP from the SMS only; debug builds also let it be typed, since the
 // mocked backend sends no SMS.
@@ -151,36 +150,35 @@ private fun OtpContent(
             .fillMaxSize()
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = AppSpacing.Medium),
+            .padding(horizontal = AppSpacing.L),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        VersionLabel(modifier = Modifier.padding(top = AppSpacing.Medium))
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        VersionLabel(modifier = Modifier.padding(top = AppSpacing.L))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         Image(
             painter = painterResource(R.drawable.login_illustration_otp),
             contentDescription = null,
-            modifier = Modifier.size(width = 200.dp, height = 180.dp),
+            modifier = Modifier.size(width = 200.dp, height = 180.dp), // design-token-ok: illustration
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         LoginTitle(text = stringResource(R.string.login_otp_title))
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         AppLinearProgressIndicator(
             progress = { state.waitProgress },
-            modifier = Modifier.width(120.dp).height(4.dp),
+            modifier = Modifier.width(120.dp).height(AppSpacing.XS), // design-token-ok: the countdown bar's length
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         AppText(
             text = BangladeshPhoneNumber.toInternational(state.phoneNumber),
-            style = AppTextStyle.TitleMedium,
-            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
+            style = AppTextStyle.TitleBold,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         AppText(
             text = stringResource(R.string.login_otp_waiting),
-            style = AppTextStyle.BodyMedium,
+            style = AppTextStyle.Body,
             textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         OtpInput(
             value = state.otp,
             length = LoginConfig.OTP_LENGTH,
@@ -188,18 +186,18 @@ private fun OtpContent(
             editable = manualEntry,
             contentDescription = stringResource(R.string.login_otp_input),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         ResendPrompt(enabled = state.canResend && !state.isResending, onResend = onResend)
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         SupportHotline()
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         AppButton(
             text = stringResource(R.string.login_sign_in),
             onClick = onVerify,
             enabled = state.canVerify,
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
     }
 }
 
@@ -209,18 +207,17 @@ private fun ResendPrompt(enabled: Boolean, onResend: () -> Unit) {
     Row(
         modifier = Modifier
             .clickable(enabled = enabled, onClick = onResend)
-            .padding(AppSpacing.Small),
+            .padding(AppSpacing.S),
     ) {
         AppText(
             text = stringResource(R.string.login_otp_not_received) + " ",
-            style = AppTextStyle.BodyLarge,
-            color = if (enabled) MutedTextColor else MutedTextColor.copy(alpha = 0.45f),
+            style = AppTextStyle.Body,
+            color = if (enabled) AppColors.TextSecondary else AppColors.TextSecondary.copy(alpha = 0.45f),
         )
         AppText(
             text = stringResource(R.string.login_otp_resend),
-            style = AppTextStyle.BodyLarge,
-            color = if (enabled) BrandPrimary else BrandPrimary.copy(alpha = 0.45f),
-            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Medium),
+            style = AppTextStyle.BodyBold,
+            color = if (enabled) AppColors.Brand else AppColors.Brand.copy(alpha = 0.45f),
         )
     }
 }
@@ -231,30 +228,29 @@ private fun SupportHotline() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(48.dp)
+                .size(AppSize.MinTouchTarget)
                 .clip(CircleShape)
-                .background(BrandPrimary.copy(alpha = 0.05f)),
+                .background(AppColors.Brand.copy(alpha = 0.05f)),
             contentAlignment = Alignment.Center,
         ) {
             AppIcon(
                 icon = Icons.Outlined.HeadsetMic,
                 contentDescription = null,
-                tint = BrandPrimary.copy(alpha = 0.6f),
+                tint = AppColors.Brand.copy(alpha = 0.6f),
             )
         }
-        Spacer(modifier = Modifier.width(AppSpacing.Small))
+        Spacer(modifier = Modifier.width(AppSpacing.S))
         AppText(
             text = LoginConfig.SUPPORT_HOTLINE,
-            style = AppTextStyle.BodyLarge,
-            color = MutedTextColor,
-            fontStyle = AppTextFontStyle(fontWeight = FontWeight.Bold),
+            style = AppTextStyle.BodyBold,
+            color = AppColors.TextSecondary,
         )
-        Spacer(modifier = Modifier.width(AppSpacing.Small))
+        Spacer(modifier = Modifier.width(AppSpacing.S))
         AppIconButton(
             icon = Icons.Filled.Call,
             contentDescription = stringResource(R.string.login_call_support),
             onClick = { context.dial(LoginConfig.SUPPORT_HOTLINE) },
-            tint = BrandPrimary,
+            tint = AppColors.Brand,
         )
     }
 }

@@ -1,58 +1,52 @@
 package com.touhid.composeform.formbuilder
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.isUnspecified
-import androidx.compose.ui.unit.sp
 import com.touhid.composeform.designsystem.components.input.AppTextFieldType
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.formbuilder.schema.FormTextStyle
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FormFieldMappersTest {
 
     @Test
-    fun `null style maps to an empty font style`() {
-        val fontStyle = (null as FormTextStyle?).toFontStyle()
-        assertTrue(fontStyle.fontSize.isUnspecified)
-        assertNull(fontStyle.fontWeight)
-        assertTrue(fontStyle.color.isUnspecified())
+    fun `null style maps to Body with no color`() {
+        assertEquals(AppTextStyle.Body, (null as FormTextStyle?).toAppTextStyle())
+        assertTrue((null as FormTextStyle?).toColor().isUnspecified())
     }
 
     @Test
-    fun `size maps to sp`() {
-        val fontStyle = FormTextStyle(size = 20).toFontStyle()
-        assertEquals(20.sp, fontStyle.fontSize)
+    fun `size snaps to the nearest text style`() {
+        assertEquals(AppTextStyle.HeadingLarge, FormTextStyle(size = 28).toAppTextStyle())
+        assertEquals(AppTextStyle.Heading, FormTextStyle(size = 20).toAppTextStyle())
+        assertEquals(AppTextStyle.Title, FormTextStyle(size = 17).toAppTextStyle())
+        assertEquals(AppTextStyle.Body, FormTextStyle(size = 14).toAppTextStyle())
+        assertEquals(AppTextStyle.Caption, FormTextStyle(size = 11).toAppTextStyle())
     }
 
     @Test
-    fun `weight strings map to FontWeight, unrecognized maps to null`() {
-        assertEquals(FontWeight.Light, FormTextStyle(weight = "light").toFontStyle().fontWeight)
-        assertEquals(FontWeight.Normal, FormTextStyle(weight = "normal").toFontStyle().fontWeight)
-        assertEquals(FontWeight.Medium, FormTextStyle(weight = "medium").toFontStyle().fontWeight)
-        assertEquals(FontWeight.SemiBold, FormTextStyle(weight = "semibold").toFontStyle().fontWeight)
-        assertEquals(FontWeight.Bold, FormTextStyle(weight = "bold").toFontStyle().fontWeight)
-        assertNull(FormTextStyle(weight = "ultra-bold").toFontStyle().fontWeight)
+    fun `bold and semibold pick the bold variant, other weights the regular one`() {
+        assertEquals(AppTextStyle.TitleBold, FormTextStyle(size = 16, weight = "bold").toAppTextStyle())
+        assertEquals(AppTextStyle.BodyBold, FormTextStyle(weight = "SemiBold").toAppTextStyle())
+        assertEquals(AppTextStyle.CaptionBold, FormTextStyle(size = 12, weight = "bold").toAppTextStyle())
+        assertEquals(AppTextStyle.Body, FormTextStyle(weight = "medium").toAppTextStyle())
+        assertEquals(AppTextStyle.Heading, FormTextStyle(size = 20, weight = "light").toAppTextStyle())
     }
 
     @Test
     fun `six digit hex color gets full alpha`() {
-        val fontStyle = FormTextStyle(color = "#D81B60").toFontStyle()
-        assertEquals(Color(0xFFD81B60), fontStyle.color)
+        assertEquals(Color(0xFFD81B60), FormTextStyle(color = "#D81B60").toColor())
     }
 
     @Test
     fun `eight digit hex color keeps given alpha`() {
-        val fontStyle = FormTextStyle(color = "#80D81B60").toFontStyle()
-        assertEquals(Color(0x80D81B60), fontStyle.color)
+        assertEquals(Color(0x80D81B60), FormTextStyle(color = "#80D81B60").toColor())
     }
 
     @Test
     fun `invalid hex color falls back to unspecified`() {
-        val fontStyle = FormTextStyle(color = "not-a-color").toFontStyle()
-        assertTrue(fontStyle.color.isUnspecified())
+        assertTrue(FormTextStyle(color = "not-a-color").toColor().isUnspecified())
     }
 
     @Test

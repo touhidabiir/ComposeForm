@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.icon.AppIcon
+import com.touhid.composeform.designsystem.theme.AppIconSize
 
 /**
  * When the flash fires. Each tap on [FlashButton] moves to [next]: Off -> Auto -> On -> Off.
@@ -42,10 +43,10 @@ internal enum class FlashMode(
 internal data class FlashControl(val mode: FlashMode, val onClick: () -> Unit)
 
 /** The flash icon's size: 40dp, as in the XML camera screen, to sit in balance with [CaptureButton]. */
-private val FlashIconSize = 40.dp
+private val FlashIconSize = AppIconSize.XL
 
 /** The tappable area around the icon: a little larger than the icon, never below the 48dp minimum. */
-private val FlashTouchSize = 56.dp
+private val FlashTouchSize = 56.dp // design-token-ok: matches the old XML camera screen
 
 /**
  * The flash button: a 40dp icon showing the current [FlashMode] (off, auto or on) in [color]; a

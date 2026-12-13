@@ -7,10 +7,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppElevation
 import com.touhid.composeform.designsystem.theme.AppShape
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
 
 // [topContent], when set, renders before the padded content column, flush with the card's own
 // bounds - e.g. a full-bleed banner whose top corners should land rounded to match the card's,
@@ -26,12 +26,12 @@ fun AppCard(
     Card(
         modifier = modifier,
         shape = AppShape.XL,
-        colors = CardDefaults.cardColors(containerColor = AppColorsNew.Surface),
+        colors = CardDefaults.cardColors(containerColor = AppColors.Surface),
         elevation = CardDefaults.cardElevation(defaultElevation = AppElevation.Low),
     ) {
         topContent?.invoke()
         Column(
-            modifier = Modifier.padding(AppSpacingNew.L),
+            modifier = Modifier.padding(AppSpacing.L),
             content = content,
         )
     }

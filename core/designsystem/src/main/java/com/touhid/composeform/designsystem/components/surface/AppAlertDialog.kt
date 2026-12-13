@@ -7,12 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.DialogProperties
 import com.touhid.composeform.designsystem.components.button.AppButtonStyle
-import com.touhid.composeform.designsystem.components.text.AppTextNew
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.StyledText
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppShape
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 // A plain confirm/alert dialog (title + message + confirm/optional dismiss actions) - distinct
 // from AppProgressDialog (spinner-only, no actions) and AppBottomSheet (arbitrary content).
@@ -38,22 +36,20 @@ fun AppAlertDialog(
     confirmButtonType: AppButtonStyle = AppButtonStyle.Primary,
     // false blocks back press / outside tap, e.g. while a decision must be made explicitly.
     dismissible: Boolean = true,
-    titleFontStyle: AppTextFontStyle = AppTextFontStyle(),
-    messageFontStyle: AppTextFontStyle = AppTextFontStyle(),
     onDismissClick: (() -> Unit)? = null,
 ) {
     val confirmColor = when (confirmButtonType) {
-        AppButtonStyle.Primary -> AppColorsNew.Brand
-        AppButtonStyle.Success -> AppColorsNew.SuccessText
-        AppButtonStyle.Danger -> AppColorsNew.Error
+        AppButtonStyle.Primary -> AppColors.Brand
+        AppButtonStyle.Success -> AppColors.SuccessText
+        AppButtonStyle.Danger -> AppColors.Error
     }
     val dismissButton: (@Composable () -> Unit)? = dismissText?.let { text ->
         {
             TextButton(
                 onClick = onDismissClick ?: onDismissRequest,
-                colors = ButtonDefaults.textButtonColors(contentColor = AppColorsNew.TextSecondary),
+                colors = ButtonDefaults.textButtonColors(contentColor = AppColors.TextSecondary),
             ) {
-                AppTextNew(text = text, style = AppTextStyleNew.BodyBold)
+                AppText(text = text, style = AppTextStyle.BodyBold)
             }
         }
     }
@@ -61,8 +57,8 @@ fun AppAlertDialog(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible),
-        title = { StyledText(text = title, style = AppTextStyleNew.Heading, color = AppColorsNew.TextStrong, fontStyle = titleFontStyle) },
-        text = { StyledText(text = message, style = AppTextStyleNew.Body, color = AppColorsNew.TextSecondary, fontStyle = messageFontStyle) },
+        title = { AppText(text = title, style = AppTextStyle.Heading, color = AppColors.TextStrong) },
+        text = { AppText(text = message, style = AppTextStyle.Body, color = AppColors.TextSecondary) },
         confirmButton = {
             TextButton(
                 onClick = onConfirm,
@@ -70,11 +66,11 @@ fun AppAlertDialog(
                     contentColor = confirmColor,
                 ),
             ) {
-                AppTextNew(text = confirmText, style = AppTextStyleNew.BodyBold)
+                AppText(text = confirmText, style = AppTextStyle.BodyBold)
             }
         },
         dismissButton = dismissButton,
         shape = AppShape.XL,
-        containerColor = AppColorsNew.Surface,
+        containerColor = AppColors.Surface,
     )
 }

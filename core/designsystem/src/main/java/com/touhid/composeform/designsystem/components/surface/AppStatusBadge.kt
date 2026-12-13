@@ -10,12 +10,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.touhid.composeform.designsystem.components.text.AppTextNew
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppShape
 import com.touhid.composeform.designsystem.theme.AppSize
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 enum class AppStatusTone { Success, Warning, Error, Info, Neutral }
 
@@ -26,11 +26,11 @@ fun AppStatusBadge(
     modifier: Modifier = Modifier,
 ) {
     val (dotColor, containerColor, contentColor) = when (tone) {
-        AppStatusTone.Success -> Triple(AppColorsNew.Success, AppColorsNew.SuccessContainer, AppColorsNew.SuccessText)
-        AppStatusTone.Warning -> Triple(AppColorsNew.Warning, AppColorsNew.WarningContainer, AppColorsNew.WarningText)
-        AppStatusTone.Error -> Triple(AppColorsNew.Error, AppColorsNew.ErrorContainer, AppColorsNew.Error)
-        AppStatusTone.Info -> Triple(AppColorsNew.Info, AppColorsNew.InfoContainer, AppColorsNew.Info)
-        AppStatusTone.Neutral -> Triple(AppColorsNew.TextSecondary, AppColorsNew.Divider, AppColorsNew.TextSecondary)
+        AppStatusTone.Success -> Triple(AppColors.Success, AppColors.SuccessContainer, AppColors.SuccessText)
+        AppStatusTone.Warning -> Triple(AppColors.Warning, AppColors.WarningContainer, AppColors.WarningText)
+        AppStatusTone.Error -> Triple(AppColors.Error, AppColors.ErrorContainer, AppColors.Error)
+        AppStatusTone.Info -> Triple(AppColors.Info, AppColors.InfoContainer, AppColors.Info)
+        AppStatusTone.Neutral -> Triple(AppColors.TextSecondary, AppColors.Divider, AppColors.TextSecondary)
     }
     Surface(
         modifier = modifier,
@@ -38,12 +38,12 @@ fun AppStatusBadge(
         color = containerColor,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = AppSpacingNew.S, vertical = AppSpacingNew.XS),
+            modifier = Modifier.padding(horizontal = AppSpacing.S, vertical = AppSpacing.XS),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.XS),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS),
         ) {
             Box(modifier = Modifier.size(AppSize.StatusDot).background(color = dotColor, shape = AppShape.Pill))
-            AppTextNew(text = text, style = AppTextStyleNew.CaptionBold, color = contentColor)
+            AppText(text = text, style = AppTextStyle.CaptionBold, color = contentColor)
         }
     }
 }

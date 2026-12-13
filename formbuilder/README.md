@@ -8,7 +8,7 @@ formbuilder/src/main/java/com/touhid/composeform/formbuilder/
 │                            # FormTextStyle, FormSize, FormOrientation, FormValue — the JSON-facing data model
 ├── FormSchemaParser.kt      # parseFormSchema(jsonString): FormSchema
 ├── FormValidator.kt         # internal validate(schema, values): Map<String, String> (field key -> error)
-├── FormFieldMappers.kt      # FormTextStyle -> AppTextFontStyle, inputType string -> AppTextFieldType,
+├── FormFieldMappers.kt      # FormTextStyle -> nearest AppTextStyle + color, inputType string -> AppTextFieldType,
 │                            # FormSize -> Modifier (fillMaxWidth/Height, fixed dp, or no-op for wrap_content)
 ├── FormState.kt             # internal FormState (values + touched), rememberSaveable via a kotlinx.serialization Saver
 ├── FormRenderer.kt          # public FormRenderer(schema, modifier, onSubmit) entry point
@@ -73,9 +73,11 @@ All four are optional `Int` dp values, default `0`. Any subset may be given — 
 
 | Property | Type | Description |
 |---|---|---|
-| `size` | Int, nullable | Font size in sp. |
+| `size` | Int, nullable | Font size in sp, snapped to the app's nearest text style: 22+ `HeadingLarge` (24), 18-21 `Heading` (20), 15-17 `Title` (16), 13-14 `Body` (14), below 13 `Caption` (12); absent = `Body`. |
 | `color` | string, nullable | Hex color: `#RRGGBB` or `#AARRGGBB`. |
-| `weight` | string, nullable | One of `light`, `normal`, `medium`, `semibold`, `bold`. Unrecognized values are ignored. |
+| `weight` | string, nullable | `bold` or `semibold` picks the bold variant of that style (headings are always bold); any other value keeps the regular one. |
+
+The form can't ask for a size or weight the app doesn't have, so a server-driven form looks like every other screen whatever its JSON says. A `submit` button ignores `style`: buttons have one look across the app.
 
 ### `FormSize`
 

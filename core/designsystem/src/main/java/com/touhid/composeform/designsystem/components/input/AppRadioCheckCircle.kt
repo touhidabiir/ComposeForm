@@ -9,17 +9,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.StyledText
-import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppSize
-import com.touhid.composeform.designsystem.theme.AppSpacingNew
-import com.touhid.composeform.designsystem.theme.AppTextStyleNew
+import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 @Composable
 fun AppRadioCheckCircle(
@@ -28,7 +28,8 @@ fun AppRadioCheckCircle(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelFontStyle: AppTextFontStyle = AppTextFontStyle(),
+    labelStyle: AppTextStyle = AppTextStyle.Body,
+    labelColor: Color = Color.Unspecified,
 ) {
     Row(
         modifier = modifier.selectable(
@@ -38,18 +39,18 @@ fun AppRadioCheckCircle(
             onClick = onClick,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
     ) {
         CheckCircleIndicator(selected = selected)
-        StyledText(text = label, style = AppTextStyleNew.Body, fontStyle = labelFontStyle)
+        AppText(text = label, style = labelStyle, color = labelColor)
     }
 }
 
 @Composable
 private fun CheckCircleIndicator(selected: Boolean) {
-    val primary = AppColorsNew.Brand
-    val onPrimary = AppColorsNew.OnBrand
-    val outline = AppColorsNew.TextHint
+    val primary = AppColors.Brand
+    val onPrimary = AppColors.OnBrand
+    val outline = AppColors.TextHint
     Canvas(modifier = Modifier.size(AppSize.SelectionIndicator)) {
         if (selected) {
             drawCircle(color = primary)

@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -38,6 +37,7 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.surface.AppTopBarAction
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppSpacing
 import com.touhid.composeform.designsystem.theme.ComposeFormAppTheme
 import com.touhid.composeform.feature.specificform.ui.saved.OpenSavedSubmissions
 import com.touhid.composeform.formbuilder.FormRenderer
@@ -190,13 +190,13 @@ private fun SpecificFormScreen(
                 form != null -> key(state.restoreVersion) {
                     FormRenderer(
                         schema = form.schema,
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(AppSpacing.L),
                         initialValues = state.restoredValues,
                         onSubmit = onSubmit,
                     )
                 }
                 state.isLoading -> AppProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                state.error != null -> Column(modifier = Modifier.padding(16.dp)) {
+                state.error != null -> Column(modifier = Modifier.padding(AppSpacing.L)) {
                     AppText(text = state.error)
                     AppButton(text = stringResource(CommonR.string.common_retry_action), onClick = onRetryLoad)
                 }

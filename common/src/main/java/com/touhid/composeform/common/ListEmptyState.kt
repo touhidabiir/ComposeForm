@@ -12,44 +12,40 @@ import androidx.compose.material.icons.filled.FindInPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.icon.AppIcon
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextFontStyle
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppIconSize
 import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
-import com.touhid.composeform.designsystem.theme.StatusNeutral
 
 // Shared by Lead Dashboard and Acquisition Approval List's empty states (status-filtered,
 // searched, or otherwise) - a single icon with a message below; only the message differs per
 // caller/context. icon is a composable slot (not a fixed ImageVector param) so any eventual
 // custom asset - vector, SVG-derived drawable, PNG via painterResource, whatever - can be dropped
 // in directly, already carrying its own circle backdrop baked in rather than one drawn here.
-private val AccentIndigo = Color(0xFF675C92)
-private val DefaultEmptyStateIconSize = 56.dp
 
 @Composable
 fun ListEmptyState(
     message: String,
     modifier: Modifier = Modifier,
     icon: @Composable () -> Unit = {
-        AppIcon(icon = Icons.Filled.FindInPage, contentDescription = null, modifier = Modifier.size(DefaultEmptyStateIconSize), tint = AccentIndigo)
+        AppIcon(icon = Icons.Filled.FindInPage, contentDescription = null, modifier = Modifier.size(AppIconSize.XXL), tint = AppColors.TextSecondary)
     },
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().padding(AppSpacing.Medium),
+        modifier = modifier.fillMaxWidth().padding(AppSpacing.L),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         icon()
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         AppText(
             text = message,
-            style = AppTextStyle.BodyMedium,
-            fontStyle = AppTextFontStyle(color = StatusNeutral),
+            style = AppTextStyle.Body,
+            color = AppColors.TextSecondary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
