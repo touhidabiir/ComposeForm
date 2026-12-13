@@ -25,4 +25,17 @@ object AppSize {
     val AvatarS = 32.dp
     val AvatarM = 40.dp
     val AvatarL = 64.dp
+
+    /** The dot in a status badge. */
+    val StatusDot = 6.dp
+
+    /** A radio or check circle drawn by the design system itself. */
+    val SelectionIndicator = 20.dp
+}
+
+/** Shadow depths. Cards sit [Low]; bars pinned to a screen edge sit [Medium]. */
+object AppElevation {
+    val None = 0.dp
+    val Low = 2.dp
+    val Medium = 3.dp
 }

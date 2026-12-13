@@ -9,9 +9,22 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
-enum class AppTextStyle { TitleLarge, TitleMedium, BodyLarge, BodyMedium, Label }
+/**
+ * The old text style names, kept only so current screens compile until they move to
+ * [AppTextNew]/[AppTextStyleNew]. Each one renders as the [AppTextStyleNew] it maps to below.
+ */
+enum class AppTextStyle(internal val newStyle: AppTextStyleNew) {
+    TitleLarge(AppTextStyleNew.Heading),
+    TitleMedium(AppTextStyleNew.Title),
+    BodyLarge(AppTextStyleNew.Body),
+    BodyMedium(AppTextStyleNew.Body),
+    Label(AppTextStyleNew.BodyBold),
+}
 
+/** The old text entry point: [AppTextNew] plus [override]. Use [AppTextNew] in new code. */
 @Composable
 fun AppText(
     text: String,
@@ -23,22 +36,12 @@ fun AppText(
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    AppText(
-        text = AnnotatedString(text),
-        modifier = modifier,
-        style = style,
-        color = color,
-        override = override,
-        maxLines = maxLines,
-        overflow = overflow,
-        textAlign = textAlign,
-    )
+    StyledText(AnnotatedString(text), style.newStyle, color, override, modifier, maxLines, overflow, textAlign)
 }
 
 // For text where only part of the run needs a different color/weight (e.g. a colored "নোট:"
-// prefix ahead of plain note text) - the caller's SpanStyles apply on top of the same resolved
-// AppTextStyle/color/override the String overload uses, so one Text still wraps as a single
-// paragraph, which a Row of two AppTexts can't do.
+// prefix ahead of plain note text) - the caller's SpanStyles apply on top of the resolved style,
+// so one Text still wraps as a single paragraph, which a Row of two AppTexts can't do.
 @Composable
 fun AppText(
     text: AnnotatedString,
@@ -50,25 +53,54 @@ fun AppText(
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    val baseStyle = when (style) {
-        AppTextStyle.TitleLarge -> MaterialTheme.typography.titleLarge
-        AppTextStyle.TitleMedium -> MaterialTheme.typography.titleMedium
-        AppTextStyle.BodyLarge -> MaterialTheme.typography.bodyLarge
-        AppTextStyle.BodyMedium -> MaterialTheme.typography.bodyMedium
-        AppTextStyle.Label -> MaterialTheme.typography.labelLarge
-    }
-    val resolvedStyle = baseStyle.copy(
-        fontSize = override.fontSize.orElse(baseStyle.fontSize),
-        fontWeight = override.fontWeight ?: baseStyle.fontWeight,
+    StyledText(text, style.newStyle, color, override, modifier, maxLines, overflow, textAlign)
+}
+
+/**
+ * The one place the design system draws text, for [AppText], [AppTextNew] and every component
+ * label. [override] exists only for the components whose public API still takes an
+ * [AppTextOverride]; new code leaves it empty. An unspecified [color] follows the surrounding
+ * content color: [AppColorsNew.TextPrimary] on a plain surface, white inside a brand button. The
+ * font family comes from the current theme, so
+ * AppLocalizedTypography's font still applies.
+ */
+@Composable
+internal fun StyledText(
+    text: AnnotatedString,
+    style: AppTextStyleNew,
+    color: Color = Color.Unspecified,
+    override: AppTextOverride = AppTextOverride(),
+    modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+    textAlign: TextAlign? = null,
+) {
+    val base = style.toTextStyle().copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily)
+    val resolvedStyle = base.copy(
+        fontSize = override.fontSize.orElse(base.fontSize),
+        fontWeight = override.fontWeight ?: base.fontWeight,
     )
-    val resolvedColor = if (override.color.isSpecified) override.color else color
     Text(
         text = text,
         modifier = modifier,
-        color = resolvedColor,
+        color = if (override.color.isSpecified) override.color else color,
         style = resolvedStyle,
         maxLines = maxLines,
         overflow = overflow,
         textAlign = textAlign,
     )
+}
+
+@Composable
+internal fun StyledText(
+    text: String,
+    style: AppTextStyleNew,
+    color: Color = Color.Unspecified,
+    override: AppTextOverride = AppTextOverride(),
+    modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+    textAlign: TextAlign? = null,
+) {
+    StyledText(AnnotatedString(text), style, color, override, modifier, maxLines, overflow, textAlign)
 }

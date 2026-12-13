@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,12 +14,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
-import com.touhid.composeform.designsystem.components.text.AppText
 import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.theme.AppSpacing
-
-private val IndicatorSize = 20.dp
+import com.touhid.composeform.designsystem.components.text.StyledText
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppSize
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 @Composable
 fun AppRadioCheckCircle(
@@ -39,19 +38,19 @@ fun AppRadioCheckCircle(
             onClick = onClick,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
     ) {
         CheckCircleIndicator(selected = selected)
-        AppText(text = label, override = labelOverride)
+        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
     }
 }
 
 @Composable
 private fun CheckCircleIndicator(selected: Boolean) {
-    val primary = MaterialTheme.colorScheme.primary
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
-    val outline = MaterialTheme.colorScheme.outlineVariant
-    Canvas(modifier = Modifier.size(IndicatorSize)) {
+    val primary = AppColorsNew.Brand
+    val onPrimary = AppColorsNew.OnBrand
+    val outline = AppColorsNew.TextHint
+    Canvas(modifier = Modifier.size(AppSize.SelectionIndicator)) {
         if (selected) {
             drawCircle(color = primary)
             val checkPath = Path().apply {

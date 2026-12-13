@@ -3,12 +3,15 @@ package com.touhid.composeform.designsystem.components.input
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import com.touhid.composeform.designsystem.components.text.AppText
+import androidx.compose.ui.Modifier
 import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.components.text.StyledText
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 @Composable
 fun AppSwitch(
@@ -20,15 +23,24 @@ fun AppSwitch(
     labelOverride: AppTextOverride = AppTextOverride(),
 ) {
     if (label == null) {
-        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled, colors = appSwitchColors())
         return
     }
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
     ) {
-        AppText(text = label, override = labelOverride)
-        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, colors = appSwitchColors())
     }
 }
+
+@Composable
+private fun appSwitchColors() = SwitchDefaults.colors(
+    checkedThumbColor = AppColorsNew.OnBrand,
+    checkedTrackColor = AppColorsNew.Brand,
+    uncheckedThumbColor = AppColorsNew.TextHint,
+    uncheckedTrackColor = AppColorsNew.Surface,
+    uncheckedBorderColor = AppColorsNew.TextHint,
+)

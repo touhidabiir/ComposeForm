@@ -6,26 +6,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
-import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.StatusError
-import com.touhid.composeform.designsystem.theme.StatusErrorContainer
-import com.touhid.composeform.designsystem.theme.StatusInfo
-import com.touhid.composeform.designsystem.theme.StatusInfoContainer
-import com.touhid.composeform.designsystem.theme.StatusNeutral
-import com.touhid.composeform.designsystem.theme.StatusNeutralContainer
-import com.touhid.composeform.designsystem.theme.StatusSuccess
-import com.touhid.composeform.designsystem.theme.StatusSuccessContainer
-import com.touhid.composeform.designsystem.theme.StatusWarning
-import com.touhid.composeform.designsystem.theme.StatusWarningContainer
+import com.touhid.composeform.designsystem.components.text.AppTextNew
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppShape
+import com.touhid.composeform.designsystem.theme.AppSize
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 enum class AppStatusTone { Success, Warning, Error, Info, Neutral }
 
@@ -36,24 +26,24 @@ fun AppStatusBadge(
     modifier: Modifier = Modifier,
 ) {
     val (dotColor, containerColor, contentColor) = when (tone) {
-        AppStatusTone.Success -> Triple(StatusSuccess, StatusSuccessContainer, StatusSuccess)
-        AppStatusTone.Warning -> Triple(StatusWarning, StatusWarningContainer, StatusWarning)
-        AppStatusTone.Error -> Triple(StatusError, StatusErrorContainer, StatusError)
-        AppStatusTone.Info -> Triple(StatusInfo, StatusInfoContainer, StatusInfo)
-        AppStatusTone.Neutral -> Triple(StatusNeutral, StatusNeutralContainer, StatusNeutral)
+        AppStatusTone.Success -> Triple(AppColorsNew.Success, AppColorsNew.SuccessContainer, AppColorsNew.SuccessText)
+        AppStatusTone.Warning -> Triple(AppColorsNew.Warning, AppColorsNew.WarningContainer, AppColorsNew.WarningText)
+        AppStatusTone.Error -> Triple(AppColorsNew.Error, AppColorsNew.ErrorContainer, AppColorsNew.Error)
+        AppStatusTone.Info -> Triple(AppColorsNew.Info, AppColorsNew.InfoContainer, AppColorsNew.Info)
+        AppStatusTone.Neutral -> Triple(AppColorsNew.TextSecondary, AppColorsNew.Divider, AppColorsNew.TextSecondary)
     }
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(percent = 50),
+        shape = AppShape.Pill,
         color = containerColor,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = AppSpacing.Small, vertical = AppSpacing.ExtraSmall),
+            modifier = Modifier.padding(horizontal = AppSpacingNew.S, vertical = AppSpacingNew.XS),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.XS),
         ) {
-            Box(modifier = Modifier.size(6.dp).background(color = dotColor, shape = CircleShape))
-            AppText(text = text, style = AppTextStyle.Label, color = contentColor)
+            Box(modifier = Modifier.size(AppSize.StatusDot).background(color = dotColor, shape = AppShape.Pill))
+            AppTextNew(text = text, style = AppTextStyleNew.CaptionBold, color = contentColor)
         }
     }
 }

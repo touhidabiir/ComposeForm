@@ -6,30 +6,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.isUnspecified
-import androidx.compose.ui.unit.sp
-import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppIconSize
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 enum class AppIconPosition { Start, End, Top, Bottom }
 
-private val LabelColor = Color(0xFF000E3D)
-private val IconSlotSize = 16.dp
-
-// Fills in this component's default text size only when the caller didn't already ask for a
-// specific one - callers overriding fontSize (e.g. a detail screen wanting a bigger value) still win.
-private fun AppTextOverride.withDefaultFontSize(default: TextUnit): AppTextOverride =
-    if (fontSize.isUnspecified) {
-        AppTextOverride(fontSize = default, fontWeight = fontWeight, color = color)
-    } else {
-        this
-    }
+private val IconSlotSize = AppIconSize.S
 
 // A value on its own (icon + value) when [label] is null, or a caption stacked above the value
 // when it's set - covers both the compact rows in a list card and the label/value pairs in a
@@ -56,28 +43,28 @@ fun AppIconLabelValue(
     val textBlock: @Composable () -> Unit = {
         Column {
             label?.let {
-                AppText(
+                StyledText(
                     text = it,
-                    style = AppTextStyle.Label,
-                    color = LabelColor,
-                    override = labelOverride.withDefaultFontSize(14.sp),
+                    style = AppTextStyleNew.Body,
+                    color = AppColorsNew.TextStrong,
+                    override = labelOverride,
                 )
             }
             Row(
-                modifier = Modifier.padding(top = if (label != null) AppSpacing.ExtraSmall else 0.dp),
+                modifier = Modifier.padding(top = if (label != null) AppSpacingNew.XS else AppSpacingNew.None),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.XS),
             ) {
-                AppText(text = value, style = AppTextStyle.BodyMedium, override = valueOverride.withDefaultFontSize(16.sp))
+                StyledText(text = value, style = AppTextStyleNew.Title, override = valueOverride)
                 trailingIcon?.invoke()
             }
             subValue?.let {
-                AppText(
+                StyledText(
                     text = it,
-                    style = AppTextStyle.Label,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    override = subValueOverride.withDefaultFontSize(14.sp),
-                    modifier = Modifier.padding(top = AppSpacing.ExtraSmall),
+                    style = AppTextStyleNew.Body,
+                    color = AppColorsNew.TextSecondary,
+                    override = subValueOverride,
+                    modifier = Modifier.padding(top = AppSpacingNew.XS),
                 )
             }
         }
@@ -93,7 +80,7 @@ fun AppIconLabelValue(
             val iconSlot: @Composable () -> Unit = {
                 Box(
                     modifier = Modifier
-                        .padding(top = if (label != null) AppSpacing.ExtraSmall else 0.dp)
+                        .padding(top = if (label != null) AppSpacingNew.XS else AppSpacingNew.None)
                         .size(IconSlotSize),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -103,7 +90,7 @@ fun AppIconLabelValue(
             Row(
                 modifier = modifier,
                 verticalAlignment = if (label != null) Alignment.Top else Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
             ) {
                 if (iconPosition == AppIconPosition.Start) iconSlot()
                 textBlock()
@@ -113,7 +100,7 @@ fun AppIconLabelValue(
         AppIconPosition.Top, AppIconPosition.Bottom -> {
             Column(
                 modifier = modifier,
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
             ) {
                 if (iconPosition == AppIconPosition.Top) icon?.invoke()
                 textBlock()

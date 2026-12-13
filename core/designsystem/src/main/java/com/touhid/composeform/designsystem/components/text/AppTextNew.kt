@@ -1,6 +1,5 @@
 package com.touhid.composeform.designsystem.components.text
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -13,14 +12,15 @@ import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 /**
  * Text in one of the app's [AppTextStyleNew] styles. Unlike AppText there is no size or weight
  * override: pick the style that matches, so the same kind of text looks the same everywhere.
- * [color] should be one of [AppColorsNew].
+ * [color] should be one of [AppColorsNew]; left unspecified it follows the surrounding content
+ * color: [AppColorsNew.TextPrimary] on a plain surface, [AppColorsNew.OnBrand] inside a brand button.
  */
 @Composable
 fun AppTextNew(
     text: String,
     modifier: Modifier = Modifier,
     style: AppTextStyleNew = AppTextStyleNew.Body,
-    color: Color = AppColorsNew.TextPrimary,
+    color: Color = Color.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Ellipsis,
     textAlign: TextAlign? = null,
@@ -42,16 +42,16 @@ fun AppTextNew(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
     style: AppTextStyleNew = AppTextStyleNew.Body,
-    color: Color = AppColorsNew.TextPrimary,
+    color: Color = Color.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Ellipsis,
     textAlign: TextAlign? = null,
 ) {
-    Text(
+    StyledText(
         text = text,
-        modifier = modifier,
+        style = style,
         color = color,
-        style = style.toTextStyle(),
+        modifier = modifier,
         maxLines = maxLines,
         overflow = overflow,
         textAlign = textAlign,

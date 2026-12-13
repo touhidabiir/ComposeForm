@@ -4,12 +4,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import com.touhid.composeform.designsystem.components.text.AppText
+import androidx.compose.ui.Modifier
 import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.components.text.StyledText
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
+import com.touhid.composeform.designsystem.theme.AppTextStyleNew
 
 @Composable
 fun AppRadioButton(
@@ -27,9 +30,14 @@ fun AppRadioButton(
             onClick = onClick,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
     ) {
-        RadioButton(selected = selected, onClick = null, enabled = enabled)
-        AppText(text = label, override = labelOverride)
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            enabled = enabled,
+            colors = RadioButtonDefaults.colors(selectedColor = AppColorsNew.Brand, unselectedColor = AppColorsNew.TextHint),
+        )
+        StyledText(text = label, style = AppTextStyleNew.Body, override = labelOverride)
     }
 }

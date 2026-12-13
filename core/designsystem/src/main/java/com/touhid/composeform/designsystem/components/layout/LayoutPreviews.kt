@@ -11,7 +11,7 @@ import com.touhid.composeform.designsystem.components.button.AppButton
 import com.touhid.composeform.designsystem.components.surface.AppTopBar
 import com.touhid.composeform.designsystem.components.text.AppText
 import com.touhid.composeform.designsystem.components.text.AppTextStyle
-import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -44,7 +44,7 @@ private fun ScaffoldWithTopBarPreview() {
 private fun PullToRefreshBoxPreview() {
     ComposeFormTheme {
         AppPullToRefreshBox(isRefreshing = false, onRefresh = {}) {
-            AppText("Pull down to refresh", style = AppTextStyle.TitleMedium, modifier = Modifier.padding(AppSpacing.Medium))
+            AppText("Pull down to refresh", style = AppTextStyle.TitleMedium, modifier = Modifier.padding(AppSpacingNew.L))
         }
     }
 }
@@ -63,7 +63,7 @@ private fun ScaffoldWithBottomBarPreview() {
                         onClick = {},
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(AppSpacing.Medium),
+                            .padding(AppSpacingNew.L),
                     )
                 }
             },

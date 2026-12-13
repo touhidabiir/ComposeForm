@@ -11,13 +11,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppColorsNew
+import com.touhid.composeform.designsystem.theme.AppSpacingNew
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -30,8 +30,8 @@ private fun TextPreview() {
     ComposeFormTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(AppSpacing.Medium),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                modifier = Modifier.padding(AppSpacingNew.L),
+                verticalArrangement = Arrangement.spacedBy(AppSpacingNew.S),
             ) {
                 AppText("Title Large", style = AppTextStyle.TitleLarge)
                 AppText("Title Medium", style = AppTextStyle.TitleMedium)
@@ -40,11 +40,11 @@ private fun TextPreview() {
                 AppText("Label", style = AppTextStyle.Label)
                 AppText(
                     text = buildAnnotatedString {
-                        withStyle(SpanStyle(color = Color(0xFFE2136E))) { append("Note:") }
+                        withStyle(SpanStyle(color = AppColorsNew.Brand)) { append("Note:") }
                         append(" only the prefix is colored, and a long line still wraps as one paragraph.")
                     },
                     style = AppTextStyle.Label,
-                    color = Color(0xFF616161),
+                    color = AppColorsNew.TextSecondary,
                 )
                 AppIconLabelValue(
                     value = "01208-567890",
@@ -54,7 +54,7 @@ private fun TextPreview() {
                 AppIconLabelValue(
                     label = "Custom label color",
                     value = "2 No Road, Block-B, Bakalia",
-                    labelOverride = AppTextOverride(color = Color(0xFFD32F2F)),
+                    labelOverride = AppTextOverride(color = AppColorsNew.Error),
                 )
                 AppIconLabelValue(
                     value = "Icon at the end",
