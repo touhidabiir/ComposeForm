@@ -35,7 +35,7 @@ private fun TypographyPreview() = TokenSheet("Typography") {
             AppTextNew(
                 "${style.fontSize.value.toInt()}sp / ${style.fontWeight.weight}",
                 style = AppTextStyleNew.Caption,
-                color = AppColorsNew.TextMuted,
+                color = AppColorsNew.TextHint,
             )
         }
     }
@@ -61,18 +61,28 @@ private fun SpacingPreview() = TokenSheet("Spacing") {
 @Composable
 private fun ColorsPreview() = TokenSheet("Colors") {
     listOf(
-        "Brand" to AppColorsNew.Brand, "BrandContainer" to AppColorsNew.BrandContainer,
-        "TextPrimary" to AppColorsNew.TextPrimary, "TextSecondary" to AppColorsNew.TextSecondary,
-        "TextMuted" to AppColorsNew.TextMuted, "TextDisabled" to AppColorsNew.TextDisabled,
-        "TextLink" to AppColorsNew.TextLink,
-        "Background" to AppColorsNew.Background, "Surface" to AppColorsNew.Surface,
-        "SurfaceVariant" to AppColorsNew.SurfaceVariant,
-        "Divider" to AppColorsNew.Divider, "Border" to AppColorsNew.Border,
-        "Success" to AppColorsNew.Success, "SuccessContainer" to AppColorsNew.SuccessContainer,
-        "Warning" to AppColorsNew.Warning, "WarningContainer" to AppColorsNew.WarningContainer,
-        "Error" to AppColorsNew.Error, "ErrorContainer" to AppColorsNew.ErrorContainer,
-        "Info" to AppColorsNew.Info, "InfoContainer" to AppColorsNew.InfoContainer,
-        "Neutral" to AppColorsNew.Neutral, "NeutralContainer" to AppColorsNew.NeutralContainer,
+        "Brand" to AppColorsNew.Brand,
+        "OnBrand" to AppColorsNew.OnBrand,
+        "BrandContainer" to AppColorsNew.BrandContainer,
+        "BrandContainerLight" to AppColorsNew.BrandContainerLight,
+        "Background" to AppColorsNew.Background,
+        "Surface" to AppColorsNew.Surface,
+        "TextPrimary" to AppColorsNew.TextPrimary,
+        "TextStrong" to AppColorsNew.TextStrong,
+        "TextSecondary" to AppColorsNew.TextSecondary,
+        "TextHint" to AppColorsNew.TextHint,
+        "Divider" to AppColorsNew.Divider,
+        "Placeholder" to AppColorsNew.Placeholder,
+        "Success" to AppColorsNew.Success,
+        "SuccessText" to AppColorsNew.SuccessText,
+        "SuccessContainer" to AppColorsNew.SuccessContainer,
+        "Warning" to AppColorsNew.Warning,
+        "WarningText" to AppColorsNew.WarningText,
+        "WarningContainer" to AppColorsNew.WarningContainer,
+        "Error" to AppColorsNew.Error,
+        "ErrorContainer" to AppColorsNew.ErrorContainer,
+        "Info" to AppColorsNew.Info,
+        "InfoContainer" to AppColorsNew.InfoContainer,
     ).forEach { (name, color) ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             Swatch(color, AppShape.S)
@@ -100,7 +110,7 @@ private fun ShapesPreview() = TokenSheet("Radius") {
     AppTextNew("Borders: Thin, Thick", style = AppTextStyleNew.TitleBold)
     Row(horizontalArrangement = Arrangement.spacedBy(AppSpacingNew.M)) {
         listOf(AppBorderWidth.Thin, AppBorderWidth.Thick).forEach {
-            Box(Modifier.size(AppSize.AvatarM).border(it, AppColorsNew.Border, AppShape.M))
+            Box(Modifier.size(AppSize.AvatarM).border(it, AppColorsNew.Divider, AppShape.M))
         }
     }
 }
