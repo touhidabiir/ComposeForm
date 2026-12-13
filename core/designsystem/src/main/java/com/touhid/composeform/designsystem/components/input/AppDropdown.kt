@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import com.touhid.composeform.designsystem.components.text.AppText
 import com.touhid.composeform.designsystem.theme.AppTextStyle
-import com.touhid.composeform.designsystem.theme.toTextStyle
 
 data class AppDropdownOption(
     val label: String,

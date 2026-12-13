@@ -9,15 +9,14 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.touhid.composeform.designsystem.theme.AppTextStyle
-import com.touhid.composeform.designsystem.theme.toTextStyle
 
 /**
  * Text in one of the app's [AppTextStyle]s, the only way the app draws text. There is no way to
  * change the size or weight: pick the style that matches, so the same kind of text looks the
  * same everywhere.
  *
- * [color] should be one of [AppColors]. Left unspecified it follows the surrounding content
- * color: [AppColors.TextPrimary] on a plain surface, [AppColors.OnBrand] inside a brand button.
+ * [color] should be one of `AppColors`. Left unspecified it follows the surrounding content
+ * color: `AppColors.TextPrimary` on a plain surface, `AppColors.OnBrand` inside a brand button.
  * The font family comes from the current theme, so AppLocalizedTypography's font still applies.
  */
 @Composable
