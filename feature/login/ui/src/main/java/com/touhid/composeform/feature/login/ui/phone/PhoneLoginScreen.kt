@@ -23,10 +23,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
@@ -42,15 +40,16 @@ import com.touhid.composeform.designsystem.components.surface.AppProgressDialog
 import com.touhid.composeform.designsystem.components.surface.AppSnackbarHost
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
+import com.touhid.composeform.designsystem.theme.toSpanStyle
+import com.touhid.composeform.feature.login.domain.BangladeshPhoneNumber
 import com.touhid.composeform.feature.login.ui.LoginTitle
-import com.touhid.composeform.feature.login.ui.MutedTextColor
+import com.touhid.composeform.feature.login.ui.AppColors.TextSecondary
 import com.touhid.composeform.feature.login.ui.R
 import com.touhid.composeform.feature.login.ui.VersionLabel
-import com.touhid.composeform.feature.login.domain.BangladeshPhoneNumber
 
 @Composable
 internal fun PhoneLoginScreen(
@@ -104,31 +103,31 @@ private fun PhoneLoginContent(
         modifier = Modifier
             .fillMaxSize()
             .safeDrawingPadding()
-            .padding(horizontal = AppSpacing.Medium),
+            .padding(horizontal = AppSpacing.L),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        VersionLabel(modifier = Modifier.padding(top = AppSpacing.Medium))
+        VersionLabel(modifier = Modifier.padding(top = AppSpacing.L))
 
         // Takes whatever height the form below leaves, so the keyboard shrinks the logo area
         // rather than pushing the field off screen.
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
             ) {
                 BrandLogo()
                 Image(
                     painter = painterResource(R.drawable.login_illustration_city),
                     contentDescription = null,
-                    modifier = Modifier.width(260.dp),
+                    modifier = Modifier.width(260.dp), // illustration
                 )
             }
         }
 
         LoginTitle(text = stringResource(R.string.login_sign_in))
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
-        Box(modifier = Modifier.size(width = 24.dp, height = 3.dp).background(BrandPrimary))
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
+        Box(modifier = Modifier.size(width = AppSpacing.XL, height = AppSpacing.XS).background(AppColors.Brand))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
 
         AppTextField(
             value = phoneNumber,
@@ -138,16 +137,16 @@ private fun PhoneLoginContent(
             type = AppTextFieldType.Phone,
             maxLength = BangladeshPhoneNumber.LENGTH,
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         AppButton(
             text = stringResource(R.string.login_sign_in),
             onClick = onSubmit,
             enabled = canSubmit,
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.Large))
+        Spacer(modifier = Modifier.height(AppSpacing.XL))
         PrivacyPolicyNotice(onOpenPrivacyPolicy = onOpenPrivacyPolicy)
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
     }
 }
 
@@ -162,14 +161,14 @@ private fun PrivacyPolicyNotice(onOpenPrivacyPolicy: () -> Unit) {
         withLink(
             LinkAnnotation.Clickable(
                 tag = "privacy_policy",
-                styles = TextLinkStyles(style = SpanStyle(color = BrandPrimary, fontWeight = FontWeight.Medium)),
+                styles = TextLinkStyles(style = AppTextStyle.BodyBold.toSpanStyle(AppColors.Brand)),
                 linkInteractionListener = { onOpenPrivacyPolicy() },
             ),
         ) {
             append(policy)
         }
     }
-    AppText(text = text, style = AppTextStyle.BodyMedium, color = MutedTextColor, textAlign = TextAlign.Center)
+    AppText(text = text, style = AppTextStyle.Body, color = AppColors.TextSecondary, textAlign = TextAlign.Center)
 }
 
 @Preview(name = "Light", showBackground = true, heightDp = 780)

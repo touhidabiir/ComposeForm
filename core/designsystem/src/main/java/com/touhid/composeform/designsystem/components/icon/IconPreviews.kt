@@ -21,8 +21,8 @@ private fun IconButtonPreview() {
     ComposeFormTheme {
         Surface {
             Row(
-                modifier = Modifier.padding(AppSpacing.Medium),
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                modifier = Modifier.padding(AppSpacing.L),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 AppIconButton(icon = Icons.Filled.Menu, contentDescription = "Menu", onClick = {})
                 AppIconButton(icon = Icons.Filled.Settings, contentDescription = "Settings", onClick = {}, enabled = false)

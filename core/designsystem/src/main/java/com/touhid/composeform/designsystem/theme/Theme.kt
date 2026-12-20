@@ -1,6 +1,5 @@
 package com.touhid.composeform.designsystem.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -14,22 +13,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 
+// The app is light-only (ComposeFormAppTheme); this only feeds the Dark previews.
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFFD0BCFF),
+    secondary = Color(0xFFCCC2DC),
+    tertiary = Color(0xFFEFB8C8),
 )
 
-// primary is the app's actual brand pink (BrandPrimary) rather than the Compose-template Purple40 -
-// surface/background are pinned explicitly so cards render crisp white on a faint tinted page
-// background regardless of what primary's auto-derived tonal palette would otherwise produce.
+// Every Material3 color role comes from AppColors, so Material components that pick their own
+// colors (text fields, menus, switches, snackbars) match the rest of the app. Surfaces stay plain
+// white rather than picking up a brand tint.
 private val LightColorScheme = lightColorScheme(
-    primary = BrandPrimary,
-    onPrimary = Color.White,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-    surface = Color.White,
-    background = Color(0xFFF8F8FF),
+    primary = AppColors.Brand,
+    onPrimary = AppColors.OnBrand,
+    primaryContainer = AppColors.BrandContainer,
+    onPrimaryContainer = AppColors.Brand,
+    secondary = AppColors.TextSecondary,
+    onSecondary = AppColors.OnBrand,
+    tertiary = AppColors.Info,
+    onTertiary = AppColors.OnBrand,
+    background = AppColors.Background,
+    onBackground = AppColors.TextPrimary,
+    surface = AppColors.Surface,
+    onSurface = AppColors.TextPrimary,
+    surfaceVariant = AppColors.Background,
+    onSurfaceVariant = AppColors.TextSecondary,
+    surfaceTint = AppColors.Surface,
+    surfaceContainerLowest = AppColors.Surface,
+    surfaceContainerLow = AppColors.Surface,
+    surfaceContainer = AppColors.Surface,
+    surfaceContainerHigh = AppColors.Surface,
+    surfaceContainerHighest = AppColors.Background,
+    outline = AppColors.TextHint,
+    outlineVariant = AppColors.Divider,
+    error = AppColors.Error,
+    onError = AppColors.OnBrand,
+    errorContainer = AppColors.ErrorContainer,
+    onErrorContainer = AppColors.Error,
+    scrim = AppColors.Scrim,
 )
 
 @Composable

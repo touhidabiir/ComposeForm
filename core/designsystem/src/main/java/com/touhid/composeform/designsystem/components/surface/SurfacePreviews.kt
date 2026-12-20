@@ -24,7 +24,7 @@ import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 @Composable
 private fun TopBarPreview() {
     ComposeFormTheme {
-        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             AppTopBar(title = "Title only")
             AppTopBar(
                 title = "With back",
@@ -50,22 +50,22 @@ private fun TopBarPreview() {
 private fun CardDividerBadgePreview() {
     ComposeFormTheme {
         Column(
-            modifier = Modifier.padding(AppSpacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+            modifier = Modifier.padding(AppSpacing.L),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
         ) {
             AppStatusBadge(text = "Approved", tone = AppStatusTone.Success)
             AppStatusBadge(text = "Pending", tone = AppStatusTone.Warning)
             AppStatusBadge(text = "Cancelled", tone = AppStatusTone.Error)
             AppStatusBadge(text = "e-KYC submitted", tone = AppStatusTone.Info)
             AppStatusBadge(text = "Neutral", tone = AppStatusTone.Neutral)
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                 AppChip(text = "All", selected = true, onClick = {})
                 AppChip(text = "Pending", selected = false, onClick = {})
                 AppChip(text = "Approved", selected = false, onClick = {})
             }
             AppCard {
                 AppText(text = "Card title")
-                AppHorizontalDivider(modifier = Modifier.padding(vertical = AppSpacing.Small))
+                AppHorizontalDivider(modifier = Modifier.padding(vertical = AppSpacing.S))
                 AppText(text = "Card body content")
             }
         }
@@ -94,7 +94,7 @@ private fun AlertDialogPreview() {
 @Composable
 private fun LinearProgressPreview() {
     ComposeFormTheme {
-        Column(modifier = Modifier.padding(AppSpacing.Medium), verticalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+        Column(modifier = Modifier.padding(AppSpacing.L), verticalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
             AppLinearProgressIndicator(progress = { 0.02f }, modifier = Modifier.width(120.dp))
             AppLinearProgressIndicator(progress = { 0.6f }, modifier = Modifier.width(120.dp))
         }

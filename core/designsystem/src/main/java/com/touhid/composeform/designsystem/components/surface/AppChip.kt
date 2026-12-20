@@ -2,16 +2,14 @@ package com.touhid.composeform.designsystem.components.surface
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppShape
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
-import com.touhid.composeform.designsystem.theme.StatusInfoContainer
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 // A selectable pill - filled/accented when selected, neutral otherwise - for filter tabs and
 // similar choice selections. Distinct from AppStatusBadge: that one always shows a status dot
@@ -26,16 +24,16 @@ fun AppChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val containerColor = if (selected) StatusInfoContainer else Color.White
+    val containerColor = if (selected) AppColors.BrandContainer else AppColors.Surface
     Surface(
         onClick = onClick,
         modifier = modifier,
-        shape = RoundedCornerShape(percent = 50),
+        shape = AppShape.Pill,
         color = containerColor,
-        contentColor = BrandPrimary,
+        contentColor = AppColors.Brand,
     ) {
-        Box(modifier = Modifier.padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small)) {
-            AppText(text = text, style = AppTextStyle.Label, color = BrandPrimary)
+        Box(modifier = Modifier.padding(horizontal = AppSpacing.L, vertical = AppSpacing.S)) {
+            AppText(text = text, style = AppTextStyle.BodyBold, color = AppColors.Brand)
         }
     }
 }

@@ -7,21 +7,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
+import com.touhid.composeform.designsystem.theme.AppBorderWidth
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppShape
+import com.touhid.composeform.designsystem.theme.AppSize
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
-private val ChipShape = RoundedCornerShape(percent = 50)
-private val SelectionCircleSize = 20.dp
+private val ChipShape = AppShape.Pill
+private val SelectionCircleSize = AppSize.SelectionIndicator
 
 @Composable
 fun AppRadioToggleChip(
@@ -30,7 +30,8 @@ fun AppRadioToggleChip(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    labelOverride: AppTextOverride = AppTextOverride(),
+    labelStyle: AppTextStyle = AppTextStyle.Body,
+    labelColor: Color = Color.Unspecified,
 ) {
     Surface(
         modifier = modifier.selectable(
@@ -46,7 +47,7 @@ fun AppRadioToggleChip(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            AppText(text = label, override = labelOverride)
+            AppText(text = label, style = labelStyle, color = labelColor)
             SelectionCircle(selected = selected)
         }
     }
@@ -56,13 +57,13 @@ fun AppRadioToggleChip(
 private fun SelectionCircle(selected: Boolean) {
     val circleModifier = Modifier.size(SelectionCircleSize)
     if (selected) {
-        Box(circleModifier.background(color = MaterialTheme.colorScheme.primary, shape = CircleShape))
+        Box(circleModifier.background(color = AppColors.Brand, shape = AppShape.Pill))
     } else {
         Box(
             circleModifier.border(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-                shape = CircleShape,
+                width = AppBorderWidth.Thin,
+                color = AppColors.TextHint,
+                shape = AppShape.Pill,
             ),
         )
     }

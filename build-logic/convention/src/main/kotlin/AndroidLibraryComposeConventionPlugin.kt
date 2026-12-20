@@ -17,6 +17,7 @@ class AndroidLibraryComposeConventionPlugin : Plugin<Project> {
             }
 
             addComposeDependencies()
+            registerDesignTokenCheck()
         }
     }
 }

@@ -2,13 +2,14 @@ package com.touhid.composeform.designsystem.components.surface
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppShape
 import com.touhid.composeform.designsystem.theme.AppSpacing
 
 // A blocking, non-dismissable spinner overlay for a reload that already has content behind it
@@ -23,8 +24,8 @@ fun AppProgressDialog() {
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
     ) {
-        Surface(shape = RoundedCornerShape(AppSpacing.Small)) {
-            Box(modifier = Modifier.padding(AppSpacing.Large), contentAlignment = Alignment.Center) {
+        Surface(shape = AppShape.M, color = AppColors.Surface) {
+            Box(modifier = Modifier.padding(AppSpacing.XL), contentAlignment = Alignment.Center) {
                 AppProgressIndicator()
             }
         }

@@ -1,34 +1,24 @@
 package com.touhid.composeform.designsystem.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
+// Material3's typography slots, filled from AppTextStyle, so the text Material components draw
+// on their own (text field input, menu items, snackbars, dialogs) uses the same eight styles as
+// everything else.
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayLarge = AppTextStyle.HeadingLarge.toTextStyle(),
+    displayMedium = AppTextStyle.HeadingLarge.toTextStyle(),
+    displaySmall = AppTextStyle.HeadingLarge.toTextStyle(),
+    headlineLarge = AppTextStyle.HeadingLarge.toTextStyle(),
+    headlineMedium = AppTextStyle.Heading.toTextStyle(),
+    headlineSmall = AppTextStyle.Heading.toTextStyle(),
+    titleLarge = AppTextStyle.Heading.toTextStyle(),
+    titleMedium = AppTextStyle.Title.toTextStyle(),
+    titleSmall = AppTextStyle.BodyBold.toTextStyle(),
+    bodyLarge = AppTextStyle.Body.toTextStyle(),
+    bodyMedium = AppTextStyle.Body.toTextStyle(),
+    bodySmall = AppTextStyle.Caption.toTextStyle(),
+    labelLarge = AppTextStyle.BodyBold.toTextStyle(),
+    labelMedium = AppTextStyle.CaptionBold.toTextStyle(),
+    labelSmall = AppTextStyle.Caption.toTextStyle(),
 )

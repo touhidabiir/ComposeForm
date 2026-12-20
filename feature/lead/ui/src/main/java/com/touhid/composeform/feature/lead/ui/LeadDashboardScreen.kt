@@ -45,19 +45,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.touhid.composeform.common.ListEmptyState
 import com.touhid.composeform.common.OnEndOfListReached
+import com.touhid.composeform.common.R as CommonR
 import com.touhid.composeform.common.copyIconButton
 import com.touhid.composeform.common.formatRejectionTimestamp
 import com.touhid.composeform.designsystem.components.button.AppButton
@@ -81,32 +78,21 @@ import com.touhid.composeform.designsystem.components.surface.AppTopBarAction
 import com.touhid.composeform.designsystem.components.surface.rememberAppSnackbarHostState
 import com.touhid.composeform.designsystem.components.text.AppIconLabelValue
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppIconSize
+import com.touhid.composeform.designsystem.theme.AppRadius
+import com.touhid.composeform.designsystem.theme.AppShape
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
-import com.touhid.composeform.designsystem.theme.StatusNeutral
-import com.touhid.composeform.designsystem.theme.StatusNeutralContainer
-import com.touhid.composeform.lead.domain.LeadCloser
 import com.touhid.composeform.feature.lead.domain.LeadListItem
 import com.touhid.composeform.feature.lead.domain.LeadStatus
+import com.touhid.composeform.lead.domain.LeadCloser
 import com.touhid.composeform.lead.domain.Rejection
 import com.touhid.composeform.lead.domain.RejectionReason
 import com.touhid.composeform.lead.domain.Reviewer
-import com.touhid.composeform.common.R as CommonR
 
-private val RowIconSize = 16.dp
-
-// The brand's secondary accent (search icon, contact icons, assigned-person names) - distinct from
-// BrandPrimary, the brand's primary pink used for the app bar/CTA/selected chip/rejection banner.
-// One caller (this screen) with an always-explicit value, so it stays local rather than moving
-// into :designsystem's theme.
-private val AccentIndigo = Color(0xFF675C92)
-
-// The rejection banner's own background - close to but distinct from StatusInfoContainer, so it
-// stays a plain local constant rather than a shared designsystem token for a one-off shade.
-private val RejectionBannerBackground = Color(0xFFFFF8FB)
+private val RowIconSize = AppIconSize.S
 
 @Composable
 internal fun LeadDashboardScreen(
@@ -206,7 +192,7 @@ private fun LeadDashboardContent(
         snackbarHost = { AppSnackbarHost(snackbarHostState) },
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.padding(AppSpacing.Medium)) {
+            Column(modifier = Modifier.padding(AppSpacing.L)) {
                 AppSearchField(
                     value = state.searchQuery,
                     onValueChange = { onAction(LeadDashboardAction.OnSearchQueryChanged(it)) },
@@ -221,17 +207,17 @@ private fun LeadDashboardContent(
                             icon = Icons.Filled.Search,
                             contentDescription = stringResource(CommonR.string.common_search),
                             onClick = { onAction(LeadDashboardAction.OnSearchSubmitted) },
-                            tint = AccentIndigo,
+                            tint = AppColors.TextSecondary,
                         )
                     },
                 )
                 if (state.activeSearchQuery == null) {
-                    Spacer(modifier = Modifier.height(AppSpacing.Medium))
+                    Spacer(modifier = Modifier.height(AppSpacing.L))
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.S),
                     ) {
                         LeadStatusFilter.entries.forEach { filter ->
                             AppChip(
@@ -242,21 +228,21 @@ private fun LeadDashboardContent(
                         }
                     }
                 } else {
-                    Spacer(modifier = Modifier.height(AppSpacing.Small))
+                    Spacer(modifier = Modifier.height(AppSpacing.S))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.ExtraSmall),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.XS),
                     ) {
                         AppIcon(
                             icon = Icons.Filled.CheckCircle,
                             contentDescription = null,
                             modifier = Modifier.size(RowIconSize),
-                            tint = StatusNeutral,
+                            tint = AppColors.TextSecondary,
                         )
                         AppText(
                             text = stringResource(CommonR.string.common_results_found_count, state.totalCount),
-                            style = AppTextStyle.Label,
-                            override = AppTextOverride(color = StatusNeutral),
+                            style = AppTextStyle.BodyBold,
+                            color = AppColors.TextSecondary,
                         )
                     }
                 }
@@ -291,7 +277,7 @@ private fun LeadDashboardContent(
                         // adds it back just for this scrollable list, so the last card doesn't
                         // sit under the system nav bar.
                         contentPadding = edgeToEdgeContentPadding(),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
                     ) {
                         // Composite id+index key: MockDataInterceptor returns the same fixed set
                         // of ids on every page, so a bare id key would collide once a second page
@@ -306,7 +292,7 @@ private fun LeadDashboardContent(
                             item {
                                 AppText(
                                     text = stringResource(R.string.leaddashboard_loading_more),
-                                    modifier = Modifier.fillMaxWidth().padding(AppSpacing.Medium),
+                                    modifier = Modifier.fillMaxWidth().padding(AppSpacing.L),
                                     textAlign = TextAlign.Center,
                                 )
                             }
@@ -340,70 +326,70 @@ private fun LeadListCard(lead: LeadListItem, onSubmitEkycTapped: () -> Unit) {
     ) {
         // The shop name takes the remaining width (wrapping onto multiple lines if long) so the
         // badge, measured first at its own intrinsic width, always stays pinned to the right edge.
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
-            AppText(text = lead.shopName, style = AppTextStyle.TitleMedium, modifier = Modifier.weight(1f))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
+            AppText(text = lead.shopName, style = AppTextStyle.Title, modifier = Modifier.weight(1f))
             AppStatusBadge(text = badgeLabel, tone = badgeTone)
         }
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_wallet_number),
             value = lead.walletNumber,
-            icon = { AppIcon(icon = Icons.Filled.Phone, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
+            icon = { AppIcon(icon = Icons.Filled.Phone, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
             trailingIcon = copyIconButton(lead.walletNumber),
         )
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_address),
             value = lead.address,
             icon = { AppIcon(icon = Icons.Filled.LocationOn, contentDescription = null, modifier = iconModifier) },
         )
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         AppIconLabelValue(
             label = stringResource(CommonR.string.common_lead_closer),
             value = "${lead.leadCloser.name} (${lead.leadCloser.employeeId})",
-            icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
+            icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
             trailingIcon = copyIconButton(lead.leadCloser.employeeId),
             subValue = stringResource(CommonR.string.common_serving_ma, lead.leadCloser.servingMa),
         )
 
         lead.reviewer?.let { reviewer ->
-            Spacer(modifier = Modifier.height(AppSpacing.Small))
+            Spacer(modifier = Modifier.height(AppSpacing.S))
             AppIconLabelValue(
                 label = stringResource(R.string.leaddashboard_reviewer),
                 value = "${reviewer.name} (${reviewer.designation})",
-                icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
-                valueOverride = AppTextOverride(color = AccentIndigo),
+                icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
+                valueColor = AppColors.TextSecondary,
                 subValue = "${reviewer.hierarchyKey}- ${reviewer.hierarchyValue}",
             )
         }
 
         lead.ekycSubmitter?.let { submitter ->
-            Spacer(modifier = Modifier.height(AppSpacing.Small))
+            Spacer(modifier = Modifier.height(AppSpacing.S))
             AppIconLabelValue(
                 label = stringResource(R.string.leaddashboard_ekyc_submitter),
                 value = submitter.name,
-                icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AccentIndigo) },
-                valueOverride = AppTextOverride(color = AccentIndigo),
+                icon = { AppIcon(icon = Icons.Filled.Person, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
+                valueColor = AppColors.TextSecondary,
             )
         }
 
         when {
             lead.status == LeadStatus.Pending -> {
-                Spacer(modifier = Modifier.height(AppSpacing.Medium))
+                Spacer(modifier = Modifier.height(AppSpacing.L))
                 AppButton(
                     text = stringResource(R.string.leaddashboard_lock_lead),
                     onClick = {},
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = StatusNeutralContainer,
-                    contentColor = StatusNeutral,
-                    leadingIcon = { AppIcon(icon = Icons.Filled.Lock, contentDescription = null, modifier = iconModifier, tint = StatusNeutral) },
+                    containerColor = AppColors.Divider,
+                    contentColor = AppColors.TextSecondary,
+                    leadingIcon = { AppIcon(icon = Icons.Filled.Lock, contentDescription = null, modifier = iconModifier, tint = AppColors.TextSecondary) },
                 )
             }
             lead.status == LeadStatus.Approved && lead.canSubmitEkyc && !lead.isEkycSubmitted -> {
-                Spacer(modifier = Modifier.height(AppSpacing.Medium))
+                Spacer(modifier = Modifier.height(AppSpacing.L))
                 AppStepperButton(label = stringResource(R.string.leaddashboard_submit_ekyc), onClick = onSubmitEkycTapped, modifier = Modifier.fillMaxWidth())
             }
         }
@@ -425,27 +411,27 @@ private fun RejectionBanner(reason: String, onClick: () -> Unit, modifier: Modif
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .background(RejectionBannerBackground, RoundedCornerShape(topStart = AppSpacing.Medium, topEnd = AppSpacing.Medium))
-            .padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small),
+            .background(AppColors.BrandContainerLight, RoundedCornerShape(topStart = AppRadius.XL, topEnd = AppRadius.XL))
+            .padding(horizontal = AppSpacing.L, vertical = AppSpacing.S),
     ) {
         Box(
             modifier = Modifier
-                .background(BrandPrimary, RoundedCornerShape(percent = 50))
-                .padding(horizontal = AppSpacing.Small, vertical = 2.dp),
+                .background(AppColors.Brand, AppShape.Pill)
+                .padding(horizontal = AppSpacing.S, vertical = AppSpacing.XXS),
         ) {
-            AppText(text = stringResource(R.string.leaddashboard_rejection_reason), style = AppTextStyle.Label, color = Color.White)
+            AppText(text = stringResource(R.string.leaddashboard_rejection_reason), style = AppTextStyle.BodyBold, color = AppColors.OnBrand)
         }
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppText(
                 text = reason,
-                style = AppTextStyle.BodyMedium,
-                color = AccentIndigo,
+                style = AppTextStyle.Body,
+                color = AppColors.TextSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            AppIcon(icon = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = BrandPrimary)
+            AppIcon(icon = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = AppColors.Brand)
         }
     }
 }
@@ -466,47 +452,46 @@ private fun RejectionDetailsSheet(lead: LeadListItem, onDismissRequest: () -> Un
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             AppText(
                 text = lead.shopName,
-                style = AppTextStyle.TitleMedium,
-                override = AppTextOverride(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                style = AppTextStyle.HeadingLarge,
                 modifier = Modifier.weight(1f),
             )
             AppIconButton(icon = Icons.Filled.Close, contentDescription = stringResource(CommonR.string.common_close), onClick = onDismissRequest)
         }
 
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(icon = Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = BrandPrimary)
-            Spacer(modifier = Modifier.width(AppSpacing.ExtraSmall))
-            AppText(text = stringResource(R.string.leaddashboard_rejection_reason), style = AppTextStyle.Label, color = StatusNeutral)
+            AppIcon(icon = Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(RowIconSize), tint = AppColors.Brand)
+            Spacer(modifier = Modifier.width(AppSpacing.XS))
+            AppText(text = stringResource(R.string.leaddashboard_rejection_reason), style = AppTextStyle.BodyBold, color = AppColors.TextSecondary)
         }
 
-        Spacer(modifier = Modifier.height(AppSpacing.Small))
+        Spacer(modifier = Modifier.height(AppSpacing.S))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(StatusNeutralContainer, RoundedCornerShape(AppSpacing.Small))
-                .padding(AppSpacing.Medium),
+                .background(AppColors.Divider, AppShape.M)
+                .padding(AppSpacing.L),
         ) {
             Column {
-                AppText(text = rejection?.reasonsText().orEmpty(), style = AppTextStyle.BodyMedium)
+                AppText(text = rejection?.reasonsText().orEmpty(), style = AppTextStyle.Body)
                 if (!rejection?.note.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(AppSpacing.ExtraSmall))
-                    AppText(text = rejection?.note.orEmpty(), style = AppTextStyle.BodyMedium, color = StatusNeutral)
+                    Spacer(modifier = Modifier.height(AppSpacing.XS))
+                    AppText(text = rejection?.note.orEmpty(), style = AppTextStyle.Body, color = AppColors.TextSecondary)
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(AppSpacing.Medium))
+        Spacer(modifier = Modifier.height(AppSpacing.L))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             AppText(
                 text = stringResource(CommonR.string.common_reviewer_label, lead.reviewer?.name ?: "-"),
-                style = AppTextStyle.Label,
-                color = StatusNeutral,
+                style = AppTextStyle.BodyBold,
+                color = AppColors.TextSecondary,
             )
             AppText(
                 text = rejection?.reviewedAt?.let(::formatRejectionTimestamp) ?: "-",
-                style = AppTextStyle.Label,
-                color = StatusNeutral,
+                style = AppTextStyle.BodyBold,
+                color = AppColors.TextSecondary,
             )
         }
     }

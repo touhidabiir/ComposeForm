@@ -5,68 +5,53 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
-enum class AppTextStyle { TitleLarge, TitleMedium, BodyLarge, BodyMedium, Label }
-
+/**
+ * Text in one of the app's [AppTextStyle]s, the only way the app draws text. There is no way to
+ * change the size or weight: pick the style that matches, so the same kind of text looks the
+ * same everywhere.
+ *
+ * [color] should be one of `AppColors`. Left unspecified it follows the surrounding content
+ * color: `AppColors.TextPrimary` on a plain surface, `AppColors.OnBrand` inside a brand button.
+ * The font family comes from the current theme, so AppLocalizedTypography's font still applies.
+ */
 @Composable
 fun AppText(
     text: String,
     modifier: Modifier = Modifier,
-    style: AppTextStyle = AppTextStyle.BodyLarge,
+    style: AppTextStyle = AppTextStyle.Body,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    AppText(
-        text = AnnotatedString(text),
-        modifier = modifier,
-        style = style,
-        color = color,
-        override = override,
-        maxLines = maxLines,
-        overflow = overflow,
-        textAlign = textAlign,
-    )
+    AppText(AnnotatedString(text), modifier, style, color, maxLines, overflow, textAlign)
 }
 
-// For text where only part of the run needs a different color/weight (e.g. a colored "নোট:"
-// prefix ahead of plain note text) - the caller's SpanStyles apply on top of the same resolved
-// AppTextStyle/color/override the String overload uses, so one Text still wraps as a single
-// paragraph, which a Row of two AppTexts can't do.
+/**
+ * For text where only part of the run needs a different color or weight (e.g. a colored "নোট:"
+ * prefix ahead of plain note text), still wrapping as one paragraph, which a Row of two AppTexts
+ * can't do. Build the span with [AppTextStyle.toSpanStyle].
+ */
 @Composable
 fun AppText(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
-    style: AppTextStyle = AppTextStyle.BodyLarge,
+    style: AppTextStyle = AppTextStyle.Body,
     color: Color = Color.Unspecified,
-    override: AppTextOverride = AppTextOverride(),
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    val baseStyle = when (style) {
-        AppTextStyle.TitleLarge -> MaterialTheme.typography.titleLarge
-        AppTextStyle.TitleMedium -> MaterialTheme.typography.titleMedium
-        AppTextStyle.BodyLarge -> MaterialTheme.typography.bodyLarge
-        AppTextStyle.BodyMedium -> MaterialTheme.typography.bodyMedium
-        AppTextStyle.Label -> MaterialTheme.typography.labelLarge
-    }
-    val resolvedStyle = baseStyle.copy(
-        fontSize = override.fontSize.orElse(baseStyle.fontSize),
-        fontWeight = override.fontWeight ?: baseStyle.fontWeight,
-    )
-    val resolvedColor = if (override.color.isSpecified) override.color else color
     Text(
         text = text,
         modifier = modifier,
-        color = resolvedColor,
-        style = resolvedStyle,
+        color = color,
+        style = style.toTextStyle().copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily),
         maxLines = maxLines,
         overflow = overflow,
         textAlign = textAlign,

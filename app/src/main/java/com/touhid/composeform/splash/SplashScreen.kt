@@ -9,13 +9,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.touhid.composeform.common.BrandLogo
-import com.touhid.composeform.designsystem.theme.BrandPrimary
+import com.touhid.composeform.designsystem.theme.AppColors
 import com.touhid.composeform.designsystem.theme.ComposeFormTheme
 
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.fillMaxSize().background(BrandPrimary),
+        modifier = modifier.fillMaxSize().background(AppColors.Brand),
         contentAlignment = Alignment.Center,
     ) {
         BrandLogo(onBrandBackground = true)

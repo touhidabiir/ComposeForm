@@ -10,14 +10,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.VerticalDivider
@@ -27,13 +26,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
-import androidx.compose.ui.unit.dp
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
+import com.touhid.composeform.designsystem.theme.AppBorderWidth
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppIconSize
+import com.touhid.composeform.designsystem.theme.AppShape
 import com.touhid.composeform.designsystem.theme.AppSpacing
-import com.touhid.composeform.designsystem.theme.StatusError
-import com.touhid.composeform.designsystem.theme.StatusSuccess
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 // Lets callers ask for a semantically-colored action (e.g. Approve/Reject) without leaking raw
 // Material3 ButtonColors through the public signature.
@@ -44,6 +43,9 @@ enum class AppButtonStyle { Primary, Success, Danger }
 // faint green, etc. Shared by AppButton, AppOutlinedButton and AppStepperButton below.
 private const val DisabledContainerAlpha = 0.12f
 
+// A disabled button's text, icon and border: its own color at this alpha.
+private const val DisabledContentAlpha = 0.38f
+
 @Composable
 fun AppButton(
     text: String,
@@ -52,31 +54,30 @@ fun AppButton(
     enabled: Boolean = true,
     buttonType: AppButtonStyle = AppButtonStyle.Primary,
     // Escape hatch for a one-off brand color that doesn't warrant its own AppButtonStyle case -
-    // no-op (falls back to buttonType) when left unspecified, same convention as AppTextOverride.
+    // no-op (falls back to buttonType) when left unspecified.
     containerColor: Color = Color.Unspecified,
     contentColor: Color = Color.Unspecified,
     leadingIcon: (@Composable () -> Unit)? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
 ) {
     val styleColors = when (buttonType) {
-        AppButtonStyle.Primary -> ButtonDefaults.buttonColors()
-        AppButtonStyle.Success -> ButtonDefaults.buttonColors(containerColor = StatusSuccess, contentColor = Color.White)
-        AppButtonStyle.Danger -> ButtonDefaults.buttonColors(containerColor = StatusError, contentColor = Color.White)
+        AppButtonStyle.Primary -> ButtonDefaults.buttonColors(containerColor = AppColors.Brand, contentColor = AppColors.OnBrand)
+        AppButtonStyle.Success -> ButtonDefaults.buttonColors(containerColor = AppColors.Success, contentColor = AppColors.OnBrand)
+        AppButtonStyle.Danger -> ButtonDefaults.buttonColors(containerColor = AppColors.Error, contentColor = AppColors.OnBrand)
     }
     val resolvedContainerColor = containerColor.takeOrElse { styleColors.containerColor }
     // Defaults content to white when only a custom containerColor is given - a colored fill
     // almost always wants light text, and the caller can still pass contentColor to override that.
     val colors = ButtonDefaults.buttonColors(
         containerColor = resolvedContainerColor,
-        contentColor = contentColor.takeOrElse { if (containerColor.isSpecified) Color.White else styleColors.contentColor },
+        contentColor = contentColor.takeOrElse { if (containerColor.isSpecified) AppColors.OnBrand else styleColors.contentColor },
         disabledContainerColor = resolvedContainerColor.copy(alpha = DisabledContainerAlpha),
     )
-    Button(onClick = onClick, modifier = modifier, enabled = enabled, colors = colors) {
+    Button(onClick = onClick, modifier = modifier, enabled = enabled, colors = colors, shape = AppShape.Pill) {
         leadingIcon?.let {
             it()
-            Spacer(modifier = Modifier.width(AppSpacing.Small))
+            Spacer(modifier = Modifier.width(AppSpacing.S))
         }
-        AppText(text = text, style = AppTextStyle.Label, override = textOverride)
+        AppText(text = text, style = AppTextStyle.BodyBold)
     }
 }
 
@@ -91,15 +92,14 @@ fun AppOutlinedButton(
     // covers both the text and the border.
     contentColor: Color = Color.Unspecified,
     leadingIcon: (@Composable () -> Unit)? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
 ) {
     val styleColor = when (buttonType) {
-        AppButtonStyle.Primary -> MaterialTheme.colorScheme.primary
-        AppButtonStyle.Success -> StatusSuccess
-        AppButtonStyle.Danger -> StatusError
+        AppButtonStyle.Primary -> AppColors.Brand
+        AppButtonStyle.Success -> AppColors.SuccessText
+        AppButtonStyle.Danger -> AppColors.Error
     }
     val resolvedColor = contentColor.takeOrElse { styleColor }
-    val borderColor = if (enabled) resolvedColor else resolvedColor.copy(alpha = 0.38f)
+    val borderColor = if (enabled) resolvedColor else resolvedColor.copy(alpha = DisabledContentAlpha)
     OutlinedButton(
         onClick = onClick,
         modifier = modifier,
@@ -112,17 +112,16 @@ fun AppOutlinedButton(
             // enabled container.
             disabledContainerColor = resolvedColor.copy(alpha = DisabledContainerAlpha),
         ),
-        border = BorderStroke(width = 1.dp, color = borderColor),
+        border = BorderStroke(width = AppBorderWidth.Thin, color = borderColor),
+        shape = AppShape.Pill,
     ) {
         leadingIcon?.let {
             it()
-            Spacer(modifier = Modifier.width(AppSpacing.Small))
+            Spacer(modifier = Modifier.width(AppSpacing.S))
         }
-        AppText(text = text, style = AppTextStyle.Label, override = textOverride)
+        AppText(text = text, style = AppTextStyle.BodyBold)
     }
 }
-
-private const val DisabledContentAlpha = 0.38f
 
 @Composable
 fun AppStepperButton(
@@ -131,16 +130,15 @@ fun AppStepperButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     progressText: String? = null,
-    textOverride: AppTextOverride = AppTextOverride(),
 ) {
-    val containerColor = MaterialTheme.colorScheme.primary
-    val contentColor = MaterialTheme.colorScheme.onPrimary
-    val disabledColor = MaterialTheme.colorScheme.onSurface
+    val containerColor = AppColors.Brand
+    val contentColor = AppColors.OnBrand
+    val disabledColor = AppColors.TextPrimary
     Surface(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier,
-        shape = RoundedCornerShape(percent = 50),
+        shape = AppShape.Pill,
         color = if (enabled) containerColor else containerColor.copy(alpha = DisabledContainerAlpha),
         contentColor = if (enabled) contentColor else disabledColor.copy(alpha = DisabledContentAlpha),
     ) {
@@ -155,22 +153,22 @@ fun AppStepperButton(
             Row(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small),
+                    .padding(horizontal = AppSpacing.L, vertical = AppSpacing.S),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                AppText(text = label, style = AppTextStyle.Label, override = textOverride)
-                Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                AppText(text = label, style = AppTextStyle.BodyBold)
+                Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(AppIconSize.M))
             }
             if (progressText != null) {
                 Row(
                     modifier = Modifier.align(Alignment.CenterStart).fillMaxHeight(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(modifier = Modifier.padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small)) {
-                        AppText(text = progressText, style = AppTextStyle.Label)
+                    Box(modifier = Modifier.padding(horizontal = AppSpacing.L, vertical = AppSpacing.S)) {
+                        AppText(text = progressText, style = AppTextStyle.BodyBold)
                     }
-                    VerticalDivider(modifier = Modifier.fillMaxHeight().padding(vertical = AppSpacing.Small))
+                    VerticalDivider(modifier = Modifier.fillMaxHeight().padding(vertical = AppSpacing.S))
                 }
             }
         }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -16,15 +15,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.touhid.composeform.designsystem.components.icon.AppIconButton
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.theme.StatusNeutral
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppShape
 
 enum class AppTextFieldType { Text, Number, Phone, Email, Password }
 
-// One-off tones for flatWhenUnfocused's muted look - close to but distinct from
-// StatusNeutralContainer, specific to this field state rather than a general-purpose theme token.
-private val FlatUnfocusedContainerColor = Color(0xFFFAFAFB)
-private val FlatUnfocusedBorderColor = Color(0xFFECEEF0)
+// flatWhenUnfocused's muted look: the page background as fill, a divider-colored border.
+private val FlatUnfocusedContainerColor = AppColors.Background
+private val FlatUnfocusedBorderColor = AppColors.Divider
 
 @Composable
 fun AppTextField(
@@ -43,7 +41,7 @@ fun AppTextField(
     trailingIcon: @Composable (onClick: () -> Unit) -> Unit = { onClick ->
         AppIconButton(icon = Icons.Filled.Search, contentDescription = "Open picker", onClick = onClick, enabled = enabled)
     },
-    // Muted/filled look (light fill + subtle border, StatusNeutral text) while unfocused,
+    // Muted/filled look (light fill + subtle border, TextSecondary text) while unfocused,
     // reverting to the normal outlined look on focus - false keeps every existing caller (e.g.
     // :formbuilder's inputBox fields) exactly as before.
     flatWhenUnfocused: Boolean = false,
@@ -53,13 +51,7 @@ fun AppTextField(
     // null (default) means unlimited, same as today. When set, input beyond the limit is silently
     // truncated rather than shown as an error or counted.
     maxLength: Int? = null,
-    // Applies only to color, for label/placeholder/supportingText - fontSize/fontWeight are
-    // deliberately not threaded through, since Material3's OutlinedTextField manages the label's
-    // own TextStyle internally to drive its floating/shrink animation, and forcing an explicit
-    // style there risks breaking it. Color has no such interaction, so it's safe to override.
-    textOverride: AppTextOverride = AppTextOverride(),
 ) {
-    val overrideTextColor = if (textOverride.color.isSpecified) textOverride.color else Color.Unspecified
     val keyboardType = when (type) {
         AppTextFieldType.Text -> KeyboardType.Text
         AppTextFieldType.Number -> KeyboardType.Number
@@ -87,10 +79,10 @@ fun AppTextField(
         },
         enabled = if (wholeFieldTriggersAction) false else enabled,
         readOnly = readOnly,
-        label = label?.let { { Text(it, color = overrideTextColor) } },
-        placeholder = placeholder?.let { { Text(it, color = overrideTextColor) } },
+        label = label?.let { { Text(it) } },
+        placeholder = placeholder?.let { { Text(it) } },
         isError = isError,
-        supportingText = supportingText?.let { { Text(it, color = overrideTextColor) } },
+        supportingText = supportingText?.let { { Text(it) } },
         singleLine = singleLine,
         maxLines = if (singleLine) 1 else maxLines,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
@@ -98,33 +90,50 @@ fun AppTextField(
         trailingIcon = onTrailingActionClick?.let { onClick ->
             { trailingIcon(onClick) }
         },
+        shape = AppShape.M,
         colors = when {
             wholeFieldTriggersAction -> {
                 // Material3 resolves disabled colors before error colors, so forcing enabled=false
                 // above would otherwise silently hide error styling on a required, read-only field.
-                val textColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-                val accentColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
-                val borderColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
+                val textColor = if (isError) AppColors.Error else AppColors.TextPrimary
+                val accentColor = if (isError) AppColors.Error else AppColors.TextSecondary
+                val borderColor = if (isError) AppColors.Error else AppColors.TextHint
                 OutlinedTextFieldDefaults.colors(
                     disabledTextColor = textColor,
                     disabledContainerColor = Color.Transparent,
                     disabledBorderColor = borderColor,
                     disabledLabelColor = accentColor,
                     disabledTrailingIconColor = accentColor,
-                    disabledPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    disabledPlaceholderColor = AppColors.TextHint,
                     disabledSupportingTextColor = accentColor,
                 )
             }
             flatWhenUnfocused -> OutlinedTextFieldDefaults.colors(
                 unfocusedContainerColor = FlatUnfocusedContainerColor,
                 unfocusedBorderColor = FlatUnfocusedBorderColor,
-                unfocusedTextColor = StatusNeutral,
-                unfocusedPlaceholderColor = StatusNeutral,
-                unfocusedLabelColor = StatusNeutral,
-                unfocusedTrailingIconColor = StatusNeutral,
-                unfocusedSupportingTextColor = StatusNeutral,
+                unfocusedTextColor = AppColors.TextSecondary,
+                unfocusedPlaceholderColor = AppColors.TextSecondary,
+                unfocusedLabelColor = AppColors.TextSecondary,
+                unfocusedTrailingIconColor = AppColors.TextSecondary,
+                unfocusedSupportingTextColor = AppColors.TextSecondary,
+                focusedBorderColor = AppColors.Brand,
+                focusedLabelColor = AppColors.Brand,
+                cursorColor = AppColors.Brand,
             )
-            else -> OutlinedTextFieldDefaults.colors()
+            else -> OutlinedTextFieldDefaults.colors(
+                focusedTextColor = AppColors.TextPrimary,
+                unfocusedTextColor = AppColors.TextPrimary,
+                focusedBorderColor = AppColors.Brand,
+                unfocusedBorderColor = AppColors.TextHint,
+                focusedLabelColor = AppColors.Brand,
+                unfocusedLabelColor = AppColors.TextSecondary,
+                unfocusedPlaceholderColor = AppColors.TextHint,
+                focusedPlaceholderColor = AppColors.TextHint,
+                cursorColor = AppColors.Brand,
+                errorBorderColor = AppColors.Error,
+                errorLabelColor = AppColors.Error,
+                errorSupportingTextColor = AppColors.Error,
+            )
         },
     )
 }

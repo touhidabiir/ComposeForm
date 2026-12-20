@@ -51,8 +51,8 @@ fun HomeScaffold(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(AppSpacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                .padding(AppSpacing.L),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
             content = content,
         )
     }

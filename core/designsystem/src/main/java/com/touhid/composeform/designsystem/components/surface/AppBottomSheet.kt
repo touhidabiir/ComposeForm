@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -15,7 +16,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppRadius
 import com.touhid.composeform.designsystem.theme.AppSpacing
 
 // A modal sheet anchored to the bottom of the screen - the Material3-wrapping reason this lives
@@ -52,7 +54,8 @@ fun AppBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         modifier = modifier.windowInsetsPadding(WindowInsets.statusBars),
-        containerColor = Color.White,
+        containerColor = AppColors.Surface,
+        shape = RoundedCornerShape(topStart = AppRadius.XL, topEnd = AppRadius.XL),
         dragHandle = if (showDragHandle) { { BottomSheetDefaults.DragHandle() } } else null,
         contentWindowInsets = { WindowInsets(0) },
     ) {
@@ -60,7 +63,7 @@ fun AppBottomSheet(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(AppSpacing.Medium),
+                .padding(AppSpacing.L),
             content = content,
         )
     }

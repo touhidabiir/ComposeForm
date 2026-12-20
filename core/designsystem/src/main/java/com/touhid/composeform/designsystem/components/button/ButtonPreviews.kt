@@ -19,8 +19,8 @@ private fun ButtonPreview() {
     ComposeFormTheme {
         Surface {
             Column(
-                modifier = Modifier.padding(AppSpacing.Medium),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Small),
+                modifier = Modifier.padding(AppSpacing.L),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.S),
             ) {
                 AppButton(text = "Primary Action", onClick = {})
                 AppButton(text = "Approve", onClick = {}, buttonType = AppButtonStyle.Success)

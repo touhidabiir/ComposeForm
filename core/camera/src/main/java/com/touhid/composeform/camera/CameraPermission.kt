@@ -32,9 +32,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.touhid.composeform.designsystem.components.button.AppButton
 import com.touhid.composeform.designsystem.components.text.AppText
-import com.touhid.composeform.designsystem.components.text.AppTextOverride
-import com.touhid.composeform.designsystem.components.text.AppTextStyle
 import com.touhid.composeform.designsystem.theme.AppSpacing
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 /**
  * Shows [content] only once the camera permission is granted. Until then it asks for it (right
@@ -98,14 +97,14 @@ internal fun CameraPermissionRequest(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
-            .padding(AppSpacing.Large),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium, Alignment.CenterVertically),
+            .padding(AppSpacing.XL),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.L, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AppText(
             text = stringResource(R.string.camera_permission_title),
-            style = AppTextStyle.TitleLarge,
-            override = AppTextOverride(color = Color.White),
+            style = AppTextStyle.Heading,
+            color = Color.White,
             textAlign = TextAlign.Center,
         )
         AppText(
@@ -116,7 +115,7 @@ internal fun CameraPermissionRequest(
                     R.string.camera_permission_message
                 },
             ),
-            override = AppTextOverride(color = Color.White.copy(alpha = 0.8f)),
+            color = Color.White.copy(alpha = 0.8f),
             textAlign = TextAlign.Center,
         )
         AppButton(

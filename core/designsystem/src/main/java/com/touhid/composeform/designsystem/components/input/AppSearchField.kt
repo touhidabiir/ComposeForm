@@ -1,15 +1,17 @@
 package com.touhid.composeform.designsystem.components.input
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
+import com.touhid.composeform.designsystem.components.text.AppText
+import com.touhid.composeform.designsystem.theme.AppColors
+import com.touhid.composeform.designsystem.theme.AppShape
+import com.touhid.composeform.designsystem.theme.AppTextStyle
 
 // A pill-shaped, filled search bar - the "search this list" affordance at the top of a list
 // screen. Distinct from AppTextField, which is an outlined form-input field; sharing it here
@@ -34,19 +36,22 @@ fun AppSearchField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier,
-        placeholder = placeholder?.let { { Text(it) } },
+        placeholder = placeholder?.let { { AppText(text = it, style = AppTextStyle.Body, color = AppColors.TextHint) } },
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         singleLine = true,
-        shape = RoundedCornerShape(percent = 50),
+        shape = AppShape.Pill,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
             disabledIndicatorColor = Color.Transparent,
-            focusedContainerColor = Color.White,
-            unfocusedContainerColor = Color.White,
+            focusedContainerColor = AppColors.Surface,
+            unfocusedContainerColor = AppColors.Surface,
+            focusedTextColor = AppColors.TextPrimary,
+            unfocusedTextColor = AppColors.TextPrimary,
+            cursorColor = AppColors.Brand,
         ),
     )
 }

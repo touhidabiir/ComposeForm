@@ -34,6 +34,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             }
 
             addComposeDependencies()
+            registerDesignTokenCheck()
         }
     }
 }

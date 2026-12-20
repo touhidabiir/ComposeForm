@@ -25,8 +25,8 @@ private fun InputPreview() {
     ComposeFormTheme {
         Surface {
             Column(
-                modifier = Modifier.padding(AppSpacing.Medium),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
+                modifier = Modifier.padding(AppSpacing.L),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.L),
             ) {
                 AppSearchField(value = "", onValueChange = {}, placeholder = "No icons at all")
                 AppSearchField(
@@ -77,14 +77,14 @@ private fun InputPreview() {
                 AppRadioButton(selected = false, onClick = {}, label = "Option B")
                 AppRadioCheckCircle(selected = true, onClick = {}, label = "Option A")
                 AppRadioCheckCircle(selected = false, onClick = {}, label = "Option B")
-                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.S)) {
                     AppRadioToggleChip(
                         selected = true,
                         onClick = {},
                         label = "Yes",
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small),
+                            .padding(horizontal = AppSpacing.L, vertical = AppSpacing.S),
                     )
                     AppRadioToggleChip(
                         selected = false,
@@ -92,7 +92,7 @@ private fun InputPreview() {
                         label = "No",
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = AppSpacing.Medium, vertical = AppSpacing.Small),
+                            .padding(horizontal = AppSpacing.L, vertical = AppSpacing.S),
                     )
                 }
                 AppSwitch(checked = true, onCheckedChange = {}, label = "Enable notifications")
