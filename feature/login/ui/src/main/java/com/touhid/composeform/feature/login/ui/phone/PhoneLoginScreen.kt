@@ -119,7 +119,7 @@ private fun PhoneLoginContent(
                 Image(
                     painter = painterResource(R.drawable.login_illustration_city),
                     contentDescription = null,
-                    modifier = Modifier.width(260.dp), // design-token-ok: illustration
+                    modifier = Modifier.width(260.dp), // illustration
                 )
             }
         }

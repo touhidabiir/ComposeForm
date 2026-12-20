@@ -158,14 +158,14 @@ private fun OtpContent(
         Image(
             painter = painterResource(R.drawable.login_illustration_otp),
             contentDescription = null,
-            modifier = Modifier.size(width = 200.dp, height = 180.dp), // design-token-ok: illustration
+            modifier = Modifier.size(width = 200.dp, height = 180.dp), // illustration
         )
         Spacer(modifier = Modifier.height(AppSpacing.XL))
         LoginTitle(text = stringResource(R.string.login_otp_title))
         Spacer(modifier = Modifier.height(AppSpacing.L))
         AppLinearProgressIndicator(
             progress = { state.waitProgress },
-            modifier = Modifier.width(120.dp).height(AppSpacing.XS), // design-token-ok: the countdown bar's length
+            modifier = Modifier.width(120.dp).height(AppSpacing.XS), // the countdown bar's length
         )
         Spacer(modifier = Modifier.height(AppSpacing.XL))
         AppText(

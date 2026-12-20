@@ -11,9 +11,11 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
 
 /**
- * `checkDesignTokens`: finds UI values written by hand instead of taken from `:core:designsystem`'s
- * tokens - a raw `16.dp`, `14.sp`, `Color(0xFF...)` or `FontWeight.Bold` in a screen. Registered on
- * every Compose module except `:core:designsystem` itself, the one place those values may live.
+ * `checkDesignTokens`: finds text and color values written by hand instead of taken from
+ * `:core:designsystem`'s tokens - a raw `14.sp`, `Color(0xFF...)` or `FontWeight.Bold` in a screen.
+ * Registered on every Compose module except `:core:designsystem` itself, the one place those values
+ * may live. Raw `dp` values are allowed: screens use `AppSpacing` and the other size tokens where
+ * one fits, and a plain `dp` where the design needs its own size.
  *
  * Fails the build on a finding, and runs as part of `check` (so `./gradlew build` too).
  * `-PdesignTokens.strict=false` turns it into a warning, for a work-in-progress branch. A line that
@@ -55,7 +57,6 @@ abstract class DesignTokenCheckTask : DefaultTask() {
     private companion object {
         const val OPT_OUT = "design-token-ok"
         val RULES = listOf(
-            Rule(Regex("""\b\d+(\.\d+)?\.dp\b"""), "use AppSpacing, AppRadius, AppIconSize, AppBorderWidth or AppSize instead of a raw dp."),
             Rule(Regex("""\b\d+(\.\d+)?\.sp\b"""), "use an AppTextStyle instead of a raw sp."),
             Rule(Regex("""\bFontWeight\."""), "use an AppTextStyle that has the weight (e.g. BodyBold) instead of a FontWeight."),
             Rule(Regex("""\bColor\(\s*0x"""), "use an AppColors color instead of a raw color value."),
@@ -68,7 +69,7 @@ internal fun Project.registerDesignTokenCheck() {
     if (path == ":core:designsystem") return
     val checkDesignTokens = tasks.register("checkDesignTokens", DesignTokenCheckTask::class.java) {
         group = "verification"
-        description = "Reports hand-written dp, sp, colors and font weights that should be design tokens."
+        description = "Reports hand-written sp, colors and font weights that should be design tokens."
         sources.from(fileTree("src/main") { include("**/*.kt") })
         strict.set(providers.gradleProperty("designTokens.strict").map { it.toBoolean() }.orElse(true))
         modulePath.set(path)

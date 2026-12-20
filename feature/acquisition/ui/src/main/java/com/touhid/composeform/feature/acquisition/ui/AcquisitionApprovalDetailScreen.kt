@@ -513,7 +513,7 @@ private fun WalletInformationCard(walletInfo: WalletInfo) {
 private fun String.toComposeColor(): Color = Color(android.graphics.Color.parseColor(this))
 
 private val PhotoPlaceholderColor = AppColors.Placeholder
-private val PhotoMinHeight = 180.dp // design-token-ok: a photo's height before it loads
+private val PhotoMinHeight = 180.dp // a photo's height before it loads
 
 // Falls back to when the API sends an empty premiumness_score_ranges list - unreachable via
 // today's mock (MockJson.ACQUISITION_DETAIL always supplies 5 populated ranges), but ranges[activeIndex]
@@ -600,7 +600,7 @@ private fun ColumnScope.SurveyResponsesSheetContent(responses: List<SurveyRespon
 // explicit color), so it's built directly here from plain Foundation border()/CircleShape. Only
 // the ring is tinted by the active band - the score number itself stays plain/dark, matching the
 // design (the color communicates the tier, the number doesn't need to repeat it).
-private val ScoreCircleSize = 160.dp // design-token-ok: the score chart's own size
+private val ScoreCircleSize = 160.dp // the score chart's own size
 private val ScoreRingWidth = AppSpacing.L
 
 @Composable
@@ -853,7 +853,7 @@ private fun ColumnScope.ApprovalReasonSheetContent(
         placeholder = stringResource(R.string.acquisition_note_placeholder),
         singleLine = false,
         flatWhenUnfocused = true,
-        modifier = Modifier.fillMaxWidth().height(96.dp), // design-token-ok: about three lines of note
+        modifier = Modifier.fillMaxWidth().height(96.dp), // about three lines of note
     )
     if (noteMissing) {
         Spacer(modifier = Modifier.height(AppSpacing.XS))

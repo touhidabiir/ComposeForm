@@ -46,7 +46,7 @@ internal data class FlashControl(val mode: FlashMode, val onClick: () -> Unit)
 private val FlashIconSize = AppIconSize.XL
 
 /** The tappable area around the icon: a little larger than the icon, never below the 48dp minimum. */
-private val FlashTouchSize = 56.dp // design-token-ok: matches the old XML camera screen
+private val FlashTouchSize = 56.dp // matches the old XML camera screen
 
 /**
  * The flash button: a 40dp icon showing the current [FlashMode] (off, auto or on) in [color]; a

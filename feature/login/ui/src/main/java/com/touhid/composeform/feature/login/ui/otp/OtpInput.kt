@@ -32,7 +32,7 @@ import com.touhid.composeform.designsystem.theme.AppTextStyle
 // One box per digit, drawn over a single hidden text field: typing, backspace and paste all work
 // on one string, and the cursor always stays at the end. With editable = false the boxes only
 // display the value (release builds, where the code comes from the SMS alone).
-private val OtpBoxSize = 52.dp // design-token-ok: five boxes fit a 360dp-wide phone
+private val OtpBoxSize = 52.dp // five boxes fit a 360dp-wide phone
 
 @Composable
 internal fun OtpInput(
